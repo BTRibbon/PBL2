@@ -16,6 +16,13 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -117,13 +124,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_account
 <div class="dynheader">
 Collaboration diagram for AccountRecord:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="struct_account_record__coll__graph.svg" width="320" height="1024"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="struct_account_record__coll__graph.svg" width="290" height="983"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ad57e55fb21f6d317b754b400bb429fe5" id="r_ad57e55fb21f6d317b754b400bb429fe5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad57e55fb21f6d317b754b400bb429fe5">AccountRecord</a> ()=default</td></tr>
-<tr class="memitem:a6ed0b9eb610ef30496a9bf92ac0b7a5d" id="r_a6ed0b9eb610ef30496a9bf92ac0b7a5d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6ed0b9eb610ef30496a9bf92ac0b7a5d">AccountRecord</a> (const <a class="el" href="class_string.html">String</a> &amp;accId, const <a class="el" href="class_string.html">String</a> &amp;accUser, const <a class="el" href="class_string.html">String</a> &amp;accName, const <a class="el" href="class_string.html">String</a> &amp;accRole, const <a class="el" href="class_string.html">String</a> &amp;accBranch, const <a class="el" href="class_string.html">String</a> &amp;accSalt, const <a class="el" href="class_string.html">String</a> &amp;accHash, <a class="el" href="class_employee.html">Employee</a> *empPtr=nullptr)</td></tr>
+<tr class="memitem:a7d81b0649dd86e99f91bab2293cc8877" id="r_a7d81b0649dd86e99f91bab2293cc8877"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7d81b0649dd86e99f91bab2293cc8877">AccountRecord</a> (const <a class="el" href="class_string.html">String</a> &amp;accId, const <a class="el" href="class_string.html">String</a> &amp;accUser, const <a class="el" href="class_string.html">String</a> &amp;accName, const <a class="el" href="class_string.html">String</a> &amp;accRole, const <a class="el" href="class_string.html">String</a> &amp;accBranch, const <a class="el" href="class_string.html">String</a> &amp;accPassword, <a class="el" href="class_employee.html">Employee</a> *empPtr=nullptr)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -132,8 +139,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:abfe92af04c48ccd6566d219e35cede17" id="r_abfe92af04c48ccd6566d219e35cede17"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#abfe92af04c48ccd6566d219e35cede17">name</a></td></tr>
 <tr class="memitem:a0333fde93e01b88a9cd613649d4ccecd" id="r_a0333fde93e01b88a9cd613649d4ccecd"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0333fde93e01b88a9cd613649d4ccecd">role</a></td></tr>
 <tr class="memitem:ac6c4a6282610a49b26210278af9ee5a2" id="r_ac6c4a6282610a49b26210278af9ee5a2"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac6c4a6282610a49b26210278af9ee5a2">branchId</a></td></tr>
-<tr class="memitem:ad642205d297475701fb18162fffefdec" id="r_ad642205d297475701fb18162fffefdec"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad642205d297475701fb18162fffefdec">salt</a></td></tr>
-<tr class="memitem:a825fee9639a28c5ce952a869298ece5d" id="r_a825fee9639a28c5ce952a869298ece5d"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#a825fee9639a28c5ce952a869298ece5d">passwordHash</a></td></tr>
+<tr class="memitem:aac07c742b436cf2ff4afc9260f47643b" id="r_aac07c742b436cf2ff4afc9260f47643b"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#aac07c742b436cf2ff4afc9260f47643b">password</a></td></tr>
 <tr class="memitem:a3dce1a9359a8e6c5b9bebf5c7fdb0f3e" id="r_a3dce1a9359a8e6c5b9bebf5c7fdb0f3e"><td class="memItemLeft"><a class="el" href="class_employee.html">Employee</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a3dce1a9359a8e6c5b9bebf5c7fdb0f3e">user</a> = nullptr</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -162,8 +168,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a6ed0b9eb610ef30496a9bf92ac0b7a5d" name="a6ed0b9eb610ef30496a9bf92ac0b7a5d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6ed0b9eb610ef30496a9bf92ac0b7a5d">&#9670;&#160;</a></span>AccountRecord() <span class="overload">[2/2]</span></h2>
+<a id="a7d81b0649dd86e99f91bab2293cc8877" name="a7d81b0649dd86e99f91bab2293cc8877"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d81b0649dd86e99f91bab2293cc8877">&#9670;&#160;</a></span>AccountRecord() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -199,12 +205,7 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>accSalt</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>accHash</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>accPassword</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -264,14 +265,14 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a825fee9639a28c5ce952a869298ece5d" name="a825fee9639a28c5ce952a869298ece5d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a825fee9639a28c5ce952a869298ece5d">&#9670;&#160;</a></span>passwordHash</h2>
+<a id="aac07c742b436cf2ff4afc9260f47643b" name="aac07c742b436cf2ff4afc9260f47643b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac07c742b436cf2ff4afc9260f47643b">&#9670;&#160;</a></span>password</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="class_string.html">String</a> AccountRecord::passwordHash</td>
+          <td class="memname"><a class="el" href="class_string.html">String</a> AccountRecord::password</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -286,20 +287,6 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="class_string.html">String</a> AccountRecord::role</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ad642205d297475701fb18162fffefdec" name="ad642205d297475701fb18162fffefdec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad642205d297475701fb18162fffefdec">&#9670;&#160;</a></span>salt</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="class_string.html">String</a> AccountRecord::salt</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -335,7 +322,7 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
-<li>D:/GitHub/pbl2/src/models/<a class="el" href="_account_record_8h_source.html">AccountRecord.h</a></li>
+<li>/Users/tclicker_vn/Documents/GitHub/Pbl2/src/models/<a class="el" href="_account_record_8h_source.html">AccountRecord.h</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

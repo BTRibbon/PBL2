@@ -11,9 +11,9 @@ PBL2 of Cao Khiem and Thanh Binh
   - `OrderQueue`: Hàng đợi `FIFO` bằng danh sách liên kết đơn (`front_`, `rear_`) quản lý đơn hàng chờ xử lý.
   - `MinHeap<T>`: Cây nhị phân `Min-Heap` phục vụ thuật toán tìm đường ngắn nhất `Dijkstra` và `A*`.
 - **Phân cấp Kế thừa & Đa hình 3 cấp (`src/models/Employee.h`)**:
-  - `Employee` (Lớp cơ sở) $\rightarrow$ `Manager` (Quản lý chi nhánh) $\rightarrow$ `ChainManager` (Quản lý chuỗi).
+  - `Employee` (Lớp cơ sở) → `Manager` (Quản lý chi nhánh) → `ChainManager` (Quản lý chuỗi).
 - **Đóng gói độc lập & Mã hoá dữ liệu (`app/`)**:
-  - Khi build, chương trình xuất file thực thi `app/app.exe` (liên kết tĩnh `-static`) và mã hoá toàn bộ dữ liệu sang nhị phân `app/data/*.dat` (`XOR 0x5A` + băm mật khẩu `Salt + FNV-1a`).
+  - Khi build, chương trình xuất file thực thi `app/app.exe` (liên kết tĩnh `-static`) và mã hoá đối xứng hai chiều toàn bộ dữ liệu sang nhị phân `app/data/*.dat` (`XOR 0x5A`, hỗ trợ giải mã ngược cả tài khoản & mật khẩu qua công cụ `View/inspector.cpp`).
   - Người dùng chỉ cần mở thư mục `app/` và nhấp đúp vào `app.exe` để chạy trực tiếp, đọc/ghi trên `app/data/*.dat` mà không tác động vào `src/`.
 
 ## Tài khoản đăng nhập mẫu

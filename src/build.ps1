@@ -59,22 +59,6 @@ if (-not (Test-Path $accountSource)) {
     throw "Account source data was not found at $accountSource"
 }
 
-function Get-PasswordHash([string]$password, [string]$salt) {
-    Add-Type -AssemblyName System.Numerics
-    $text = [System.Text.Encoding]::UTF8.GetBytes($salt + ":" + $password)
-    $mask = ([System.Numerics.BigInteger]::One -shl 64) - 1
-    $hash = [System.Numerics.BigInteger]::Parse("14695981039346656037")
-    foreach ($byte in $text) {
-        $hash = $hash -bxor [UInt64]$byte
-        $hash = ($hash * 1099511628211) -band $mask
-    }
-    $hex = $hash.ToString("x")
-    if ($hex.Length -gt 16) {
-        $hex = $hex.Substring($hex.Length - 16)
-    }
-    return $hex.PadLeft(16, "0")
-}
-
 function ConvertTo-XorEncryptedFile([string]$sourcePath, [string]$destPath) {
     $rawBytes = [System.IO.File]::ReadAllBytes($sourcePath)
     $encrypted = New-Object byte[] $rawBytes.Length
@@ -84,7 +68,7 @@ function ConvertTo-XorEncryptedFile([string]$sourcePath, [string]$destPath) {
     [System.IO.File]::WriteAllBytes($destPath, $encrypted)
 }
 
-# 1. Mã hoá accounts.txt -> app/data/accounts.dat (Salt + FNV-1a Hash + XOR 0x5A)
+# 1. Mã hoá accounts.txt -> app/data/accounts.dat (XOR 0x5A hai chiều)
 $shouldBuildAccounts = $ResetData -or (-not (Test-Path $accountDatabase)) -or
     ((Get-Item $accountSource).LastWriteTimeUtc -gt (Get-Item $accountDatabase).LastWriteTimeUtc)
 
@@ -96,9 +80,7 @@ if ($shouldBuildAccounts) {
         if ($fields.Count -ne 6) {
             throw "Invalid account record: $line"
         }
-        $salt = [guid]::NewGuid().ToString("N")
-        $passwordHash = Get-PasswordHash $fields[5] $salt
-        $record = ($fields[0..4] -join "|") + "|" + $salt + "|" + $passwordHash + "`n"
+        $record = ($fields -join "|") + "`n"
         foreach ($byte in [System.Text.Encoding]::UTF8.GetBytes($record)) {
             $encodedAccounts.Add([byte]($byte -bxor 0x5A))
         }

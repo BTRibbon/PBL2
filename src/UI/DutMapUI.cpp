@@ -285,24 +285,20 @@ bool DutMapUI::submitBranchModal(Vector<Branch>& branches, RestaurantChain& chai
 
 		String mgrUser = String("manager") + toString(branchNum);
 		String mgrPass = String("mgr") + toString(branchNum) + "pass";
-		String mgrSalt = GenerateSalt();
-		String mgrHash = HashPassword(mgrPass, mgrSalt);
 		String mgrId = String("MGR") + numDigits;
 		String mgrName = String("Quản lý ") + inputBranchName;
 
-		accounts.push_back(AccountRecord(mgrId, mgrUser, mgrName, "Manager", inputBranchId, mgrSalt, mgrHash, nullptr));
+		accounts.push_back(AccountRecord(mgrId, mgrUser, mgrName, "Manager", inputBranchId, mgrPass, nullptr));
 
 		for (int i = 1; i <= 3; ++i) {
 			char empNumBuf[8];
 			std::snprintf(empNumBuf, sizeof(empNumBuf), "%02d", i);
 			String empUser = String("employee") + numDigits + empNumBuf;
 			String empPass = String("emp") + numDigits + empNumBuf + "pass";
-			String empSalt = GenerateSalt();
-			String empHash = HashPassword(empPass, empSalt);
 			String empId = String("EMP") + numDigits + empNumBuf;
 			String empName = String("Nhân viên ") + numDigits + "-" + empNumBuf;
 
-			accounts.push_back(AccountRecord(empId, empUser, empName, "Employee", inputBranchId, empSalt, empHash, nullptr));
+			accounts.push_back(AccountRecord(empId, empUser, empName, "Employee", inputBranchId, empPass, nullptr));
 		}
 
 		SaveAccountsToFile(accounts);

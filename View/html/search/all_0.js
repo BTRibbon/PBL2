@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['accountrecord_0',['AccountRecord',['../struct_account_record.html',1,'AccountRecord'],['../struct_account_record.html#ad57e55fb21f6d317b754b400bb429fe5',1,'AccountRecord::AccountRecord()=default'],['../struct_account_record.html#a6ed0b9eb610ef30496a9bf92ac0b7a5d',1,'AccountRecord::AccountRecord(const String &amp;accId, const String &amp;accUser, const String &amp;accName, const String &amp;accRole, const String &amp;accBranch, const String &amp;accSalt, const String &amp;accHash, Employee *empPtr=nullptr)']]],
+  ['accountrecord_0',['AccountRecord',['../struct_account_record.html',1,'AccountRecord'],['../struct_account_record.html#ad57e55fb21f6d317b754b400bb429fe5',1,'AccountRecord::AccountRecord()=default'],['../struct_account_record.html#a7d81b0649dd86e99f91bab2293cc8877',1,'AccountRecord::AccountRecord(const String &amp;accId, const String &amp;accUser, const String &amp;accName, const String &amp;accRole, const String &amp;accBranch, const String &amp;accPassword, Employee *empPtr=nullptr)']]],
   ['accountrecord_2eh_1',['AccountRecord.h',['../_account_record_8h.html',1,'']]],
   ['add_2',['add',['../class_branch_list.html#a8d313a0f49f53bd4101056a12168f3d3',1,'BranchList']]],
   ['addbranch_3',['addBranch',['../class_branch_list.html#abca8bca0896b6bb9de7b798f8041a10f',1,'BranchList::addBranch()'],['../class_restaurant_chain.html#a774d78db563faa7b79fb496e3589c6fd',1,'RestaurantChain::addBranch()']]],

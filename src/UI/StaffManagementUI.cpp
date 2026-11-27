@@ -93,10 +93,7 @@ bool StaffManagementUI::submitStaffModal(Vector<AccountRecord>& accounts,
 			return false;
 		}
 
-		String salt = GenerateSalt();
-		String hash = HashPassword(inputStaffPassword, salt);
-
-		AccountRecord acc(inputStaffId, inputStaffUsername, inputStaffName, inputStaffRole, inputStaffBranchId, salt, hash, nullptr);
+		AccountRecord acc(inputStaffId, inputStaffUsername, inputStaffName, inputStaffRole, inputStaffBranchId, inputStaffPassword, nullptr);
 		accounts.push_back(acc);
 
 		SaveAccountsToFile(accounts);
@@ -110,8 +107,7 @@ bool StaffManagementUI::submitStaffModal(Vector<AccountRecord>& accounts,
 		acc.role = inputStaffRole;
 
 		if (!inputStaffPassword.empty()) {
-			acc.salt = GenerateSalt();
-			acc.passwordHash = HashPassword(inputStaffPassword, acc.salt);
+			acc.password = inputStaffPassword;
 		}
 
 		SaveAccountsToFile(accounts);
@@ -145,7 +141,7 @@ bool StaffManagementUI::submitChangePassModal(Vector<AccountRecord>& accounts,
 		return false;
 	}
 
-	if (HashPassword(inputOldPassword, targetAcc->salt) != targetAcc->passwordHash) {
+	if (inputOldPassword != targetAcc->password) {
 		statusVersion++;
 		statusMessage = "Mật khẩu hiện tại không chính xác!";
 		return false;
@@ -163,8 +159,7 @@ bool StaffManagementUI::submitChangePassModal(Vector<AccountRecord>& accounts,
 		return false;
 	}
 
-	targetAcc->salt = GenerateSalt();
-	targetAcc->passwordHash = HashPassword(inputNewPassword, targetAcc->salt);
+	targetAcc->password = inputNewPassword;
 	SaveAccountsToFile(accounts);
 
 	isChangePassModalOpen = false;

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['main_0',['main',['../main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main.cpp']]],
+  ['main_0',['main',['../main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main():&#160;main.cpp'],['../inspector_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main(int argc, char *argv[]):&#160;inspector.cpp']]],
   ['managementui_1',['ManagementUI',['../class_management_u_i.html#a66e931658f416f7bcf3e5a337c84a3ea',1,'ManagementUI']]],
   ['manager_2',['Manager',['../class_manager.html#abfa6b666b2158922cd8f513e1304ff99',1,'Manager']]],
   ['matchbranch_3',['matchBranch',['../class_data_manager.html#a12b124e93129bf1bffb0e4d43bdcc26b',1,'DataManager']]],

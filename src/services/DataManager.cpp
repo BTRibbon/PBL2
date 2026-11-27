@@ -188,8 +188,8 @@ bool DataManager::loadAccounts(Vector<AccountRecord>& accounts) {
 	Vector<String> lines = splitLines(plain);
 	for (int i = 0; i < lines.size(); ++i) {
 		Vector<String> fields = splitFields(lines[i], '|');
-		if (fields.size() != 7) continue;
-		accounts.push_back(AccountRecord(fields[0], fields[1], fields[2], fields[3], fields[4], fields[5], fields[6], nullptr));
+		if (fields.size() != 6) continue;
+		accounts.push_back(AccountRecord(fields[0], fields[1], fields[2], fields[3], fields[4], fields[5], nullptr));
 	}
 	return !accounts.empty();
 }
@@ -199,7 +199,7 @@ bool DataManager::saveAccounts(const Vector<AccountRecord>& accounts) {
 	for (int i = 0; i < accounts.size(); ++i) {
 		const AccountRecord& acc = accounts[i];
 		content += acc.id + "|" + acc.username + "|" + acc.name + "|"
-			+ acc.role + "|" + acc.branchId + "|" + acc.salt + "|" + acc.passwordHash + "\n";
+			+ acc.role + "|" + acc.branchId + "|" + acc.password + "\n";
 	}
 	return writeEncryptedFile("data/accounts.dat", content);
 }

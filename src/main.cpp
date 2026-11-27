@@ -162,8 +162,7 @@ int main() {
 	auto attemptLogin = [&]() {
 		for (int i = 0; i < accounts.size(); ++i) {
 			AccountRecord& account = accounts[i];
-			if (account.username == usernameInput &&
-				HashPassword(passwordInput, account.salt) == account.passwordHash) {
+			if (account.username == usernameInput && account.password == passwordInput) {
 				currentUser = account.user;
 				activeTab = currentUser->canAccessTab(0) ? 0 : 1;
 				loginDialog = false;

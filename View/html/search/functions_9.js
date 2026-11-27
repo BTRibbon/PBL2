@@ -9,5 +9,6 @@ var searchData=
   ['loadinventory_6',['loadInventory',['../class_data_manager.html#a6630618f9ccaa1bb86f280d5781b9a35',1,'DataManager']]],
   ['loadmenu_7',['loadMenu',['../class_data_manager.html#a0b10d031bf23808719f3a1f853b35557',1,'DataManager']]],
   ['loadorders_8',['loadOrders',['../class_data_manager.html#ad902cbb9848b7f5d1dba4a04f062f464',1,'DataManager']]],
-  ['loadschedules_9',['loadSchedules',['../class_data_manager.html#a65dea4cbc9a12c66b5990f30b73e7c7d',1,'DataManager']]]
+  ['loadschedules_9',['loadSchedules',['../class_data_manager.html#a65dea4cbc9a12c66b5990f30b73e7c7d',1,'DataManager']]],
+  ['locatedatadirectories_10',['locateDataDirectories',['../inspector_8cpp.html#a70d1647a911fb965d357e1eb29aa4dcb',1,'inspector.cpp']]]
 ];

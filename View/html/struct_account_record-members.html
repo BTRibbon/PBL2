@@ -16,6 +16,13 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -116,15 +123,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_account
 <p>This is the complete list of members for <a class="el" href="struct_account_record.html">AccountRecord</a>, including all inherited members.</p>
 <table class="directory">
   <tr class="even"><td class="entry"><a class="el" href="struct_account_record.html#ad57e55fb21f6d317b754b400bb429fe5">AccountRecord</a>()=default</td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="struct_account_record.html#a6ed0b9eb610ef30496a9bf92ac0b7a5d">AccountRecord</a>(const String &amp;accId, const String &amp;accUser, const String &amp;accName, const String &amp;accRole, const String &amp;accBranch, const String &amp;accSalt, const String &amp;accHash, Employee *empPtr=nullptr)</td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_account_record.html#a7d81b0649dd86e99f91bab2293cc8877">AccountRecord</a>(const String &amp;accId, const String &amp;accUser, const String &amp;accName, const String &amp;accRole, const String &amp;accBranch, const String &amp;accPassword, Employee *empPtr=nullptr)</td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="struct_account_record.html#ac6c4a6282610a49b26210278af9ee5a2">branchId</a></td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="struct_account_record.html#a5c68816ae1fd65d5ce2c3e662e37a695">id</a></td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="struct_account_record.html#abfe92af04c48ccd6566d219e35cede17">name</a></td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="struct_account_record.html#a825fee9639a28c5ce952a869298ece5d">passwordHash</a></td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_account_record.html#aac07c742b436cf2ff4afc9260f47643b">password</a></td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="struct_account_record.html#a0333fde93e01b88a9cd613649d4ccecd">role</a></td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="struct_account_record.html#ad642205d297475701fb18162fffefdec">salt</a></td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="struct_account_record.html#a3dce1a9359a8e6c5b9bebf5c7fdb0f3e">user</a></td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="struct_account_record.html#a41028affc380c55d1200ea426b17f667">username</a></td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="struct_account_record.html#a3dce1a9359a8e6c5b9bebf5c7fdb0f3e">user</a></td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="struct_account_record.html#a41028affc380c55d1200ea426b17f667">username</a></td><td class="entry"><a class="el" href="struct_account_record.html">AccountRecord</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -11,4 +11,3 @@ M110|Trà Sen Vàng Kem Cheese|Đồ uống|32000
 M111|Chè Khúc Bạch Hạnh Nhân|Tráng miệng|28000
 M112|Cơm Sườn Bì Chả|Món chính|52000
 M113|Test1|Món chính|45400
-M114|Test Món 2|Món chính|500000

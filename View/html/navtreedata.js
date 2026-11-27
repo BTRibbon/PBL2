@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "Bếp Nhỏ - PBL2", "index.html", [
+    [ "PBL2 - Hệ Thống Quản Lý Bán Hàng &amp; Chuỗi Nhà Hàng (Bếp Nhỏ)", "index.html", "index" ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
       [ "Namespace Members", "namespacemembers.html", [
@@ -58,9 +59,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_account_record_8h.html",
-"class_dut_map_u_i.html#a4befa571686f29a2964d0a4609e8cc99",
-"class_schedule.html#aba58cdd8c5a7e40249b095b99440ab81",
-"functions_vars_p.html"
+"class_dut_map_u_i.html#a573bc041dbc5ab4fd526a8a913101a3d",
+"class_schedule.html#ac58d47c3db66826670359df6a9673da5",
+"functions_vars_r.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

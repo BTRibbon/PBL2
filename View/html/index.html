@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Bếp Nhỏ - PBL2: Main Page</title>
+<title>Bếp Nhỏ - PBL2: PBL2 - Hệ Thống Quản Lý Bán Hàng &amp; Chuỗi Nhà Hàng (Bếp Nhỏ)</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -16,6 +16,13 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -108,10 +115,54 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div>
 </div>
 
-<div class="header">
-  <div class="headertitle"><div class="title">Bếp Nhỏ - PBL2 Documentation</div></div>
+<div><div class="header">
+  <div class="headertitle"><div class="title">PBL2 - Hệ Thống Quản Lý Bán Hàng &amp; Chuỗi Nhà Hàng (Bếp Nhỏ) </div></div>
 </div><!--header-->
 <div class="contents">
+<div class="textblock"><p><a class="anchor" id="md__2_users_2tclicker__vn_2_documents_2_git_hub_2_pbl2_2_r_e_a_d_m_e"></a></p>
+<p>PBL2 of Cao Khiem and Thanh Binh <img src="image.png" alt="" class="inline" title="alt text"/>    </p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Kiến trúc &amp; Điểm nổi bật</h1>
+<ul>
+<li><b>100% Cấu trúc dữ liệu tự cài đặt (<span class="tt">src/datastructures/</span>)</b>:<ul>
+<li><span class="tt"><a class="el" href="class_string.html">String</a></span>: Chuỗi động tự quản lý bộ nhớ <span class="tt">char*</span> (Rule of Five), hỗ trợ UTF-8 tiếng Việt.</li>
+<li><span class="tt"><a class="el" href="class_vector.html">Vector</a>&lt;T&gt;</span>: Mảng động tổng quát tự co giãn dung lượng (Rule of Five).</li>
+<li><span class="tt"><a class="el" href="class_branch_list.html">BranchList</a></span>: Danh sách liên kết đơn (<span class="tt">Singly Linked List</span>) lưu trữ các chi nhánh.</li>
+<li><span class="tt"><a class="el" href="class_menu_lookup.html">MenuLookup</a></span>: Bảng băm (<span class="tt">Hash Table</span> 31 buckets, hàm băm <span class="tt">FNV-1a</span>, xử lý đụng độ bằng <span class="tt">Separate Chaining</span>).</li>
+<li><span class="tt"><a class="el" href="class_order_queue.html">OrderQueue</a></span>: Hàng đợi <span class="tt">FIFO</span> bằng danh sách liên kết đơn (<span class="tt">front_</span>, <span class="tt">rear_</span>) quản lý đơn hàng chờ xử lý.</li>
+<li><span class="tt"><a class="el" href="class_min_heap.html">MinHeap</a>&lt;T&gt;</span>: Cây nhị phân <span class="tt">Min-Heap</span> phục vụ thuật toán tìm đường ngắn nhất <span class="tt">Dijkstra</span> và <span class="tt">A*</span>.</li>
+</ul>
+</li>
+<li><b>Phân cấp Kế thừa &amp; Đa hình 3 cấp (<span class="tt"><a class="el" href="_employee_8h.html">src/models/Employee.h</a></span>)</b>:<ul>
+<li><span class="tt"><a class="el" href="class_employee.html">Employee</a></span> (Lớp cơ sở) → <span class="tt"><a class="el" href="class_manager.html">Manager</a></span> (Quản lý chi nhánh) → <span class="tt"><a class="el" href="class_chain_manager.html">ChainManager</a></span> (Quản lý chuỗi).</li>
+</ul>
+</li>
+<li><b>Đóng gói độc lập &amp; Mã hoá dữ liệu (<span class="tt">app/</span>)</b>:<ul>
+<li>Khi build, chương trình xuất file thực thi <span class="tt">app/app.exe</span> (liên kết tĩnh <span class="tt">-static</span>) và mã hoá đối xứng hai chiều toàn bộ dữ liệu sang nhị phân <span class="tt">app/data/*.dat</span> (<span class="tt">XOR 0x5A</span>, hỗ trợ giải mã ngược cả tài khoản &amp; mật khẩu qua công cụ <span class="tt"><a class="el" href="inspector_8cpp.html">View/inspector.cpp</a></span>).</li>
+<li>Người dùng chỉ cần mở thư mục <span class="tt">app/</span> và nhấp đúp vào <span class="tt">app.exe</span> để chạy trực tiếp, đọc/ghi trên <span class="tt">app/data/*.dat</span> mà không tác động vào <span class="tt">src/</span>.</li>
+</ul>
+</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Tài khoản đăng nhập mẫu</h1>
+<ul>
+<li><b>Giám đốc chuỗi (<span class="tt"><a class="el" href="class_chain_manager.html">ChainManager</a></span>)</b>: <span class="tt">chainmanager</span> / <span class="tt">chainpass</span></li>
+<li><b>Quản lý chi nhánh (<span class="tt"><a class="el" href="class_manager.html">Manager</a></span>)</b>: <span class="tt">manager1</span> / <span class="tt">mgr1pass</span></li>
+<li><b>Nhân viên (<span class="tt"><a class="el" href="class_employee.html">Employee</a></span>)</b>: <span class="tt">employee0101</span> / <span class="tt">emp0101pass</span></li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Hướng dẫn Build</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Trên Windows (PowerShell + MinGW-w64)</h2>
+<p>Build và chạy từ thư mục gốc: </p><div class="fragment"><div class="line">powershell -ExecutionPolicy Bypass -File .\src\build.ps1</div>
+</div><!-- fragment --><p> Chỉ build ra thư mục <span class="tt">app/</span> (không tự chạy) và làm mới dữ liệu mã hoá <span class="tt">.dat</span> từ <span class="tt">src/data/*.txt</span>: </p><div class="fragment"><div class="line">powershell -ExecutionPolicy Bypass -File .\src\build.ps1 -NoRun -ResetData</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Trên macOS</h2>
+<p>Cài Xcode Command Line Tools, Homebrew, Python 3 và raylib: </p><div class="fragment"><div class="line">xcode-select --install</div>
+<div class="line">brew install raylib pkg-config python</div>
+</div><!-- fragment --><p> Build và chạy từ thư mục gốc repository (xuất ra <span class="tt">app/app</span> và <span class="tt">app/data/*.dat</span>): </p><div class="fragment"><div class="line">./src/build-macos.sh</div>
+</div><!-- fragment --><p> Chỉ build, không chạy chương trình: </p><div class="fragment"><div class="line">./src/build-macos.sh --no-run --reset-data</div>
+</div><!-- fragment --> </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
 </div><!-- doc-content -->

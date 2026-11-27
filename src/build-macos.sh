@@ -99,7 +99,6 @@ fi
 
 SRC_DATA="$src_data_folder" APP_DATA="$app_data_folder" RESET_DATA="$reset_data" python3 - <<'PY'
 import os
-import secrets
 
 src_dir = os.environ["SRC_DATA"]
 dst_dir = os.environ["APP_DATA"]
@@ -122,12 +121,7 @@ if needs_update(account_src, account_dst):
             fields = line.split("|")
             if len(fields) != 6:
                 raise SystemExit(f"Invalid account record at line {line_number}")
-            salt = secrets.token_hex(16)
-            value = (salt + ":" + fields[5]).encode("utf-8")
-            hash_value = 14695981039346656037
-            for byte in value:
-                hash_value = ((hash_value ^ byte) * 1099511628211) & ((1 << 64) - 1)
-            records.append("|".join(fields[:5] + [salt, f"{hash_value:016x}"]) + "\n")
+            records.append("|".join(fields) + "\n")
     encoded = bytes(byte ^ 0x5A for byte in "".join(records).encode("utf-8"))
     with open(account_dst, "wb") as file:
         file.write(encoded)
