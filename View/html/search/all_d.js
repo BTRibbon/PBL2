@@ -28,10 +28,13 @@ var searchData=
   ['order_25',['order',['../struct_order_queue_1_1_node.html#a16ee18510b682b50e752dda549e105a2',1,'OrderQueue::Node']]],
   ['order_2eh_26',['Order.h',['../_order_8h.html',1,'']]],
   ['ordercount_27',['orderCount',['../struct_report_stats.html#aa36ef174be2f0f8f9ede8cd934992027',1,'ReportStats']]],
-  ['orderid_28',['orderId',['../struct_order.html#a31c26166519c87a45d2d2a20e812afba',1,'Order']]],
-  ['orderitem_29',['OrderItem',['../struct_order_item.html',1,'OrderItem'],['../struct_order_item.html#a263e289bd0ba7bab8b10393b1e8fc610',1,'OrderItem::OrderItem()=default'],['../struct_order_item.html#a3184223b70d669d7d198efa5edbfd0dc',1,'OrderItem::OrderItem(const String &amp;code, int qty)']]],
-  ['orderplaced_30',['orderPlaced',['../class_pos_u_i.html#a432e51854eca427826a8a3c88e1c9f62',1,'PosUI']]],
-  ['orderqueue_31',['OrderQueue',['../class_order_queue.html',1,'OrderQueue'],['../class_order_queue.html#a3b69cc03c71ad93880211cd3be3cc44c',1,'OrderQueue::OrderQueue()'],['../class_order_queue.html#a754165d18a7cb489026e80caa2328a4e',1,'OrderQueue::OrderQueue(const OrderQueue &amp;other)']]],
-  ['orderqueue_2ecpp_32',['OrderQueue.cpp',['../_order_queue_8cpp.html',1,'']]],
-  ['orderqueue_2eh_33',['OrderQueue.h',['../_order_queue_8h.html',1,'']]]
+  ['orderhistoryui_28',['OrderHistoryUI',['../class_order_history_u_i.html',1,'OrderHistoryUI'],['../class_order_history_u_i.html#ad286388531b6c7288fa4b2424821e91d',1,'OrderHistoryUI::OrderHistoryUI()']]],
+  ['orderhistoryui_2ecpp_29',['OrderHistoryUI.cpp',['../_order_history_u_i_8cpp.html',1,'']]],
+  ['orderhistoryui_2eh_30',['OrderHistoryUI.h',['../_order_history_u_i_8h.html',1,'']]],
+  ['orderid_31',['orderId',['../struct_order.html#a31c26166519c87a45d2d2a20e812afba',1,'Order']]],
+  ['orderitem_32',['OrderItem',['../struct_order_item.html',1,'OrderItem'],['../struct_order_item.html#a263e289bd0ba7bab8b10393b1e8fc610',1,'OrderItem::OrderItem()=default'],['../struct_order_item.html#a3184223b70d669d7d198efa5edbfd0dc',1,'OrderItem::OrderItem(const String &amp;code, int qty)']]],
+  ['orderplaced_33',['orderPlaced',['../class_pos_u_i.html#a432e51854eca427826a8a3c88e1c9f62',1,'PosUI']]],
+  ['orderqueue_34',['OrderQueue',['../class_order_queue.html',1,'OrderQueue'],['../class_order_queue.html#a3b69cc03c71ad93880211cd3be3cc44c',1,'OrderQueue::OrderQueue()'],['../class_order_queue.html#a754165d18a7cb489026e80caa2328a4e',1,'OrderQueue::OrderQueue(const OrderQueue &amp;other)']]],
+  ['orderqueue_2ecpp_35',['OrderQueue.cpp',['../_order_queue_8cpp.html',1,'']]],
+  ['orderqueue_2eh_36',['OrderQueue.h',['../_order_queue_8h.html',1,'']]]
 ];

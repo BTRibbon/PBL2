@@ -175,7 +175,7 @@ bool StaffManagementUI::submitStaffModal(Vector<AccountRecord>& accounts,
 	}
 	if (!isValidAccountToken(trimmedUser)) {
 		statusVersion++;
-		statusMessage = "Tên tài khoản không được chứa dấu cách hoặc ký tự đặc biệt ngoài ASCII!";
+		statusMessage = "Tên tài khoản không được chứa khoảng trắng hoặc ký tự có dấu!";
 		return false;
 	}
 
@@ -572,8 +572,8 @@ void StaffManagementUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Acc
 
 	DrawUiText("Quản lý Nhân Sự & Tài Khoản", 245, 104, 24, Color{35, 55, 53, 255});
 	String subTitle = isChainMgr
-		? String("Quản lý tài khoản, phân quyền và mật khẩu cho toàn bộ Quản lý & Nhân viên hệ thống")
-		: (String("Quản lý danh sách và tài khoản nhân viên thuộc chi nhánh ") + currentUser.getBranchId());
+		? String("Danh sách nhân sự toàn hệ thống")
+		: (String("Nhân viên chi nhánh ") + currentUser.getBranchId());
 	DrawUiTextFitted(subTitle.c_str(), 245, 134, 1000, 13, Color{104, 115, 108, 255});
 
 	Rectangle searchBox = isChainMgr ? Rectangle{720, 154, 310, 34} : Rectangle{245, 154, 420, 34};
@@ -616,7 +616,7 @@ void StaffManagementUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Acc
 	DrawRectangle(245, tableY, 985, 34, Color{232, 238, 233, 255});
 	DrawUiText("MÃ NV", 265, tableY + 9, 12, Color{35, 55, 53, 255});
 	DrawUiText("HỌ VÀ TÊN", 380, tableY + 9, 12, Color{35, 55, 53, 255});
-	DrawUiText("TÀI KHOẢN (USERNAME)", 575, tableY + 9, 12, Color{35, 55, 53, 255});
+	DrawUiText("TÀI KHOẢN", 575, tableY + 9, 12, Color{35, 55, 53, 255});
 	DrawUiText("VAI TRÒ", 780, tableY + 9, 12, Color{35, 55, 53, 255});
 	DrawUiText("CHI NHÁNH", 915, tableY + 9, 12, Color{35, 55, 53, 255});
 	DrawUiText("THAO TÁC", 1080, tableY + 9, 12, Color{35, 55, 53, 255});
@@ -649,11 +649,13 @@ void StaffManagementUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Acc
 		DrawUiTextFitted(acc.name.c_str(), 380, rowY + 12, 180, 13, Color{45, 56, 50, 255});
 		DrawUiTextFitted(acc.username.c_str(), 575, rowY + 12, 190, 13, Color{35, 105, 78, 255});
 
-		Rectangle rolePill = {775, static_cast<float>(rowY + 8), 115, 26};
+		Rectangle rolePill = {770, static_cast<float>(rowY + 8), 124, 26};
 		Color roleCol = (acc.role == "ChainManager") ? Color{195, 65, 50, 255}
 			: ((acc.role == "Manager") ? Color{180, 110, 40, 255} : Color{60, 95, 75, 255});
+		const char* roleLabel = (acc.role == "ChainManager") ? "Giám đốc chuỗi"
+			: ((acc.role == "Manager") ? "Quản lý" : "Nhân viên");
 		DrawRectangleRounded(rolePill, 0.25f, 4, Color{238, 243, 240, 255});
-		DrawUiTextInRect(acc.role.c_str(), rolePill, 12, roleCol, 0, 4.0f);
+		DrawUiTextInRect(roleLabel, rolePill, 11.5f, roleCol, 0, 4.0f);
 
 		DrawUiTextFitted(acc.branchId.c_str(), 915, rowY + 12, 100, 13, Color{104, 115, 108, 255});
 
@@ -678,36 +680,35 @@ void StaffManagementUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Acc
 		DrawRectangleRounded(modal, 0.05f, 8, RAYWHITE);
 		DrawRectangleRoundedLines(modal, 0.05f, 8, Color{35, 105, 78, 255});
 
-		const char* title = (staffModalMode == 0) ? "THÊM NHÂN SỰ MỚI" : "CHỈNH SỬA TÀI KHOẢN NHÂN SỰ";
-		DrawUiTextFitted(title, modal.x + 30, modal.y + 22, 460, 18, Color{35, 55, 53, 255});
-		DrawUiTextFitted("Cho phép chỉnh sửa cả Tài khoản (Username) và Mật khẩu (Password)", modal.x + 30, modal.y + 46, 460, 12, Color{104, 115, 108, 255});
+		const char* title = (staffModalMode == 0) ? "THÊM NHÂN SỰ MỚI" : "CHỈNH SỬA NHÂN SỰ";
+		DrawUiTextFitted(title, modal.x + 30, modal.y + 26, 460, 19, Color{35, 55, 53, 255});
 
-		DrawUiText("Họ và tên nhân viên:", modal.x + 30, modal.y + 68, 12, Color{35, 55, 53, 255});
+		DrawUiText("Họ và tên:", modal.x + 30, modal.y + 68, 12, Color{35, 55, 53, 255});
 		Rectangle nameBox = {modal.x + 30, modal.y + 88, 460, 36};
 		DrawUiInputBox(nameBox, inputStaffName, "Nhập họ và tên...", staffModalField == 0, rawMouse);
 
-		DrawUiText("Tên tài khoản (Username):", modal.x + 30, modal.y + 134, 12, Color{35, 55, 53, 255});
+		DrawUiText("Tên tài khoản:", modal.x + 30, modal.y + 134, 12, Color{35, 55, 53, 255});
 		Rectangle userBox = {modal.x + 30, modal.y + 154, 460, 36};
-		DrawUiInputBox(userBox, inputStaffUsername, "employee0101...", staffModalField == 1, rawMouse);
+		DrawUiInputBox(userBox, inputStaffUsername, "Nhập tên tài khoản...", staffModalField == 1, rawMouse);
 
-		DrawUiText(staffModalMode == 0 ? "Mật khẩu khởi tạo (>= 4 ký tự):" : "Mật khẩu mới (để trống nếu không đổi):",
+		DrawUiText(staffModalMode == 0 ? "Mật khẩu khởi tạo:" : "Mật khẩu mới (để trống nếu không đổi):",
 			modal.x + 30, modal.y + 200, 12, Color{35, 55, 53, 255});
 		Rectangle passBox = {modal.x + 30, modal.y + 220, 460, 36};
-		DrawUiInputBox(passBox, inputStaffPassword, "Nhập mật khẩu...", staffModalField == 2, rawMouse);
+		DrawUiInputBox(passBox, inputStaffPassword, "Từ 4 ký tự trở lên...", staffModalField == 2, rawMouse);
 
 		bool editingChainMgr = (staffModalMode == 1 && editingAccountIdx >= 0 &&
 			editingAccountIdx < accounts.size() && accounts[editingAccountIdx].role == "ChainManager");
 
 		if (isChainMgr && !editingChainMgr) {
-			DrawUiText("Vai trò nhân sự:", modal.x + 30, modal.y + 266, 12, Color{35, 55, 53, 255});
+			DrawUiText("Vai trò:", modal.x + 30, modal.y + 266, 12, Color{35, 55, 53, 255});
 			Rectangle empPill = {modal.x + 30, modal.y + 286, 150, 32};
 			Rectangle mgrPill = {modal.x + 190, modal.y + 286, 150, 32};
 			Anim::Button(empPill, inputStaffRole == "Employee" ? Color{35, 105, 78, 255} : Color{232, 238, 233, 255}, rawMouse, true, 0.25f);
-			DrawUiTextInRect("Nhân viên (Employee)", empPill, 11, inputStaffRole == "Employee" ? RAYWHITE : Color{35, 55, 53, 255}, 0, 4.0f);
+			DrawUiTextInRect("Nhân viên", empPill, 12, inputStaffRole == "Employee" ? RAYWHITE : Color{35, 55, 53, 255}, 0, 4.0f);
 			Anim::Button(mgrPill, inputStaffRole == "Manager" ? Color{180, 110, 40, 255} : Color{232, 238, 233, 255}, rawMouse, true, 0.25f);
-			DrawUiTextInRect("Quản lý (Manager)", mgrPill, 11, inputStaffRole == "Manager" ? RAYWHITE : Color{35, 55, 53, 255}, 0, 4.0f);
+			DrawUiTextInRect("Quản lý chi nhánh", mgrPill, 12, inputStaffRole == "Manager" ? RAYWHITE : Color{35, 55, 53, 255}, 0, 4.0f);
 
-			DrawUiText("Chi nhánh trực thuộc:", modal.x + 30, modal.y + 328, 12, Color{35, 55, 53, 255});
+			DrawUiText("Chi nhánh:", modal.x + 30, modal.y + 328, 12, Color{35, 55, 53, 255});
 			const int maxVisBr = 4;
 			int maxScroll = maxVal(0, branches.size() - maxVisBr);
 			int scroll = clampVal(modalBranchScroll, 0, maxScroll);
@@ -729,12 +730,12 @@ void StaffManagementUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Acc
 				Anim::ArrowButton({bx + shown * (pillW + 8.0f), modal.y + 348, 26, 30}, Anim::ArrowDir::Right, rawMouse, scroll < maxScroll, Color{35, 55, 53, 255});
 			}
 		} else {
-			Rectangle scopeBadge = {modal.x + 30, modal.y + 286, 460, 42};
+			Rectangle scopeBadge = {modal.x + 30, modal.y + 286, 460, 40};
 			DrawRectangleRounded(scopeBadge, 0.2f, 4, Color{238, 243, 240, 255});
 			String scopeNote = editingChainMgr
-				? String("Vai trò cố định: ChainManager (Giám đốc toàn chuỗi - ALL)")
-				: (String("Phạm vi tạo/sửa cố định: Nhân viên thuộc chi nhánh ") + currentUser.getBranchId());
-			DrawUiTextInRect(scopeNote.c_str(), scopeBadge, 12, Color{35, 105, 78, 255}, -1, 12.0f);
+				? String("Vai trò: Giám đốc chuỗi (Toàn hệ thống)")
+				: (String("Chi nhánh trực thuộc: ") + currentUser.getBranchId());
+			DrawUiTextInRect(scopeNote.c_str(), scopeBadge, 12.5f, Color{35, 105, 78, 255}, -1, 12.0f);
 		}
 
 		Rectangle saveBtn = {modal.x + 30, modal.y + 415, 220, 42};

@@ -28,6 +28,7 @@ var hierarchy =
     [ "OpeningHours", "class_opening_hours.html", null ],
     [ "OperatingSchedule", "class_operating_schedule.html", null ],
     [ "Order", "struct_order.html", null ],
+    [ "OrderHistoryUI", "class_order_history_u_i.html", null ],
     [ "OrderItem", "struct_order_item.html", null ],
     [ "OrderQueue", "class_order_queue.html", null ],
     [ "PosUI", "class_pos_u_i.html", null ],

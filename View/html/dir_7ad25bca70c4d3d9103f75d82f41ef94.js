@@ -4,6 +4,8 @@ var dir_7ad25bca70c4d3d9103f75d82f41ef94 =
     [ "DutMapUI.h", "_dut_map_u_i_8h.html", "_dut_map_u_i_8h" ],
     [ "ManagementUI.cpp", "_management_u_i_8cpp.html", null ],
     [ "ManagementUI.h", "_management_u_i_8h.html", "_management_u_i_8h" ],
+    [ "OrderHistoryUI.cpp", "_order_history_u_i_8cpp.html", null ],
+    [ "OrderHistoryUI.h", "_order_history_u_i_8h.html", "_order_history_u_i_8h" ],
     [ "PosUI.cpp", "_pos_u_i_8cpp.html", null ],
     [ "PosUI.h", "_pos_u_i_8h.html", "_pos_u_i_8h" ],
     [ "ReportUI.cpp", "_report_u_i_8cpp.html", null ],

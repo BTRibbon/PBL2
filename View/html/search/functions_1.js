@@ -10,9 +10,10 @@ var searchData=
   ['buildfilteredindices_7',['buildFilteredIndices',['../class_pos_u_i.html#a636b85d8fa91d8609d43418579c7661f',1,'PosUI']]],
   ['buildfilteredingredientindices_8',['buildFilteredIngredientIndices',['../class_management_u_i.html#aaca613d28740e4467b5fc1cd1e020b22',1,'ManagementUI']]],
   ['buildfilteredmenuindices_9',['buildFilteredMenuIndices',['../class_management_u_i.html#adb944e65a597fcc96f3dac1ad5f61626',1,'ManagementUI']]],
-  ['buildreportstats_10',['buildReportStats',['../class_report_u_i.html#aa9639a1ef824dc4b8f3525ff939bd281',1,'ReportUI']]],
-  ['builduserassignedschedules_11',['buildUserAssignedSchedules',['../class_management_u_i.html#a4f508aa9e85cf13551800aec98900622',1,'ManagementUI']]],
-  ['buildvisibleaccountindices_12',['buildVisibleAccountIndices',['../class_staff_management_u_i.html#a9fe45c0b153aea026cf74db4306ea9e6',1,'StaffManagementUI']]],
-  ['buildvisibleschedules_13',['buildVisibleSchedules',['../class_management_u_i.html#a644addaa9db3a41e72425d2588b9565a',1,'ManagementUI']]],
-  ['button_14',['Button',['../namespace_anim.html#abeec30e4bead74ad0caf357b01b077ba',1,'Anim::Button(Rectangle bounds, Color base, Color hover, Vector2 mouse, bool enabled, float roundness, bool drawShadow)'],['../namespace_anim.html#a9375380cf0a9a30da943705f8214ed11',1,'Anim::Button(Rectangle bounds, Color base, Vector2 mouse, bool enabled, float roundness)']]]
+  ['buildfilteredorderindices_10',['buildFilteredOrderIndices',['../class_order_history_u_i.html#aa3bf5b3bacc4a1573ca12f1b42dbbb03',1,'OrderHistoryUI']]],
+  ['buildreportstats_11',['buildReportStats',['../class_report_u_i.html#aa9639a1ef824dc4b8f3525ff939bd281',1,'ReportUI']]],
+  ['builduserassignedschedules_12',['buildUserAssignedSchedules',['../class_management_u_i.html#a4f508aa9e85cf13551800aec98900622',1,'ManagementUI']]],
+  ['buildvisibleaccountindices_13',['buildVisibleAccountIndices',['../class_staff_management_u_i.html#a9fe45c0b153aea026cf74db4306ea9e6',1,'StaffManagementUI']]],
+  ['buildvisibleschedules_14',['buildVisibleSchedules',['../class_management_u_i.html#a644addaa9db3a41e72425d2588b9565a',1,'ManagementUI']]],
+  ['button_15',['Button',['../namespace_anim.html#abeec30e4bead74ad0caf357b01b077ba',1,'Anim::Button(Rectangle bounds, Color base, Color hover, Vector2 mouse, bool enabled, float roundness, bool drawShadow)'],['../namespace_anim.html#a9375380cf0a9a30da943705f8214ed11',1,'Anim::Button(Rectangle bounds, Color base, Vector2 mouse, bool enabled, float roundness)']]]
 ];

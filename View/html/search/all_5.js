@@ -17,10 +17,11 @@ var searchData=
   ['foldvietnamesecodepoint_14',['foldVietnameseCodepoint',['../namespace_search_utils.html#a531c8f12dae178d4697f096f5d87bf32',1,'SearchUtils']]],
   ['formatassignedstaffsummary_15',['formatAssignedStaffSummary',['../class_management_u_i.html#a7bf8a1d4010ee2f2ff1cc211509c4010',1,'ManagementUI']]],
   ['formatcurrency_16',['formatCurrency',['../class_data_manager.html#aaa383a73b63c559ef90df27a30b8e9ff',1,'DataManager']]],
-  ['from_17',['from',['../struct_cart_flyer.html#aa2d11fb67064a958108c9d52273a208d',1,'CartFlyer']]],
-  ['fromfloat_18',['fromFloat',['../class_string.html#a9bf19da72cd6c2883b833c90b9451b5f',1,'String']]],
-  ['fromint_19',['fromInt',['../class_string.html#a5f3dceaf38b2ceccde43a211ba6078e0',1,'String']]],
-  ['front_20',['front',['../class_vector.html#a0061cc9127a9cbf541439121998a1fdd',1,'Vector::front()'],['../class_vector.html#ae891494a5654af2db2a00d162c50985a',1,'Vector::front() const']]],
-  ['front_5f_21',['front_',['../class_order_queue.html#a310ce45d1752bc1f23594a91b904ef50',1,'OrderQueue']]],
-  ['fulltimeschedule_22',['FullTimeSchedule',['../class_full_time_schedule.html',1,'FullTimeSchedule'],['../class_full_time_schedule.html#a3b4785a4cf740bb5938d8ca47031a3d8',1,'FullTimeSchedule::FullTimeSchedule()']]]
+  ['formatorderitems_17',['formatOrderItems',['../class_order_history_u_i.html#afd49877be23777c08843db1986da3587',1,'OrderHistoryUI']]],
+  ['from_18',['from',['../struct_cart_flyer.html#aa2d11fb67064a958108c9d52273a208d',1,'CartFlyer']]],
+  ['fromfloat_19',['fromFloat',['../class_string.html#a9bf19da72cd6c2883b833c90b9451b5f',1,'String']]],
+  ['fromint_20',['fromInt',['../class_string.html#a5f3dceaf38b2ceccde43a211ba6078e0',1,'String']]],
+  ['front_21',['front',['../class_vector.html#a0061cc9127a9cbf541439121998a1fdd',1,'Vector::front()'],['../class_vector.html#ae891494a5654af2db2a00d162c50985a',1,'Vector::front() const']]],
+  ['front_5f_22',['front_',['../class_order_queue.html#a310ce45d1752bc1f23594a91b904ef50',1,'OrderQueue']]],
+  ['fulltimeschedule_23',['FullTimeSchedule',['../class_full_time_schedule.html',1,'FullTimeSchedule'],['../class_full_time_schedule.html#a3b4785a4cf740bb5938d8ca47031a3d8',1,'FullTimeSchedule::FullTimeSchedule()']]]
 ];

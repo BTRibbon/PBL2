@@ -1,7 +1,7 @@
 var searchData=
 [
   ['tài_20khoản_20đăng_20nhập_20mẫu_0',['Tài khoản đăng nhập mẫu',['../index.html#autotoc_md2',1,'']]],
-  ['tablescrolloffset_1',['tableScrollOffset',['../class_staff_management_u_i.html#a7c321669a20f22dcedb74575b625ed4b',1,'StaffManagementUI']]],
+  ['tablescrolloffset_1',['tableScrollOffset',['../class_order_history_u_i.html#aaaec83590b2af28d66eff97ad35d16c0',1,'OrderHistoryUI::tableScrollOffset'],['../class_staff_management_u_i.html#a7c321669a20f22dcedb74575b625ed4b',1,'StaffManagementUI::tableScrollOffset']]],
   ['tail_5f_2',['tail_',['../class_branch_list.html#ab59e8dac990c683143ae7e65106f43a6',1,'BranchList']]],
   ['takestock_3',['takeStock',['../class_warehouse.html#a2fdc6faab935d05e821bcb8ebaa9fe02',1,'Warehouse']]],
   ['targetbranchidx_4',['targetBranchIdx',['../class_dut_map_u_i.html#a414767811c41eaa43ec84ef862b0a03b',1,'DutMapUI']]],

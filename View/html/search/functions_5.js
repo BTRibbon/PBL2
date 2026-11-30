@@ -16,8 +16,9 @@ var searchData=
   ['foldvietnamesecodepoint_13',['foldVietnameseCodepoint',['../namespace_search_utils.html#a531c8f12dae178d4697f096f5d87bf32',1,'SearchUtils']]],
   ['formatassignedstaffsummary_14',['formatAssignedStaffSummary',['../class_management_u_i.html#a7bf8a1d4010ee2f2ff1cc211509c4010',1,'ManagementUI']]],
   ['formatcurrency_15',['formatCurrency',['../class_data_manager.html#aaa383a73b63c559ef90df27a30b8e9ff',1,'DataManager']]],
-  ['fromfloat_16',['fromFloat',['../class_string.html#a9bf19da72cd6c2883b833c90b9451b5f',1,'String']]],
-  ['fromint_17',['fromInt',['../class_string.html#a5f3dceaf38b2ceccde43a211ba6078e0',1,'String']]],
-  ['front_18',['front',['../class_vector.html#a0061cc9127a9cbf541439121998a1fdd',1,'Vector::front()'],['../class_vector.html#ae891494a5654af2db2a00d162c50985a',1,'Vector::front() const']]],
-  ['fulltimeschedule_19',['FullTimeSchedule',['../class_full_time_schedule.html#a3b4785a4cf740bb5938d8ca47031a3d8',1,'FullTimeSchedule']]]
+  ['formatorderitems_16',['formatOrderItems',['../class_order_history_u_i.html#afd49877be23777c08843db1986da3587',1,'OrderHistoryUI']]],
+  ['fromfloat_17',['fromFloat',['../class_string.html#a9bf19da72cd6c2883b833c90b9451b5f',1,'String']]],
+  ['fromint_18',['fromInt',['../class_string.html#a5f3dceaf38b2ceccde43a211ba6078e0',1,'String']]],
+  ['front_19',['front',['../class_vector.html#a0061cc9127a9cbf541439121998a1fdd',1,'Vector::front()'],['../class_vector.html#ae891494a5654af2db2a00d162c50985a',1,'Vector::front() const']]],
+  ['fulltimeschedule_20',['FullTimeSchedule',['../class_full_time_schedule.html#a3b4785a4cf740bb5938d8ca47031a3d8',1,'FullTimeSchedule']]]
 ];

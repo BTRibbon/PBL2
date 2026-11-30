@@ -24,6 +24,7 @@ var annotated_dup =
     [ "OpeningHours", "class_opening_hours.html", "class_opening_hours" ],
     [ "OperatingSchedule", "class_operating_schedule.html", "class_operating_schedule" ],
     [ "Order", "struct_order.html", "struct_order" ],
+    [ "OrderHistoryUI", "class_order_history_u_i.html", "class_order_history_u_i" ],
     [ "OrderItem", "struct_order_item.html", "struct_order_item" ],
     [ "OrderQueue", "class_order_queue.html", "class_order_queue" ],
     [ "PosUI", "class_pos_u_i.html", "class_pos_u_i" ],

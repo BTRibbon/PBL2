@@ -134,8 +134,8 @@ public:
 	bool isDialogOpen() const { return isMenuDialogOpen || isIngredientDialogOpen || isHoursDialogOpen; }
 	bool isInputFocused(int activeTab) const {
 		if (isDialogOpen()) return true;
-		if (activeTab == 3) return isMenuSearchFocused || isIngSearchFocused;
-		if (activeTab == 4) return focusedField >= 0;
+		if (activeTab == 4) return isMenuSearchFocused || isIngSearchFocused;
+		if (activeTab == 5) return focusedField >= 0;
 		return false;
 	}
 };

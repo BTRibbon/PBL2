@@ -31,7 +31,7 @@ var searchData=
   ['ismenudialogopen_28',['isMenuDialogOpen',['../class_management_u_i.html#a897629f01a7863bc8760bc4e2c9426a4',1,'ManagementUI']]],
   ['ismenusearchfocused_29',['isMenuSearchFocused',['../class_management_u_i.html#a0e64bfec8f2374c808e408c47e171afe',1,'ManagementUI']]],
   ['ispresent_30',['isPresent',['../struct_attendance_record.html#a937dd1f8959aeb774d4d9c5b55d7ef55',1,'AttendanceRecord']]],
-  ['issearchfocused_31',['isSearchFocused',['../class_staff_management_u_i.html#a4ccfc9b50c33c1961018589c46504686',1,'StaffManagementUI']]],
+  ['issearchfocused_31',['isSearchFocused',['../class_order_history_u_i.html#a3893c748334ce9613e38d7a3c53a3513',1,'OrderHistoryUI::isSearchFocused'],['../class_staff_management_u_i.html#a4ccfc9b50c33c1961018589c46504686',1,'StaffManagementUI::isSearchFocused']]],
   ['isstaffmodalopen_32',['isStaffModalOpen',['../class_staff_management_u_i.html#ae2f6739ea522979fe055ba5319d056ff',1,'StaffManagementUI']]],
   ['istargetcustom_33',['isTargetCustom',['../class_dut_map_u_i.html#ab5ce138707445c68c4634a52dcf80481',1,'DutMapUI']]],
   ['item_34',['item',['../struct_menu_lookup_1_1_node.html#a7c755d52d146cc58997faa3216a8138c',1,'MenuLookup::Node']]],

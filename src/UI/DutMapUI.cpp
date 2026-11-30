@@ -580,24 +580,28 @@ bool DutMapUI::handleClick(Vector2 mouse, Vector<Branch>& branches, RestaurantCh
 	}
 
 	if (isChainMgr) {
-		Rectangle addBrBtn = {px, 478, pw, 28};
+		Rectangle addBrBtn = {px, 424, pw, 28};
 		if (CheckCollisionPointRec(mouse, addBrBtn)) {
 			openAddBranchModal(branches);
 			return false;
 		}
 
-		const float branchRowStartY = 514.0f;
+		const float branchRowStartY = 460.0f;
 		const float branchRowHeight = 26.0f;
-		for (int i = 0; i < branches.size(); ++i) {
-			float rowY = branchRowStartY + i * branchRowHeight;
-			if (rowY > 690) break;
+		const int maxVisBr = 9;
+		int maxScroll = maxVal(0, branches.size() - maxVisBr);
+		branchListScroll = clampVal(branchListScroll, 0, maxScroll);
+		for (int r = 0; r < maxVisBr; ++r) {
+			int i = branchListScroll + r;
+			if (i >= branches.size()) break;
+			float rowY = branchRowStartY + r * branchRowHeight;
 			Rectangle editBtn = {px + pw - 74, rowY, 34, 20};
 			Rectangle delBtn = {px + pw - 36, rowY, 34, 20};
 			if (CheckCollisionPointRec(mouse, editBtn)) {
 				openEditBranchModal(i, branches);
 				return false;
 			}
-			if (CheckCollisionPointRec(mouse, delBtn)) {
+			if (branches.size() > 1 && CheckCollisionPointRec(mouse, delBtn)) {
 				deleteBranch(i, branches, chain, accounts, statusMessage, statusVersion);
 				return true;
 			}
@@ -615,8 +619,8 @@ void DutMapUI::draw(Vector2 mouse, const Vector<Branch>& branches, Employee* cur
 	int expCount = minVal(totalExplored, static_cast<int>(pathProgress));
 	bool searchFinished = (pathProgress >= static_cast<float>(totalExplored));
 
-	DrawUiText("Bản Đồ Khu Vực ĐH Bách Khoa & Tìm Đường", 245, 104, 24, Color{35, 55, 53, 255});
-	DrawUiTextFitted("Khu vực: ĐH Bách Khoa - Chợ Hoà Khánh - Ngô Sĩ Liên - Âu Cơ  •  Nhấp chọn 2 điểm để tìm lộ trình tối ưu",
+	DrawUiText("Bản Đồ & Tìm Đường Giao Hàng", 245, 104, 24, Color{35, 55, 53, 255});
+	DrawUiTextFitted("Nhấp chọn chi nhánh xuất phát và vị trí nhận hàng trên bản đồ để tìm đường ngắn nhất",
 		245, 136, 1000, 13, Color{104, 115, 108, 255});
 
 	float mapW = DutMap::COLS * mapCellSize;
@@ -777,7 +781,7 @@ void DutMapUI::draw(Vector2 mouse, const Vector<Branch>& branches, Employee* cur
 	const float rpx = 995.0f;
 	const float rpw = 245.0f;
 
-	DrawUiTextFitted(useAStar ? "THUẬT TOÁN A* (TỐI ƯU)" : "THUẬT TOÁN DIJKSTRA", rpx, 186, rpw, 13,
+	DrawUiTextFitted(useAStar ? "LỘ TRÌNH GIAO HÀNG (A*)" : "LỘ TRÌNH GIAO HÀNG (DIJKSTRA)", rpx, 186, rpw, 13,
 		useAStar ? Color{215, 105, 30, 255} : Color{35, 125, 75, 255});
 
 	String startName = (startBranchIdx >= 0 && startBranchIdx < branches.size())
@@ -827,36 +831,27 @@ void DutMapUI::draw(Vector2 mouse, const Vector<Branch>& branches, Employee* cur
 
 	Rectangle algoBtn = {rpx, 352, rpw, 32};
 	Anim::Button(algoBtn, Color{224, 231, 220, 255}, mouse, true, 0.2f);
-	DrawUiTextInRect(useAStar ? "Đổi sang: Thuật toán Dijkstra" : "Đổi sang: Thuật toán A*",
+	DrawUiTextInRect(useAStar ? "Chuyển sang: Dijkstra" : "Chuyển sang: A*",
 		algoBtn, 12, Color{54, 66, 58, 255}, 0, 6.0f);
 
-	Rectangle infoCard = {rpx, 392, rpw, 46};
-	DrawRectangleRounded(infoCard, 0.15f, 4, Color{242, 245, 241, 255});
-	DrawRectangleRoundedLines(infoCard, 0.15f, 4, Color{215, 224, 218, 255});
-	if (useAStar) {
-		DrawUiTextFitted("Thuật toán A* (Heuristic + Min-Heap)", rpx + 8, 396, rpw - 16, 11, Color{215, 105, 30, 255});
-		DrawUiTextFitted("Kết hợp chi phí thực tế & khoảng cách Manhattan", rpx + 8, 410, rpw - 16, 10, Color{85, 102, 92, 255});
-		DrawUiTextFitted("định hướng trực tiếp tới đích, duyệt ít ô hơn.", rpx + 8, 423, rpw - 16, 10, Color{85, 102, 92, 255});
-	} else {
-		DrawUiTextFitted("Thuật toán Dijkstra (Quét lan toả + Min-Heap)", rpx + 8, 396, rpw - 16, 11, Color{35, 125, 75, 255});
-		DrawUiTextFitted("Duyệt đều theo hình gợn sóng mở rộng mọi hướng,", rpx + 8, 410, rpw - 16, 10, Color{85, 102, 92, 255});
-		DrawUiTextFitted("đảm bảo tìm thấy đường ngắn nhất tuyệt đối.", rpx + 8, 423, rpw - 16, 10, Color{85, 102, 92, 255});
-	}
-
-	DrawLine(static_cast<int>(rpx), 448, static_cast<int>(rpx + rpw), 448, Color{225, 232, 226, 255});
+	DrawLine(static_cast<int>(rpx), 394, static_cast<int>(rpx + rpw), 394, Color{225, 232, 226, 255});
 
 	if (isChainMgr) {
-		DrawUiText("QUẢN LÝ CHI NHÁNH (GĐ CHUỖI)", rpx, 458, 12, Color{35, 55, 53, 255});
+		DrawUiText("QUẢN LÝ CHI NHÁNH", rpx, 404, 12, Color{35, 55, 53, 255});
 
-		Rectangle addBrBtn = {rpx, 478, rpw, 28};
+		Rectangle addBrBtn = {rpx, 424, rpw, 28};
 		Anim::Button(addBrBtn, Color{35, 105, 78, 255}, mouse, true, 0.2f);
 		DrawUiTextInRect("+ THÊM CHI NHÁNH MỚI", addBrBtn, 11, RAYWHITE, 0, 4.0f);
 
-		const float branchRowStartY = 514.0f;
+		const float branchRowStartY = 460.0f;
 		const float branchRowHeight = 26.0f;
-		for (int i = 0; i < branches.size(); ++i) {
-			float rowY = branchRowStartY + i * branchRowHeight;
-			if (rowY > 690) break;
+		const int maxVisBr = 9;
+		int maxScroll = maxVal(0, branches.size() - maxVisBr);
+		int scroll = clampVal(branchListScroll, 0, maxScroll);
+		for (int r = 0; r < maxVisBr; ++r) {
+			int i = scroll + r;
+			if (i >= branches.size()) break;
+			float rowY = branchRowStartY + r * branchRowHeight;
 			String binfo = branches[i].getId() + " - " + branches[i].getName();
 			DrawUiTextFitted(binfo.c_str(), rpx, rowY + 3, rpw - 78, 11, Color{45, 56, 50, 255});
 
@@ -868,12 +863,16 @@ void DutMapUI::draw(Vector2 mouse, const Vector<Branch>& branches, Employee* cur
 			DrawUiTextInRect("Xoá", delBtn, 10, RAYWHITE, 0, 2.0f);
 		}
 	} else {
-		DrawUiText("DANH SÁCH CHI NHÁNH", rpx, 458, 12, Color{35, 55, 53, 255});
-		const float branchRowStartY = 484.0f;
+		DrawUiText("DANH SÁCH CHI NHÁNH", rpx, 404, 12, Color{35, 55, 53, 255});
+		const float branchRowStartY = 430.0f;
 		const float branchRowHeight = 26.0f;
-		for (int i = 0; i < branches.size(); ++i) {
-			float rowY = branchRowStartY + i * branchRowHeight;
-			if (rowY > 690) break;
+		const int maxVisBr = 10;
+		int maxScroll = maxVal(0, branches.size() - maxVisBr);
+		int scroll = clampVal(branchListScroll, 0, maxScroll);
+		for (int r = 0; r < maxVisBr; ++r) {
+			int i = scroll + r;
+			if (i >= branches.size()) break;
+			float rowY = branchRowStartY + r * branchRowHeight;
 			String binfo = branches[i].getId() + " - " + branches[i].getName();
 			DrawUiTextFitted(binfo.c_str(), rpx, rowY + 3, rpw, 11, Color{45, 56, 50, 255});
 		}
@@ -887,7 +886,9 @@ void DutMapUI::draw(Vector2 mouse, const Vector<Branch>& branches, Employee* cur
 
 		const char* title = branchModalMode == 0 ? "THÊM CHI NHÁNH MỚI" : "CHỈNH SỬA CHI NHÁNH";
 		DrawUiTextFitted(title, modal.x + 30, modal.y + 24, 420, 18, Color{35, 55, 53, 255});
-		DrawUiTextFitted("Tự động sinh 1 tài khoản Quản lý và 3 Nhân viên khi thêm", modal.x + 30, modal.y + 48, 420, 12, Color{104, 115, 108, 255});
+		if (branchModalMode == 0) {
+			DrawUiTextFitted("Hệ thống tự động tạo tài khoản Quản lý & Nhân viên cho chi nhánh mới", modal.x + 30, modal.y + 48, 420, 12, Color{104, 115, 108, 255});
+		}
 
 		DrawUiText("Mã chi nhánh (VD: BR005):", modal.x + 30, modal.y + 70, 12, Color{35, 55, 53, 255});
 		Rectangle idBox = {modal.x + 30, modal.y + 90, 420, 36};
@@ -904,8 +905,6 @@ void DutMapUI::draw(Vector2 mouse, const Vector<Branch>& branches, Employee* cur
 		DrawUiText("Toạ độ Y trên bản đồ (0..19):", modal.x + 250, modal.y + 208, 12, Color{35, 55, 53, 255});
 		Rectangle yBox = {modal.x + 250, modal.y + 228, 200, 36};
 		DrawUiInputBox(yBox, toString(inputBranchGridY), "3", branchModalField == 3, mouse);
-
-		DrawUiTextFitted("Nhấn Tab để chuyển ô  •  Enter để Lưu  •  Esc để Huỷ", modal.x + 30, modal.y + 280, 420, 12, Color{104, 115, 108, 255});
 
 		Rectangle saveBtn = {modal.x + 30, modal.y + 340, 200, 42};
 		Rectangle cancelBtn = {modal.x + 250, modal.y + 340, 200, 42};

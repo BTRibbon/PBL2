@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['tablescrolloffset_0',['tableScrollOffset',['../class_staff_management_u_i.html#a7c321669a20f22dcedb74575b625ed4b',1,'StaffManagementUI']]],
+  ['tablescrolloffset_0',['tableScrollOffset',['../class_order_history_u_i.html#aaaec83590b2af28d66eff97ad35d16c0',1,'OrderHistoryUI::tableScrollOffset'],['../class_staff_management_u_i.html#a7c321669a20f22dcedb74575b625ed4b',1,'StaffManagementUI::tableScrollOffset']]],
   ['tail_5f_1',['tail_',['../class_branch_list.html#ab59e8dac990c683143ae7e65106f43a6',1,'BranchList']]],
   ['targetbranchidx_2',['targetBranchIdx',['../class_dut_map_u_i.html#a414767811c41eaa43ec84ef862b0a03b',1,'DutMapUI']]],
   ['targetpoint_3',['targetPoint',['../class_dut_map_u_i.html#a7991148422866304511e9fb1918fda36',1,'DutMapUI']]],

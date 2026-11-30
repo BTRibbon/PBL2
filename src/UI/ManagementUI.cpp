@@ -242,7 +242,7 @@ void ManagementUI::drawMenuTab(Vector2 mouse, Vector2 rawMouse, Employee& curren
 	bool canEditMenu = currentUser.canManageAllBranches();
 
 	Rectangle searchBox = {698, 154, canEditMenu ? 326.0f : 547.0f, 34};
-	DrawUiSearchBox(searchBox, menuSearch, "Tìm tên món, mã món, phân loại (có/không dấu)...", isMenuSearchFocused, rawMouse);
+	DrawUiSearchBox(searchBox, menuSearch, "Tìm tên món, mã món, phân loại...", isMenuSearchFocused, rawMouse);
 
 	if (canEditMenu) {
 		drawButton({1035, 154, 210, 34}, "+ THÊM MÓN MỚI", mouse, true, green);
@@ -257,8 +257,7 @@ void ManagementUI::drawMenuTab(Vector2 mouse, Vector2 rawMouse, Employee& curren
 	int firstIdx = total == 0 ? 0 : menuScrollOffset + 1;
 	int lastIdx = minVal(total, menuScrollOffset + visibleRows);
 	String countText = String("DANH SÁCH MÓN ĂN (") + toString(firstIdx) + "-" +
-		toString(lastIdx) + " / " + toString(total) + " món phù hợp  •  Bảng băm MenuLookup: " +
-		toString(menuLookup.size()) + " mục)";
+		toString(lastIdx) + " / " + toString(total) + " món)";
 	DrawUiTextFitted(countText.c_str(), 245, 200, 880, 13, darkGreen);
 
 	if (total > visibleRows) {
@@ -315,85 +314,74 @@ void ManagementUI::drawMenuTab(Vector2 mouse, Vector2 rawMouse, Employee& curren
 
 	DrawVerticalScrollbar({1236, static_cast<float>(tableY + 38), 8, static_cast<float>(visibleRows * 48 - 2)},
 		total, visibleRows, menuScrollOffset);
-
-	if (!canEditMenu) {
-		DrawUiTextFitted("Lưu ý: Chỉ Giám đốc chuỗi (ChainManager) mới có quyền thêm, sửa, xoá món ăn.",
-			245, 665, 980, 13, amber);
-	}
 }
 
 void ManagementUI::drawMenuDialog(Vector2 mouse) {
 	if (!isMenuDialogOpen) return;
 
-	Rectangle dialog = {380, 135, 520, 460};
+	Rectangle dialog = {380, 145, 520, 440};
 	beginDialogTransition(dialog);
 	DrawRectangleRounded(dialog, 0.05f, 8, panel);
 	DrawRectangleRoundedLines(dialog, 0.05f, 8, green);
 
-	const char* dialogTitle = menuDialogMode == 0 ? "THÊM MÓN ĂN MỚI (GIÁM ĐỐC CHUỖI)" : "CHỈNH SỬA MÓN ĂN";
-	DrawUiTextFitted(dialogTitle, dialog.x + 30, dialog.y + 22, 460, 19, darkGreen);
-	DrawUiTextFitted("Điền thông tin bên dưới rồi nhấn Lưu (hoặc phím Enter)", dialog.x + 30, dialog.y + 50, 460, 12, muted);
+	const char* dialogTitle = menuDialogMode == 0 ? "THÊM MÓN ĂN MỚI" : "CHỈNH SỬA MÓN ĂN";
+	DrawUiTextFitted(dialogTitle, dialog.x + 30, dialog.y + 26, 460, 19, darkGreen);
 
-	DrawUiText("Mã món (Ví dụ: M113):", dialog.x + 30, dialog.y + 84, 13, darkGreen);
-	Rectangle codeBox = {dialog.x + 30, dialog.y + 108, 460, 38};
+	DrawUiText("Mã món (VD: M113):", dialog.x + 30, dialog.y + 72, 13, darkGreen);
+	Rectangle codeBox = {dialog.x + 30, dialog.y + 96, 460, 38};
 	DrawUiInputBox(codeBox, menuCodeInput, "Nhập mã món...", menuDialogField == 0, mouse);
 
-	DrawUiText("Tên món ăn:", dialog.x + 30, dialog.y + 158, 13, darkGreen);
-	Rectangle nameBox = {dialog.x + 30, dialog.y + 182, 460, 38};
+	DrawUiText("Tên món ăn:", dialog.x + 30, dialog.y + 148, 13, darkGreen);
+	Rectangle nameBox = {dialog.x + 30, dialog.y + 172, 460, 38};
 	DrawUiInputBox(nameBox, menuNameInput, "Nhập tên món ăn...", menuDialogField == 1, mouse);
 
-	DrawUiText("Phân loại:", dialog.x + 30, dialog.y + 232, 13, darkGreen);
+	DrawUiText("Phân loại:", dialog.x + 30, dialog.y + 224, 13, darkGreen);
 	const char* categories[] = {"Món chính", "Đồ uống", "Tráng miệng"};
 	for (int c = 0; c < 3; ++c) {
-		Rectangle catPill = {dialog.x + 30 + c * 156.0f, dialog.y + 256, 146, 34};
+		Rectangle catPill = {dialog.x + 30 + c * 156.0f, dialog.y + 248, 146, 34};
 		drawPill(catPill, categories[c], mouse, menuCategoryInput == categories[c]);
 	}
 
-	DrawUiText("Đơn giá (VNĐ):", dialog.x + 30, dialog.y + 304, 13, darkGreen);
-	Rectangle priceBox = {dialog.x + 30, dialog.y + 328, 460, 38};
+	DrawUiText("Đơn giá (VNĐ):", dialog.x + 30, dialog.y + 298, 13, darkGreen);
+	Rectangle priceBox = {dialog.x + 30, dialog.y + 322, 460, 38};
 	DrawUiInputBox(priceBox, menuPriceInput, "Nhập giá bán (VD: 45000)...", menuDialogField == 3, mouse);
 
-	DrawUiTextFitted("Phím Tab: Chuyển ô  •  Enter: Lưu  •  Esc: Đóng", dialog.x + 30, dialog.y + 375, 460, 12, muted);
-
-	drawButton({dialog.x + 30, dialog.y + 402, 220, 40}, "LƯU MÓN ĂN", mouse, true, green);
-	drawButton({dialog.x + 270, dialog.y + 402, 220, 40}, "HỦY BỎ", mouse, true, Color{150, 160, 152, 255});
+	drawButton({dialog.x + 30, dialog.y + 380, 220, 40}, "LƯU MÓN ĂN", mouse, true, green);
+	drawButton({dialog.x + 270, dialog.y + 380, 220, 40}, "HỦY BỎ", mouse, true, Color{150, 160, 152, 255});
 	endDialogTransition();
 }
 
 void ManagementUI::drawIngredientDialog(Vector2 mouse) {
 	if (!isIngredientDialogOpen) return;
 
-	Rectangle dialog = {380, 135, 520, 460};
+	Rectangle dialog = {380, 145, 520, 440};
 	beginDialogTransition(dialog);
 	DrawRectangleRounded(dialog, 0.05f, 8, panel);
 	DrawRectangleRoundedLines(dialog, 0.05f, 8, green);
 
-	DrawUiTextFitted("THÊM LOẠI NGUYÊN LIỆU MỚI", dialog.x + 30, dialog.y + 22, 460, 19, darkGreen);
-	DrawUiTextFitted("Nguyên liệu mới sẽ được áp dụng cho toàn bộ chuỗi chi nhánh", dialog.x + 30, dialog.y + 50, 460, 12, muted);
+	DrawUiTextFitted("THÊM LOẠI NGUYÊN LIỆU MỚI", dialog.x + 30, dialog.y + 26, 460, 19, darkGreen);
 
-	DrawUiText("Mã nguyên liệu (VD: SUGAR, TEA):", dialog.x + 30, dialog.y + 84, 13, darkGreen);
-	Rectangle idBox = {dialog.x + 30, dialog.y + 108, 460, 38};
-	DrawUiInputBox(idBox, ingIdInput, "Nhập mã nguyên liệu viết hoa...", ingDialogField == 0, mouse);
+	DrawUiText("Mã nguyên liệu (VD: SUGAR, TEA):", dialog.x + 30, dialog.y + 72, 13, darkGreen);
+	Rectangle idBox = {dialog.x + 30, dialog.y + 96, 460, 38};
+	DrawUiInputBox(idBox, ingIdInput, "Nhập mã nguyên liệu...", ingDialogField == 0, mouse);
 
-	DrawUiText("Tên nguyên liệu:", dialog.x + 30, dialog.y + 158, 13, darkGreen);
-	Rectangle nameBox = {dialog.x + 30, dialog.y + 182, 460, 38};
+	DrawUiText("Tên nguyên liệu:", dialog.x + 30, dialog.y + 148, 13, darkGreen);
+	Rectangle nameBox = {dialog.x + 30, dialog.y + 172, 460, 38};
 	DrawUiInputBox(nameBox, ingNameInput, "Nhập tên nguyên liệu (VD: Đường cát)...", ingDialogField == 1, mouse);
 
-	DrawUiText("Đơn vị tính:", dialog.x + 30, dialog.y + 232, 13, darkGreen);
+	DrawUiText("Đơn vị tính:", dialog.x + 30, dialog.y + 224, 13, darkGreen);
 	const char* units[] = {"kg", "lít", "hộp", "gói"};
 	for (int u = 0; u < 4; ++u) {
-		Rectangle uPill = {dialog.x + 30 + u * 116.0f, dialog.y + 256, 108, 34};
+		Rectangle uPill = {dialog.x + 30 + u * 116.0f, dialog.y + 248, 108, 34};
 		drawPill(uPill, units[u], mouse, ingUnitInput == units[u]);
 	}
 
-	DrawUiText("Số lượng tồn khởi tạo cho mỗi chi nhánh:", dialog.x + 30, dialog.y + 304, 13, darkGreen);
-	Rectangle stockBox = {dialog.x + 30, dialog.y + 328, 460, 38};
+	DrawUiText("Số lượng khởi tạo mỗi chi nhánh:", dialog.x + 30, dialog.y + 298, 13, darkGreen);
+	Rectangle stockBox = {dialog.x + 30, dialog.y + 322, 460, 38};
 	DrawUiInputBox(stockBox, ingInitialStockInput, "Nhập số lượng ban đầu (VD: 50)...", ingDialogField == 3, mouse);
 
-	DrawUiTextFitted("Phím Tab: Chuyển ô  •  Enter: Lưu  •  Esc: Đóng", dialog.x + 30, dialog.y + 375, 460, 12, muted);
-
-	drawButton({dialog.x + 30, dialog.y + 402, 220, 40}, "THÊM NGUYÊN LIỆU", mouse, true, green);
-	drawButton({dialog.x + 270, dialog.y + 402, 220, 40}, "HỦY BỎ", mouse, true, Color{150, 160, 152, 255});
+	drawButton({dialog.x + 30, dialog.y + 380, 220, 40}, "THÊM NGUYÊN LIỆU", mouse, true, green);
+	drawButton({dialog.x + 270, dialog.y + 380, 220, 40}, "HỦY BỎ", mouse, true, Color{150, 160, 152, 255});
 	endDialogTransition();
 }
 
@@ -401,19 +389,15 @@ void ManagementUI::drawOpeningHoursDialog(Vector2 mouse, const Employee& current
 	if (!isHoursDialogOpen || branches.empty()) return;
 
 	bool isChainMgr = currentUser.canManageAllBranches();
-	Rectangle dialog = {380, 155, 520, 420};
+	Rectangle dialog = {380, 160, 520, 395};
 	beginDialogTransition(dialog);
 	DrawRectangleRounded(dialog, 0.05f, 8, panel);
 	DrawRectangleRoundedLines(dialog, 0.05f, 8, green);
 
-	DrawUiTextFitted("CẤU HÌNH GIỜ MỞ CỬA - ĐÓNG CỬA", dialog.x + 30, dialog.y + 22, 460, 19, darkGreen);
-	const char* roleNote = isChainMgr
-		? "Giám đốc chuỗi: được phép chọn và chỉnh sửa giờ hoạt động cho mọi chi nhánh"
-		: "Quản lý chi nhánh: chỉ được phép chỉnh sửa giờ hoạt động cho chi nhánh trực thuộc";
-	DrawUiTextFitted(roleNote, dialog.x + 30, dialog.y + 48, 460, 12, muted);
+	DrawUiTextFitted("CHỈNH SỬA GIỜ HOẠT ĐỘNG", dialog.x + 30, dialog.y + 26, 460, 19, darkGreen);
 
 	int bIdx = clampVal(hoursDialogBranchIdx, 0, branches.size() - 1);
-	DrawUiText("Chi nhánh áp dụng:", dialog.x + 30, dialog.y + 78, 13, darkGreen);
+	DrawUiText("Chi nhánh:", dialog.x + 30, dialog.y + 68, 13, darkGreen);
 
 	if (isChainMgr) {
 		const int visBr = 3;
@@ -421,49 +405,46 @@ void ManagementUI::drawOpeningHoursDialog(Vector2 mouse, const Employee& current
 		int scroll = clampVal(hoursBranchScroll, 0, maxScroll);
 		float bx = dialog.x + 30.0f;
 		if (branches.size() > visBr) {
-			Anim::ArrowButton({bx, dialog.y + 102, 26, 32}, Anim::ArrowDir::Left, mouse, scroll > 0, darkGreen);
+			Anim::ArrowButton({bx, dialog.y + 92, 26, 32}, Anim::ArrowDir::Left, mouse, scroll > 0, darkGreen);
 			bx += 32.0f;
 		}
 		int shown = minVal(branches.size() - scroll, visBr);
 		float pillW = branches.size() > visBr ? 126.0f : 148.0f;
 		for (int i = 0; i < shown; ++i) {
 			int idx = scroll + i;
-			Rectangle bp = {bx + i * (pillW + 8.0f), dialog.y + 102, pillW, 32};
+			Rectangle bp = {bx + i * (pillW + 8.0f), dialog.y + 92, pillW, 32};
 			drawPill(bp, (branches[idx].getId() + " - " + branches[idx].getName()).c_str(), mouse, idx == bIdx, 11.5f);
 		}
 		if (branches.size() > visBr) {
-			Anim::ArrowButton({bx + shown * (pillW + 8.0f), dialog.y + 102, 26, 32}, Anim::ArrowDir::Right, mouse, scroll < maxScroll, darkGreen);
+			Anim::ArrowButton({bx + shown * (pillW + 8.0f), dialog.y + 92, 26, 32}, Anim::ArrowDir::Right, mouse, scroll < maxScroll, darkGreen);
 		}
 	} else {
-		Rectangle lockedBox = {dialog.x + 30, dialog.y + 102, 460, 34};
+		Rectangle lockedBox = {dialog.x + 30, dialog.y + 92, 460, 34};
 		DrawRectangleRounded(lockedBox, 0.2f, 4, Color{236, 243, 238, 255});
-		String lockedLabel = branches[bIdx].getName() + " (" + branches[bIdx].getId() + ")  •  Chi nhánh của bạn";
+		String lockedLabel = branches[bIdx].getName() + " (" + branches[bIdx].getId() + ")";
 		DrawUiTextInRect(lockedLabel.c_str(), lockedBox, 13, green, -1, 12.0f);
 	}
 
-	DrawUiText("Giờ mở cửa (HH:MM):", dialog.x + 30, dialog.y + 152, 13, darkGreen);
-	Rectangle openBox = {dialog.x + 30, dialog.y + 176, 220, 38};
+	DrawUiText("Giờ mở cửa (HH:MM):", dialog.x + 30, dialog.y + 144, 13, darkGreen);
+	Rectangle openBox = {dialog.x + 30, dialog.y + 168, 220, 38};
 	DrawUiInputBox(openBox, openTimeInput, "08:00", hoursDialogField == 0, mouse);
 
-	DrawUiText("Giờ đóng cửa (HH:MM):", dialog.x + 270, dialog.y + 152, 13, darkGreen);
-	Rectangle closeBox = {dialog.x + 270, dialog.y + 176, 220, 38};
+	DrawUiText("Giờ đóng cửa (HH:MM):", dialog.x + 270, dialog.y + 144, 13, darkGreen);
+	Rectangle closeBox = {dialog.x + 270, dialog.y + 168, 220, 38};
 	DrawUiInputBox(closeBox, closeTimeInput, "22:00", hoursDialogField == 1, mouse);
 
-	DrawUiText("Khung giờ mẫu nhanh:", dialog.x + 30, dialog.y + 230, 12, muted);
+	DrawUiText("Chọn nhanh:", dialog.x + 30, dialog.y + 224, 12, muted);
 	const char* presetLabels[] = {"06:30 - 22:00", "07:00 - 22:30", "08:00 - 23:00"};
 	const char* presetOpen[] = {"06:30", "07:00", "08:00"};
 	const char* presetClose[] = {"22:00", "22:30", "23:00"};
 	for (int p = 0; p < 3; ++p) {
-		Rectangle pRec = {dialog.x + 30 + p * 156.0f, dialog.y + 252, 148, 32};
+		Rectangle pRec = {dialog.x + 30 + p * 156.0f, dialog.y + 246, 148, 32};
 		bool match = (openTimeInput == presetOpen[p] && closeTimeInput == presetClose[p]);
 		drawPill(pRec, presetLabels[p], mouse, match, 12.0f);
 	}
 
-	DrawUiTextFitted("Định dạng 24h (00:00 - 23:59), giờ mở cửa phải trước giờ đóng cửa. Tab: Chuyển ô  •  Enter: Lưu",
-		dialog.x + 30, dialog.y + 304, 460, 12, muted);
-
-	drawButton({dialog.x + 30, dialog.y + 350, 220, 42}, "LƯU GIỜ HOẠT ĐỘNG", mouse, true, green);
-	drawButton({dialog.x + 270, dialog.y + 350, 220, 42}, "HUỶ BỎ", mouse, true, Color{150, 160, 152, 255});
+	drawButton({dialog.x + 30, dialog.y + 320, 220, 42}, "LƯU GIỜ HOẠT ĐỘNG", mouse, true, green);
+	drawButton({dialog.x + 270, dialog.y + 320, 220, 42}, "HUỶ BỎ", mouse, true, Color{150, 160, 152, 255});
 	endDialogTransition();
 }
 
@@ -613,35 +594,28 @@ void ManagementUI::drawInventoryTab(Vector2 mouse, Vector2 rawMouse, Employee& c
 
 	DrawVerticalScrollbar({1236, static_cast<float>(tableHeaderY + 38), 8, static_cast<float>(visibleIngRows * 48 - 2)},
 		totalIng, visibleIngRows, ingredientScrollOffset);
-
-	if (!isChainMgr) {
-		const char* hint = canAdjustStock
-			? "Quyền Quản lý chi nhánh: được nhập/xuất kho & sửa giờ mở cửa chi nhánh mình. Thêm/xoá loại nguyên liệu thuộc Giám đốc chuỗi."
-			: "Quyền Nhân viên: xem thực đơn, giờ hoạt động và tồn kho chi nhánh trực thuộc.";
-		DrawUiTextFitted(hint, 245, 672, 995, 12, muted);
-	}
 }
 
 void ManagementUI::drawScheduleTab(Vector2 mouse, Employee& currentUser) {
-	drawManagementHeader("Lịch làm việc & Phân ca", "Tạo ca làm việc mở, đăng ký / huỷ đăng ký ca trực và giám sát độ phủ nhân sự");
+	drawManagementHeader("Lịch làm việc & Phân ca", "Quản lý lịch làm việc và đăng ký ca trực theo chi nhánh");
 
 	bool isChainMgr = currentUser.canManageAllBranches();
 	bool canManage = currentUser.canManageBranches();
 
 	if (canManage) {
-		drawButton({245, 160, 118, 36}, "+ TẠO CA", mouse, true, green);
+		drawButton({245, 160, 116, 36}, "+ TẠO CA", mouse, true, green);
 
-		Rectangle dBox = {371, 160, 142, 36};
-		Rectangle sBox = {521, 160, 108, 36};
-		Rectangle eBox = {637, 160, 108, 36};
+		Rectangle dBox = {369, 160, 150, 36};
+		Rectangle sBox = {527, 160, 108, 36};
+		Rectangle eBox = {643, 160, 108, 36};
 		DrawUiInputBox(dBox, String("Ngày: ") + dateInput, "YYYY-MM-DD", focusedField == 0, mouse);
 		DrawUiInputBox(sBox, String("Vào: ") + startInput, "HH:MM", focusedField == 1, mouse);
 		DrawUiInputBox(eBox, String("Ra: ") + endInput, "HH:MM", focusedField == 2, mouse);
 
 		// Bộ chọn số lượng nhân viên yêu cầu cho ca (1..10)
-		Rectangle reqMinus = {753, 160, 26, 36};
-		Rectangle reqBadge = {781, 160, 52, 36};
-		Rectangle reqPlus = {835, 160, 26, 36};
+		Rectangle reqMinus = {759, 160, 26, 36};
+		Rectangle reqBadge = {787, 160, 52, 36};
+		Rectangle reqPlus = {841, 160, 26, 36};
 		drawButton(reqMinus, "-", mouse, requiredStaffInput > 1, Color{120, 132, 125, 255});
 		DrawRectangleRounded(reqBadge, 0.2f, 4, panel);
 		DrawRectangleRoundedLines(reqBadge, 0.2f, 4, Color{205, 214, 206, 255});
@@ -651,17 +625,17 @@ void ManagementUI::drawScheduleTab(Vector2 mouse, Employee& currentUser) {
 		if (isChainMgr && !branches.empty()) {
 			scheduleBranchIndex = clampVal(scheduleBranchIndex, 0, branches.size() - 1);
 			String brLabel = String("CN: ") + branches[scheduleBranchIndex].getId();
-			drawButton({869, 160, 102, 36}, brLabel.c_str(), mouse, true, amber);
-			drawButton({979, 160, 266, 36}, "KIỂM TRA ĐỘ PHỦ TOÀN CHUỖI", mouse, true, darkGreen);
+			drawButton({875, 160, 102, 36}, brLabel.c_str(), mouse, true, amber);
+			drawButton({985, 160, 260, 36}, "KIỂM TRA ĐỘ PHỦ", mouse, true, darkGreen);
 		} else {
 			String checkLabel = String("KIỂM TRA ĐỘ PHỦ (") + currentUser.getBranchId() + ")";
-			drawButton({869, 160, 260, 36}, checkLabel.c_str(), mouse, true, darkGreen);
+			drawButton({875, 160, 260, 36}, checkLabel.c_str(), mouse, true, darkGreen);
 		}
 	} else {
 		Rectangle empBanner = {245, 160, 1000, 36};
 		DrawRectangleRounded(empBanner, 0.2f, 4, Color{236, 243, 238, 255});
-		String bannerTxt = String("Chi nhánh trực thuộc: ") + currentUser.getBranchId() +
-			"  •  Nhấp 'Đăng ký' trên các ca còn trống bên dưới để nhận lịch trực, hoặc 'Huỷ ĐK' trước khi chấm công.";
+		String bannerTxt = String("Chi nhánh: ") + currentUser.getBranchId() +
+			"  •  Nhấp 'Đăng ký' trên các ca còn trống để nhận lịch trực.";
 		DrawUiTextInRect(bannerTxt.c_str(), empBanner, 12.5f, darkGreen, -1, 14.0f);
 	}
 
@@ -1128,7 +1102,7 @@ void ManagementUI::updateScroll(Vector2 mouse, float wheelMove, int activeTab, E
 	if (std::fabs(wheelMove) < 0.01f || isDialogOpen()) return;
 	int step = (wheelMove > 0) ? -1 : 1;
 
-	if (activeTab == 3) {
+	if (activeTab == 4) {
 		if (managementSubTab == 0) {
 			int maxScroll = maxVal(0, buildFilteredMenuIndices().size() - 8);
 			menuScrollOffset = clampVal(menuScrollOffset + step, 0, maxScroll);
@@ -1143,10 +1117,10 @@ void ManagementUI::updateScroll(Vector2 mouse, float wheelMove, int activeTab, E
 				ingredientScrollOffset = clampVal(ingredientScrollOffset + step, 0, maxIngScroll);
 			}
 		}
-	} else if (activeTab == 4) {
+	} else if (activeTab == 5) {
 		int maxScroll = maxVal(0, buildVisibleSchedules(currentUser).size() - 5);
 		scheduleScrollOffset = clampVal(scheduleScrollOffset + step, 0, maxScroll);
-	} else if (activeTab == 5) {
+	} else if (activeTab == 6) {
 		bool isChainMgr = currentUser.canManageAllBranches();
 		int effectiveSubTab = isChainMgr ? 1 : (currentUser.canManageBranches() ? attendanceSubTab : 0);
 		if (effectiveSubTab == 1) {
@@ -1261,7 +1235,7 @@ bool ManagementUI::updateInput(int key, int charPressed, int activeTab, Employee
 		return false;
 	}
 
-	if (activeTab == 3) {
+	if (activeTab == 4) {
 		if (managementSubTab == 0 && isMenuSearchFocused) {
 			if (key == KEY_ESCAPE) {
 				if (!menuSearch.empty()) { menuSearch.clear(); menuScrollOffset = 0; }
@@ -1297,7 +1271,7 @@ bool ManagementUI::updateInput(int key, int charPressed, int activeTab, Employee
 		return false;
 	}
 
-	if (activeTab == 4 && focusedField >= 0 && currentUser.canManageBranches()) {
+	if (activeTab == 5 && focusedField >= 0 && currentUser.canManageBranches()) {
 		if (key == KEY_ESCAPE) {
 			focusedField = -1;
 			return false;
@@ -1320,63 +1294,63 @@ bool ManagementUI::updateInput(int key, int charPressed, int activeTab, Employee
 }
 
 bool ManagementUI::handleClick(Vector2 mouse, int activeTab, Employee& currentUser) {
-	if (activeTab == 3) {
+	if (activeTab == 4) {
 		if (isMenuDialogOpen) {
-			Rectangle dialog = {380, 135, 520, 460};
+			Rectangle dialog = {380, 145, 520, 440};
 			if (!CheckCollisionPointRec(mouse, dialog)) {
 				isMenuDialogOpen = false;
 				return false;
 			}
-			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 108, 460, 38})) menuDialogField = 0;
-			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 182, 460, 38})) menuDialogField = 1;
+			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 96, 460, 38})) menuDialogField = 0;
+			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 172, 460, 38})) menuDialogField = 1;
 
 			const char* categories[] = {"Món chính", "Đồ uống", "Tráng miệng"};
 			for (int c = 0; c < 3; ++c) {
-				if (CheckCollisionPointRec(mouse, {dialog.x + 30 + c * 156.0f, dialog.y + 256, 146, 34})) {
+				if (CheckCollisionPointRec(mouse, {dialog.x + 30 + c * 156.0f, dialog.y + 248, 146, 34})) {
 					menuCategoryInput = categories[c];
 				}
 			}
-			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 328, 460, 38})) menuDialogField = 3;
+			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 322, 460, 38})) menuDialogField = 3;
 
-			if (CheckCollisionPointRec(mouse, {dialog.x + 270, dialog.y + 402, 220, 40})) {
+			if (CheckCollisionPointRec(mouse, {dialog.x + 270, dialog.y + 380, 220, 40})) {
 				isMenuDialogOpen = false;
 				return false;
 			}
-			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 402, 220, 40})) {
+			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 380, 220, 40})) {
 				return submitMenuDialog(currentUser);
 			}
 			return false;
 		}
 
 		if (isIngredientDialogOpen) {
-			Rectangle dialog = {380, 135, 520, 460};
+			Rectangle dialog = {380, 145, 520, 440};
 			if (!CheckCollisionPointRec(mouse, dialog)) {
 				isIngredientDialogOpen = false;
 				return false;
 			}
-			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 108, 460, 38})) ingDialogField = 0;
-			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 182, 460, 38})) ingDialogField = 1;
+			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 96, 460, 38})) ingDialogField = 0;
+			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 172, 460, 38})) ingDialogField = 1;
 
 			const char* units[] = {"kg", "lít", "hộp", "gói"};
 			for (int u = 0; u < 4; ++u) {
-				if (CheckCollisionPointRec(mouse, {dialog.x + 30 + u * 116.0f, dialog.y + 256, 108, 34})) {
+				if (CheckCollisionPointRec(mouse, {dialog.x + 30 + u * 116.0f, dialog.y + 248, 108, 34})) {
 					ingUnitInput = units[u];
 				}
 			}
-			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 328, 460, 38})) ingDialogField = 3;
+			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 322, 460, 38})) ingDialogField = 3;
 
-			if (CheckCollisionPointRec(mouse, {dialog.x + 270, dialog.y + 402, 220, 40})) {
+			if (CheckCollisionPointRec(mouse, {dialog.x + 270, dialog.y + 380, 220, 40})) {
 				isIngredientDialogOpen = false;
 				return false;
 			}
-			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 402, 220, 40})) {
+			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 380, 220, 40})) {
 				return submitIngredientDialog(currentUser);
 			}
 			return false;
 		}
 
 		if (isHoursDialogOpen) {
-			Rectangle dialog = {380, 155, 520, 420};
+			Rectangle dialog = {380, 160, 520, 395};
 			if (!CheckCollisionPointRec(mouse, dialog)) {
 				isHoursDialogOpen = false;
 				return false;
@@ -1388,7 +1362,7 @@ bool ManagementUI::handleClick(Vector2 mouse, int activeTab, Employee& currentUs
 				hoursBranchScroll = clampVal(hoursBranchScroll, 0, maxScroll);
 				float bx = dialog.x + 30.0f;
 				if (branches.size() > visBr) {
-					if (CheckCollisionPointRec(mouse, {bx, dialog.y + 102, 26, 32})) {
+					if (CheckCollisionPointRec(mouse, {bx, dialog.y + 92, 26, 32})) {
 						hoursBranchScroll = maxVal(0, hoursBranchScroll - 1);
 						return false;
 					}
@@ -1398,7 +1372,7 @@ bool ManagementUI::handleClick(Vector2 mouse, int activeTab, Employee& currentUs
 				float pillW = branches.size() > visBr ? 126.0f : 148.0f;
 				for (int i = 0; i < shown; ++i) {
 					int idx = hoursBranchScroll + i;
-					if (CheckCollisionPointRec(mouse, {bx + i * (pillW + 8.0f), dialog.y + 102, pillW, 32})) {
+					if (CheckCollisionPointRec(mouse, {bx + i * (pillW + 8.0f), dialog.y + 92, pillW, 32})) {
 						hoursDialogBranchIdx = idx;
 						openTimeInput = branches[idx].getOpeningHours().getOpenTime();
 						closeTimeInput = branches[idx].getOpeningHours().getCloseTime();
@@ -1406,29 +1380,29 @@ bool ManagementUI::handleClick(Vector2 mouse, int activeTab, Employee& currentUs
 					}
 				}
 				if (branches.size() > visBr &&
-					CheckCollisionPointRec(mouse, {bx + shown * (pillW + 8.0f), dialog.y + 102, 26, 32})) {
+					CheckCollisionPointRec(mouse, {bx + shown * (pillW + 8.0f), dialog.y + 92, 26, 32})) {
 					hoursBranchScroll = minVal(maxScroll, hoursBranchScroll + 1);
 					return false;
 				}
 			}
 
-			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 176, 220, 38})) hoursDialogField = 0;
-			if (CheckCollisionPointRec(mouse, {dialog.x + 270, dialog.y + 176, 220, 38})) hoursDialogField = 1;
+			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 168, 220, 38})) hoursDialogField = 0;
+			if (CheckCollisionPointRec(mouse, {dialog.x + 270, dialog.y + 168, 220, 38})) hoursDialogField = 1;
 
 			const char* presetOpen[] = {"06:30", "07:00", "08:00"};
 			const char* presetClose[] = {"22:00", "22:30", "23:00"};
 			for (int p = 0; p < 3; ++p) {
-				if (CheckCollisionPointRec(mouse, {dialog.x + 30 + p * 156.0f, dialog.y + 252, 148, 32})) {
+				if (CheckCollisionPointRec(mouse, {dialog.x + 30 + p * 156.0f, dialog.y + 246, 148, 32})) {
 					openTimeInput = presetOpen[p];
 					closeTimeInput = presetClose[p];
 				}
 			}
 
-			if (CheckCollisionPointRec(mouse, {dialog.x + 270, dialog.y + 350, 220, 42})) {
+			if (CheckCollisionPointRec(mouse, {dialog.x + 270, dialog.y + 320, 220, 42})) {
 				isHoursDialogOpen = false;
 				return false;
 			}
-			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 350, 220, 42})) {
+			if (CheckCollisionPointRec(mouse, {dialog.x + 30, dialog.y + 320, 220, 42})) {
 				return submitOpeningHoursDialog(currentUser);
 			}
 			return false;
@@ -1628,31 +1602,31 @@ bool ManagementUI::handleClick(Vector2 mouse, int activeTab, Employee& currentUs
 		return false;
 	}
 
-	if (activeTab == 4) {
+	if (activeTab == 5) {
 		bool isChainMgr = currentUser.canManageAllBranches();
 		bool canManage = currentUser.canManageBranches();
 
 		if (canManage) {
-			if (CheckCollisionPointRec(mouse, {371, 160, 142, 36})) { focusedField = 0; return false; }
-			if (CheckCollisionPointRec(mouse, {521, 160, 108, 36})) { focusedField = 1; return false; }
-			if (CheckCollisionPointRec(mouse, {637, 160, 108, 36})) { focusedField = 2; return false; }
+			if (CheckCollisionPointRec(mouse, {369, 160, 150, 36})) { focusedField = 0; return false; }
+			if (CheckCollisionPointRec(mouse, {527, 160, 108, 36})) { focusedField = 1; return false; }
+			if (CheckCollisionPointRec(mouse, {643, 160, 108, 36})) { focusedField = 2; return false; }
 			focusedField = -1;
 
-			if (CheckCollisionPointRec(mouse, {753, 160, 26, 36}) && requiredStaffInput > 1) {
+			if (CheckCollisionPointRec(mouse, {759, 160, 26, 36}) && requiredStaffInput > 1) {
 				requiredStaffInput--;
 				return false;
 			}
-			if (CheckCollisionPointRec(mouse, {835, 160, 26, 36}) && requiredStaffInput < 10) {
+			if (CheckCollisionPointRec(mouse, {841, 160, 26, 36}) && requiredStaffInput < 10) {
 				requiredStaffInput++;
 				return false;
 			}
 
-			if (isChainMgr && !branches.empty() && CheckCollisionPointRec(mouse, {869, 160, 102, 36})) {
+			if (isChainMgr && !branches.empty() && CheckCollisionPointRec(mouse, {875, 160, 102, 36})) {
 				scheduleBranchIndex = (scheduleBranchIndex + 1) % branches.size();
 				return false;
 			}
 
-			if (CheckCollisionPointRec(mouse, {245, 160, 118, 36})) {
+			if (CheckCollisionPointRec(mouse, {245, 160, 116, 36})) {
 				if (!validDate(dateInput) || !validTime(startInput) || !validTime(endInput) || startInput >= endInput) {
 					message = "Ngày hoặc giờ không hợp lệ! Định dạng chuẩn: YYYY-MM-DD và HH:MM (giờ vào < giờ ra).";
 					return true;
@@ -1668,7 +1642,7 @@ bool ManagementUI::handleClick(Vector2 mouse, int activeTab, Employee& currentUs
 				return true;
 			}
 
-			Rectangle checkBtn = isChainMgr ? Rectangle{979, 160, 266, 36} : Rectangle{869, 160, 260, 36};
+			Rectangle checkBtn = isChainMgr ? Rectangle{985, 160, 260, 36} : Rectangle{875, 160, 260, 36};
 			if (CheckCollisionPointRec(mouse, checkBtn)) {
 				if (isChainMgr) {
 					scheduleService.notifyShiftManager("ALL");
@@ -1766,7 +1740,7 @@ bool ManagementUI::handleClick(Vector2 mouse, int activeTab, Employee& currentUs
 		return false;
 	}
 
-	if (activeTab == 5) {
+	if (activeTab == 6) {
 		bool isChainMgr = currentUser.canManageAllBranches();
 		bool canManage = currentUser.canManageBranches();
 
@@ -1894,7 +1868,7 @@ void ManagementUI::draw(Vector2 uiMouse, Vector2 rawMouse, int activeTab, Employ
 
 	Vector2 bgMouse = dialogOpen ? Vector2{-10000.0f, -10000.0f} : uiMouse;
 
-	if (activeTab == 3) {
+	if (activeTab == 4) {
 		drawInventoryTab(bgMouse, dialogOpen ? bgMouse : rawMouse, currentUser);
 		float t = static_cast<float>((GetTime() - subTabChangeTime) / 0.25);
 		if (t < 1.0f) {
@@ -1904,9 +1878,9 @@ void ManagementUI::draw(Vector2 uiMouse, Vector2 rawMouse, int activeTab, Employ
 		drawMenuDialog(rawMouse);
 		drawIngredientDialog(rawMouse);
 		drawOpeningHoursDialog(rawMouse, currentUser);
-	} else if (activeTab == 4) {
-		drawScheduleTab(uiMouse, currentUser);
 	} else if (activeTab == 5) {
+		drawScheduleTab(uiMouse, currentUser);
+	} else if (activeTab == 6) {
 		drawAttendanceTab(uiMouse, currentUser);
 	}
 }

@@ -37,8 +37,8 @@ bool Employee::canManageAllBranches() const { return false; }
 bool Employee::canViewReports() const { return false; }
 
 bool Employee::canAccessTab(int tabId) const {
-	// Nhân viên được truy cập: Bán hàng (0), Bản đồ (2), Kho & Thực đơn (3), Lịch làm (4), Điểm danh (5)
-	return tabId == 0 || (tabId >= 2 && tabId <= 5);
+	// Nhân viên được truy cập: Bán hàng (0), Lịch sử đơn (1), Bản đồ (3), Thực đơn & Kho (4), Lịch làm (5), Điểm danh (6)
+	return tabId == 0 || tabId == 1 || (tabId >= 3 && tabId <= 6);
 }
 
 Manager::Manager(const String& mgrId, const String& mgrName, const String& branch)
@@ -56,8 +56,7 @@ bool Manager::canManageBranches() const { return true; }
 bool Manager::canViewReports() const { return true; }
 
 bool Manager::canAccessTab(int tabId) const {
-	// Quản lý chi nhánh được truy cập toàn bộ 7 tab (0..6)
-	return tabId >= 0 && tabId <= 6;
+	return tabId >= 0 && tabId <= 7;
 }
 
 ChainManager::ChainManager(const String& cmId, const String& cmName)
@@ -73,6 +72,6 @@ const char* ChainManager::getRoleTitle() const { return "Giám đốc chuỗi"; 
 bool ChainManager::canManageAllBranches() const { return true; }
 
 bool ChainManager::canAccessTab(int tabId) const {
-	return tabId >= 0 && tabId <= 6;
+	return tabId >= 0 && tabId <= 7;
 }
 

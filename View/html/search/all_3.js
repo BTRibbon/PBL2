@@ -20,7 +20,7 @@ var searchData=
   ['displayedtotal_17',['displayedTotal',['../class_pos_u_i.html#add3edfdef81d9e6531cb996209f0616c',1,'PosUI']]],
   ['distance_18',['distance',['../struct_dut_route.html#a6eb543cc7118f0fe5d31b3f8ed0f7f10',1,'DutRoute']]],
   ['down_19',['Down',['../namespace_anim.html#a27c1ef76fd8df02dcf574b9d3eda078ea08a38277b0309070706f6652eeae9a53',1,'Anim']]],
-  ['draw_20',['draw',['../class_dut_map_u_i.html#a164f9e94bf4732c17c861859e517baef',1,'DutMapUI::draw()'],['../class_management_u_i.html#aad7102a2f8e32bf9ada66cc99373f22c',1,'ManagementUI::draw()'],['../class_pos_u_i.html#aef67e158f29bfe8622fe1ca4713114cc',1,'PosUI::draw()'],['../class_report_u_i.html#a5d5f39c0f7bc745c4cb99532ec88c938',1,'ReportUI::draw()'],['../class_staff_management_u_i.html#ae7b4ddc6d2cd31c226d552820977d39b',1,'StaffManagementUI::draw()']]],
+  ['draw_20',['draw',['../class_dut_map_u_i.html#a164f9e94bf4732c17c861859e517baef',1,'DutMapUI::draw()'],['../class_management_u_i.html#aad7102a2f8e32bf9ada66cc99373f22c',1,'ManagementUI::draw()'],['../class_order_history_u_i.html#a710a77b71abfb753209c8d2236ad5d19',1,'OrderHistoryUI::draw()'],['../class_pos_u_i.html#aef67e158f29bfe8622fe1ca4713114cc',1,'PosUI::draw()'],['../class_report_u_i.html#a5d5f39c0f7bc745c4cb99532ec88c938',1,'ReportUI::draw()'],['../class_staff_management_u_i.html#ae7b4ddc6d2cd31c226d552820977d39b',1,'StaffManagementUI::draw()']]],
   ['drawarrow_21',['DrawArrow',['../namespace_anim.html#a78d739e5abf569200ace39caf32f9bd7',1,'Anim']]],
   ['drawattendancetab_22',['drawAttendanceTab',['../class_management_u_i.html#ae3be479f66bdcd9c851c389ec1e36767',1,'ManagementUI']]],
   ['drawbutton_23',['drawButton',['../class_management_u_i.html#a40cf2a6e6b5f015f946f22267fdd188d',1,'ManagementUI']]],

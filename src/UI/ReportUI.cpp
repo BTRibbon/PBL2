@@ -177,8 +177,14 @@ void ReportUI::draw(Vector2 uiMouse, const Vector<Order>& orders, const OrderQue
 		Rectangle rightBrBtn = {1202, 138, 30, 28};
 		Anim::ArrowButton(rightBrBtn, Anim::ArrowDir::Right, uiMouse, reportBranchFilterScroll_ < maxBrFilter, darkGreen);
 	} else {
-		String subTitle = String("Phạm vi: ") + currentUser.getBranchId() + " (Chi nhánh hiện tại của bạn)";
-		DrawUiTextFitted(subTitle.c_str(), 245, 142, 980, 13, muted);
+		String brDisplay = currentUser.getBranchId();
+		for (int i = 0; i < branches.size(); ++i) {
+			if (branches[i].getId() == currentUser.getBranchId()) {
+				brDisplay = branches[i].getName() + " (" + branches[i].getId() + ")";
+				break;
+			}
+		}
+		DrawUiTextFitted((String("Chi nhánh: ") + brDisplay).c_str(), 245, 142, 980, 13, muted);
 	}
 
 	// 4 Summary Metric Cards
@@ -251,7 +257,7 @@ void ReportUI::draw(Vector2 uiMouse, const Vector<Order>& orders, const OrderQue
 		DrawVerticalScrollbar({1236, static_cast<float>(tableY + 34), 8, static_cast<float>(visBrRows * 38 - 2)},
 			totalBrRows, visBrRows, reportBranchTableScroll_);
 
-		DrawUiText("DANH SÁCH MÓN ĂN ĐÃ BÁN (Lăn chuột để cuộn)", 245, 494, 14, darkGreen);
+		DrawUiText("THỐNG KÊ MÓN ĂN ĐÃ BÁN", 245, 494, 14, darkGreen);
 		int pY = 520;
 		const int visProdRows = 4;
 		int totalProds = products.size();
@@ -274,7 +280,7 @@ void ReportUI::draw(Vector2 uiMouse, const Vector<Order>& orders, const OrderQue
 		DrawVerticalScrollbar({1236, 520, 8, static_cast<float>(visProdRows * 42 - 6)},
 			totalProds, visProdRows, reportProductScroll_);
 	} else {
-		DrawUiText("SẢN PHẨM BÁN CHẠY TẠI CHI NHÁNH (Lăn chuột để cuộn)", 245, 286, 14, darkGreen);
+		DrawUiText("THỐNG KÊ MÓN ĂN ĐÃ BÁN", 245, 286, 14, darkGreen);
 		int pY = 316;
 		const int visProdRows = 7;
 		int totalProds = products.size();

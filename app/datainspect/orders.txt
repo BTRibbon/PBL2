@@ -13,3 +13,15 @@
 1013|35000|Chi nhánh Trung Tâm|ORD1013|KIOSK|completed|M101:1
 1014|35000|Chi nhánh Bách Khoa|ORD1014|KIOSK|completed|M101:1
 1015|35000|Chi nhánh Bách Khoa|ORD1015|KIOSK|completed|M101:1
+1016|35000|Chi nhánh Bách Khoa|ORD1016|KIOSK|completed|M101:1
+1017|48000|Chi nhánh Bách Khoa|ORD1017|KIOSK|completed|M103:1
+1018|35000|Chi nhánh Bách Khoa|ORD1018|KIOSK|completed|M101:1
+1019|35000|Chi nhánh Bách Khoa|ORD1019|Khách lẻ|completed|M101:1
+1020|72000|Chi nhánh Bách Khoa|ORD1020|0335811729|completed|M101:1,M102:1
+1021|0|Chi nhánh Bách Khoa|ORD1021|Khách lẻ|completed|M102:1
+1022|0|Chi nhánh Bách Khoa|ORD1022|Khách lẻ|pending|M102:1
+1023|0|Chi nhánh Bách Khoa|ORD1023|Khách lẻ|pending|M104:1
+1024|0|Chi nhánh Bách Khoa|ORD1024|Khách lẻ|pending|M104:1
+1025|0|Chi nhánh Bách Khoa|ORD1025|Khách lẻ|pending|M104:1
+1026|0|Chi nhánh Bách Khoa|ORD1026|Khách lẻ|pending|M108:1
+1027|0|Chi nhánh Bách Khoa|ORD1027|Khách lẻ|pending|M108:1

@@ -18,6 +18,7 @@ var searchData=
   ['operator_3e_15',['operator&gt;',['../class_string.html#ada0f7a1ea30a6b4c2bd287ddc0324d36',1,'String']]],
   ['operator_3e_3d_16',['operator&gt;=',['../class_string.html#adac01a16585222cd204707bde23e2754',1,'String']]],
   ['operator_5b_5d_17',['operator[]',['../class_string.html#a66146f8e298673c2ffcb2af385c4091b',1,'String::operator[](std::size_t index)'],['../class_string.html#a60126c3085056b1d21ded04738b2687e',1,'String::operator[](std::size_t index) const'],['../class_vector.html#a2054758707c08325ef160fd4dfc48ff7',1,'Vector::operator[](int index)'],['../class_vector.html#a6e704684817b72651577f2c323db9053',1,'Vector::operator[](int index) const']]],
-  ['orderitem_18',['OrderItem',['../struct_order_item.html#a263e289bd0ba7bab8b10393b1e8fc610',1,'OrderItem::OrderItem()=default'],['../struct_order_item.html#a3184223b70d669d7d198efa5edbfd0dc',1,'OrderItem::OrderItem(const String &amp;code, int qty)']]],
-  ['orderqueue_19',['OrderQueue',['../class_order_queue.html#a3b69cc03c71ad93880211cd3be3cc44c',1,'OrderQueue::OrderQueue()'],['../class_order_queue.html#a754165d18a7cb489026e80caa2328a4e',1,'OrderQueue::OrderQueue(const OrderQueue &amp;other)']]]
+  ['orderhistoryui_18',['OrderHistoryUI',['../class_order_history_u_i.html#ad286388531b6c7288fa4b2424821e91d',1,'OrderHistoryUI']]],
+  ['orderitem_19',['OrderItem',['../struct_order_item.html#a263e289bd0ba7bab8b10393b1e8fc610',1,'OrderItem::OrderItem()=default'],['../struct_order_item.html#a3184223b70d669d7d198efa5edbfd0dc',1,'OrderItem::OrderItem(const String &amp;code, int qty)']]],
+  ['orderqueue_20',['OrderQueue',['../class_order_queue.html#a3b69cc03c71ad93880211cd3be3cc44c',1,'OrderQueue::OrderQueue()'],['../class_order_queue.html#a754165d18a7cb489026e80caa2328a4e',1,'OrderQueue::OrderQueue(const OrderQueue &amp;other)']]]
 ];
