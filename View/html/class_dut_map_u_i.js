@@ -9,6 +9,7 @@ var class_dut_map_u_i =
     [ "isModalOpen", "class_dut_map_u_i.html#a8282d479d1e45a4b77a5ed1903e03548", null ],
     [ "openAddBranchModal", "class_dut_map_u_i.html#a3acc1133f0c1cd055f7143c8ba271dac", null ],
     [ "openEditBranchModal", "class_dut_map_u_i.html#a7ea1e79b5cdbe2f45affe5aef6fa6f73", null ],
+    [ "resetState", "class_dut_map_u_i.html#a015832660cd96f87d8ab9d099a2dc67c", null ],
     [ "submitBranchModal", "class_dut_map_u_i.html#a8873d0945cfc1a55433e385439a6425e", null ],
     [ "updateRoute", "class_dut_map_u_i.html#aa00c3645b1c8150236c3451c480ef273", null ],
     [ "branchListScroll", "class_dut_map_u_i.html#ae918e25c6f8c344c3a938022abdb336f", null ],

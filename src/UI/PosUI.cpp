@@ -1,6 +1,7 @@
 #include "PosUI.h"
 #include "UIFont.h"
 #include "UIAnim.h"
+#include "../services/SearchUtils.h"
 #include "rlgl.h"
 
 #include <cctype>
@@ -11,6 +12,26 @@ const Color darkGreen{35, 55, 53, 255};
 const Color green{35, 105, 78, 255};
 const Color muted{104, 115, 108, 255};
 const Color amber{180, 110, 40, 255};
+}
+
+void PosUI::resetState() {
+	cart.clear();
+	search.clear();
+	searchFocused = false;
+	categoryFilter = "Tất cả";
+	posScrollRowOffset = 0;
+	cartScrollOffset = 0;
+	selectedPosBranchIdx = 0;
+	customerPhoneInput.clear();
+	customerPhoneFocused = false;
+	discountPercent = 0;
+	comboPromotion = false;
+	discountInputText = "0";
+	discountInputFocused = false;
+	orderPlaced = false;
+	lastPlacedSummary.clear();
+	displayedTotal = 0.0f;
+	cartFlyers.clear();
 }
 
 void PosUI::syncNextOrderId(const Vector<Order>& orders) {
@@ -68,13 +89,13 @@ int PosUI::computeDiscount(const Vector<CartItem>& cartItems, const Vector<Produ
 
 Vector<int> PosUI::buildFilteredIndices(const Vector<Product>& products) const {
 	Vector<int> indices;
-	String normalizedSearch = search.toLower();
 	for (int i = 0; i < products.size(); ++i) {
 		const Product& product = products[i];
 		if (categoryFilter != "Tất cả" && product.category != categoryFilter) continue;
-		if (!search.empty() &&
-			product.name.toLower().find(normalizedSearch) == String::npos &&
-			product.code.toLower().find(normalizedSearch) == String::npos) {
+
+		// Tìm kiếm thông minh: bỏ dấu tiếng Việt, không phân biệt HOA/thường, cắt khoảng trắng thừa
+		String searchable = product.name + " " + product.code + " " + product.category;
+		if (!SearchUtils::matchesQuery(searchable, search)) {
 			continue;
 		}
 		indices.push_back(i);
@@ -89,9 +110,9 @@ void PosUI::handleScroll(Vector2 mouse, float wheel, const Vector<Product>& prod
 	Vector<int> filtered = buildFilteredIndices(products);
 	int totalPosRows = (filtered.size() + 1) / 2;
 	int maxPosRowScroll = maxVal(0, totalPosRows - 4);
-	int maxCartScroll = maxVal(0, cart.size() - 7);
+	int maxCartScroll = maxVal(0, cart.size() - 6);
 
-	if (CheckCollisionPointRec(mouse, {935, 150, 320, 300})) {
+	if (CheckCollisionPointRec(mouse, {935, 148, 320, 212})) {
 		cartScrollOffset = clampVal(cartScrollOffset + step, 0, maxCartScroll);
 	} else {
 		posScrollRowOffset = clampVal(posScrollRowOffset + step, 0, maxPosRowScroll);
@@ -99,7 +120,22 @@ void PosUI::handleScroll(Vector2 mouse, float wheel, const Vector<Product>& prod
 }
 
 void PosUI::handleInput(int keyPress, int charPressed) {
-	if (discountInputFocused) {
+	if (customerPhoneFocused) {
+		if (keyPress == KEY_ESCAPE) {
+			customerPhoneFocused = false;
+			return;
+		}
+		if (keyPress == KEY_BACKSPACE && !customerPhoneInput.empty()) {
+			customerPhoneInput.pop_back();
+		}
+		if (std::isdigit(charPressed) && customerPhoneInput.size() < 11) {
+			customerPhoneInput.push_back(static_cast<char>(charPressed));
+		}
+	} else if (discountInputFocused) {
+		if (keyPress == KEY_ESCAPE) {
+			discountInputFocused = false;
+			return;
+		}
 		if (keyPress == KEY_BACKSPACE && !discountInputText.empty()) {
 			discountInputText.pop_back();
 			discountPercent = discountInputText.empty() ? 0 : clampVal(discountInputText.toInt(0), 0, 100);
@@ -111,12 +147,21 @@ void PosUI::handleInput(int keyPress, int charPressed) {
 			discountInputText = toString(discountPercent);
 		}
 	} else if (searchFocused) {
+		if (keyPress == KEY_ESCAPE) {
+			if (!search.empty()) {
+				search.clear();
+				posScrollRowOffset = 0;
+			} else {
+				searchFocused = false;
+			}
+			return;
+		}
 		if (keyPress == KEY_BACKSPACE && !search.empty()) {
 			PopUtf8Char(search);
 			posScrollRowOffset = 0;
 		}
 		if (charPressed >= 32) {
-			AppendUtf8Codepoint(search, charPressed, 30);
+			AppendUtf8Codepoint(search, charPressed, 36);
 			posScrollRowOffset = 0;
 		}
 	}
@@ -125,19 +170,52 @@ void PosUI::handleInput(int keyPress, int charPressed) {
 bool PosUI::handleClick(Vector2 mouse, const Vector<Product>& products, const MenuLookup& menuLookup,
 	const Vector<Branch>& branches, Vector<Order>& orders, OrderQueue& orderQueue,
 	const Employee* currentUser, String& statusMessage, int& statusVersion) {
+	if (!currentUser) return false;
 
+	bool isChainMgr = currentUser->canManageAllBranches();
 	Vector<int> filteredProductIndices = buildFilteredIndices(products);
 	int totalPosRows = (filteredProductIndices.size() + 1) / 2;
 	int maxPosRowScroll = maxVal(0, totalPosRows - 4);
 	posScrollRowOffset = clampVal(posScrollRowOffset, 0, maxPosRowScroll);
 
-	int maxCartScroll = maxVal(0, cart.size() - 7);
+	int maxCartScroll = maxVal(0, cart.size() - 6);
 	cartScrollOffset = clampVal(cartScrollOffset, 0, maxCartScroll);
 
-	searchFocused = CheckCollisionPointRec(mouse, {245, 148, 285, 36});
+	if (HandleSearchBoxClick({245, 148, 285, 36}, search, searchFocused, mouse)) {
+		posScrollRowOffset = 0;
+		customerPhoneFocused = false;
+		discountInputFocused = false;
+		return false;
+	}
 
-	// Nút xử lý đơn hàng chờ đầu hàng đợi FIFO (OrderQueue)
-	if (!orderQueue.empty() && CheckCollisionPointRec(mouse, {490, 105, 195, 28})) {
+	// Ô nhập SĐT khách hàng (tuỳ chọn) + nút xoá nhanh SĐT
+	Rectangle phoneBox = {952, 388, 286, 30};
+	if (!customerPhoneInput.empty()) {
+		Rectangle phoneClr = {phoneBox.x + phoneBox.width - 24.0f, phoneBox.y + 6.0f, 18.0f, 18.0f};
+		if (CheckCollisionPointRec(mouse, phoneClr)) {
+			customerPhoneInput.clear();
+			customerPhoneFocused = true;
+			searchFocused = false;
+			discountInputFocused = false;
+			return false;
+		}
+	}
+	customerPhoneFocused = CheckCollisionPointRec(mouse, phoneBox);
+
+	// Chọn chi nhánh bán hàng dành cho Giám đốc chuỗi
+	if (isChainMgr && !branches.empty()) {
+		selectedPosBranchIdx = clampVal(selectedPosBranchIdx, 0, branches.size() - 1);
+		if (CheckCollisionPointRec(mouse, {485, 105, 128, 28})) {
+			selectedPosBranchIdx = (selectedPosBranchIdx + 1) % branches.size();
+			statusVersion++;
+			statusMessage = String("Đã chọn quầy bán tại: ") + branches[selectedPosBranchIdx].getName();
+			return false;
+		}
+	}
+
+	// Nút xử lý đơn hàng chờ đầu hàng đợi FIFO (OrderQueue đã được lọc theo chi nhánh của nhân sự)
+	Rectangle qBtn = isChainMgr ? Rectangle{620, 105, 195, 28} : Rectangle{490, 105, 205, 28};
+	if (!orderQueue.empty() && CheckCollisionPointRec(mouse, qBtn)) {
 		Order nextOrd = orderQueue.popNext();
 		for (int i = 0; i < orders.size(); ++i) {
 			if (orders[i].id == nextOrd.id) {
@@ -147,7 +225,9 @@ bool PosUI::handleClick(Vector2 mouse, const Vector<Product>& products, const Me
 		}
 		DataManager::saveOrders(orders);
 		statusVersion++;
-		statusMessage = String("Đã duyệt xong đơn hàng đầu hàng đợi #") + nextOrd.orderId + " (" + nextOrd.branch + ")!";
+		String custInfo = (nextOrd.customerId.empty() || nextOrd.customerId == "KIOSK")
+			? String("Khách lẻ") : nextOrd.customerId;
+		statusMessage = String("Đã duyệt xong đơn #") + nextOrd.orderId + " (" + custInfo + " - " + nextOrd.branch + ")!";
 		return true;
 	}
 
@@ -191,7 +271,7 @@ bool PosUI::handleClick(Vector2 mouse, const Vector<Product>& products, const Me
 			}
 			if (!found) {
 				cart.push_back(CartItem(product.code, 1));
-				cartScrollOffset = maxVal(0, cart.size() - 7);
+				cartScrollOffset = maxVal(0, cart.size() - 6);
 			}
 			cartFlashCode = product.code;
 			cartFlashTime = GetTime();
@@ -200,10 +280,10 @@ bool PosUI::handleClick(Vector2 mouse, const Vector<Product>& products, const Me
 				for (int ci = 0; ci < cart.size(); ++ci) {
 					if (cart[ci].productCode == product.code) cartIdx = ci;
 				}
-				int visRow = clampVal(cartIdx - cartScrollOffset, 0, 6);
+				int visRow = clampVal(cartIdx - cartScrollOffset, 0, 5);
 				cartFlyers.push_back(CartFlyer{
 					{addBtn.x + addBtn.width / 2.0f, addBtn.y + addBtn.height / 2.0f},
-					{1000.0f, 173.0f + visRow * 34.0f},
+					{1000.0f, 168.0f + visRow * 33.0f},
 					GetTime(),
 					product.color
 				});
@@ -213,10 +293,10 @@ bool PosUI::handleClick(Vector2 mouse, const Vector<Product>& products, const Me
 		}
 	}
 
-	for (int r = 0; r < 7; ++r) {
+	for (int r = 0; r < 6; ++r) {
 		int i = cartScrollOffset + r;
 		if (i >= cart.size()) break;
-		float rowY = 162.0f + r * 34.0f;
+		float rowY = 158.0f + r * 33.0f;
 		Rectangle minusBtn = {1184, rowY, 22, 22};
 		Rectangle plusBtn = {1210, rowY, 22, 22};
 		if (CheckCollisionPointRec(mouse, minusBtn)) {
@@ -243,7 +323,7 @@ bool PosUI::handleClick(Vector2 mouse, const Vector<Product>& products, const Me
 
 	const int presets[] = {0, 10, 20, 30, 50};
 	for (int p = 0; p < 5; ++p) {
-		Rectangle pBtn = {952.0f + p * 58.0f, 478.0f, 52.0f, 26.0f};
+		Rectangle pBtn = {952.0f + p * 58.0f, 458.0f, 52.0f, 25.0f};
 		if (CheckCollisionPointRec(mouse, pBtn)) {
 			discountPercent = presets[p];
 			discountInputText = toString(discountPercent);
@@ -251,10 +331,22 @@ bool PosUI::handleClick(Vector2 mouse, const Vector<Product>& products, const Me
 		}
 	}
 
-	Rectangle discBox = {1158, 510, 80, 26};
+	Rectangle discBox = {1158, 490, 80, 26};
 	discountInputFocused = CheckCollisionPointRec(mouse, discBox);
+	if (discountInputFocused) {
+		searchFocused = false;
+		customerPhoneFocused = false;
+	}
+	if (customerPhoneFocused) {
+		searchFocused = false;
+		discountInputFocused = false;
+	}
+	if (searchFocused) {
+		customerPhoneFocused = false;
+		discountInputFocused = false;
+	}
 
-	Rectangle comboBtn = {952, 544, 286, 28};
+	Rectangle comboBtn = {952, 522, 286, 28};
 	if (CheckCollisionPointRec(mouse, comboBtn)) {
 		comboPromotion = !comboPromotion;
 		statusVersion++;
@@ -265,27 +357,40 @@ bool PosUI::handleClick(Vector2 mouse, const Vector<Product>& products, const Me
 	int discAmount = computeDiscount(cart, products, menuLookup, discountPercent, comboPromotion);
 	int finalPaid = maxVal(0, totalAmount - discAmount);
 
-	if (CheckCollisionPointRec(mouse, {952, 634, 286, 42}) && totalAmount <= 0) {
+	Rectangle payBtn = {952, 608, 286, 42};
+	if (CheckCollisionPointRec(mouse, payBtn) && totalAmount <= 0) {
 		statusVersion++;
 		statusMessage = "Không thể thanh toán: giỏ hàng đang trống, vui lòng chọn món!";
 	}
-	if (CheckCollisionPointRec(mouse, {952, 634, 286, 42}) && totalAmount > 0) {
+	if (CheckCollisionPointRec(mouse, payBtn) && totalAmount > 0) {
+		String trimmedPhone = SearchUtils::trimWhitespace(customerPhoneInput);
+		if (!SearchUtils::isValidOptionalPhone(trimmedPhone)) {
+			customerPhoneFocused = true;
+			statusVersion++;
+			statusMessage = "SĐT khách hàng không hợp lệ! Nhập 9-11 chữ số bắt đầu bằng 0, hoặc để trống.";
+			return false;
+		}
+
 		orderPlaced = true;
 		String orderBranch = branches.empty() ? String("Chi nhánh Bách Khoa") : branches.front().getName();
-		if (currentUser && !currentUser->canManageAllBranches()) {
+		if (!isChainMgr) {
 			for (int i = 0; i < branches.size(); ++i) {
 				if (branches[i].getId() == currentUser->getBranchId()) {
 					orderBranch = branches[i].getName();
 					break;
 				}
 			}
+		} else if (!branches.empty()) {
+			selectedPosBranchIdx = clampVal(selectedPosBranchIdx, 0, branches.size() - 1);
+			orderBranch = branches[selectedPosBranchIdx].getName();
 		}
+
 		Order order{};
 		order.id = nextOrderId;
 		order.total = finalPaid;
 		order.branch = orderBranch;
 		order.orderId = String("ORD") + toString(nextOrderId);
-		order.customerId = "KIOSK";
+		order.customerId = trimmedPhone.empty() ? String("Khách lẻ") : trimmedPhone;
 		order.status = "pending";
 		for (int i = 0; i < cart.size(); ++i) {
 			order.items.push_back(OrderItem(cart[i].productCode, cart[i].quantity));
@@ -293,14 +398,21 @@ bool PosUI::handleClick(Vector2 mouse, const Vector<Product>& products, const Me
 		nextOrderId++;
 		orderQueue.push(order);
 		orders.push_back(order);
+
+		String custDisplay = trimmedPhone.empty() ? String("Khách lẻ") : (String("SĐT: ") + trimmedPhone);
+		lastPlacedSummary = String("Đã tạo #") + order.orderId + " (" + custDisplay + ")";
+
 		if (DataManager::saveOrders(orders)) {
 			statusVersion++;
-			statusMessage = String("Đã thanh toán thành công đơn hàng #") + order.orderId + " (" + DataManager::formatCurrency(finalPaid) + ")!";
+			statusMessage = String("Đã thanh toán thành công đơn #") + order.orderId +
+				" (" + DataManager::formatCurrency(finalPaid) + "  •  " + custDisplay + ")!";
 		} else {
 			statusVersion++;
 			statusMessage = "Đã tạo đơn nhưng không thể lưu file orders.dat";
 		}
 		cart.clear();
+		customerPhoneInput.clear();
+		customerPhoneFocused = false;
 		cartScrollOffset = 0;
 		return true;
 	}
@@ -308,27 +420,39 @@ bool PosUI::handleClick(Vector2 mouse, const Vector<Product>& products, const Me
 }
 
 void PosUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Product>& products,
-	const MenuLookup& menuLookup, const OrderQueue& orderQueue, double statusChangeTime) {
+	const MenuLookup& menuLookup, const Vector<Branch>& branches,
+	const OrderQueue& orderQueue, const Employee* currentUser, double statusChangeTime) {
+	if (!currentUser) return;
 
+	bool isChainMgr = currentUser->canManageAllBranches();
 	Vector<int> filteredProductIndices = buildFilteredIndices(products);
 	int totalPosRows = (filteredProductIndices.size() + 1) / 2;
 	int maxPosRowScroll = maxVal(0, totalPosRows - 4);
 
-	DrawUiText("Tạo Đơn Hàng Mới (POS)", 245, 104, 24, darkGreen);
+	DrawUiText("Tạo Đơn Hàng Mới (POS)", 245, 104, 23, darkGreen);
+
+	if (isChainMgr && !branches.empty()) {
+		int bIdx = clampVal(selectedPosBranchIdx, 0, branches.size() - 1);
+		Rectangle brBtn = {485, 105, 128, 28};
+		Rectangle brV = Anim::Button(brBtn, Color{232, 238, 233, 255}, Color{215, 228, 218, 255}, uiMouse, true, 0.25f, false);
+		DrawRectangleRoundedLines(brV, 0.25f, 4, green);
+		String brLabel = String("Quầy: ") + branches[bIdx].getId();
+		DrawUiTextInRect(brLabel.c_str(), brV, 11, darkGreen, 0, 4.0f);
+	}
 
 	// Hiển thị trạng thái Hàng đợi FIFO (OrderQueue) và nút duyệt đơn trực tiếp
 	if (!orderQueue.empty() && orderQueue.peek()) {
-		Rectangle qBtn = {490, 105, 195, 28};
+		Rectangle qBtn = isChainMgr ? Rectangle{620, 105, 195, 28} : Rectangle{490, 105, 205, 28};
 		Rectangle qv = Anim::Button(qBtn, amber, BrightenColor(amber, 18), uiMouse, true, 0.25f);
 		String qLabel = String("Hàng đợi (") + toString(orderQueue.size()) + "): Duyệt #" + orderQueue.peek()->orderId;
 		DrawUiTextInRect(qLabel.c_str(), qv, 11, RAYWHITE, 0, 6.0f);
 	}
 
-	String posCountInfo = String("Hiển thị ") + toString(filteredProductIndices.size()) + " món  •  Lăn chuột để cuộn";
-	DrawUiTextRight(posCountInfo.c_str(), 915, 114, 12, muted);
+	String posCountInfo = String("Hiển thị ") + toString(filteredProductIndices.size()) + "/" + toString(products.size()) + " món";
+	DrawUiTextRight(posCountInfo.c_str(), 918, 114, 12, muted);
 
 	Rectangle searchBox = {245, 148, 285, 36};
-	DrawUiInputBox(searchBox, search, "Tìm theo tên hoặc mã món...", searchFocused, rawMouse);
+	DrawUiSearchBox(searchBox, search, "Tìm tên, mã món (có/không dấu)...", searchFocused, rawMouse);
 
 	const char* filterCategories[] = {"Tất cả", "Món chính", "Đồ uống", "Tráng miệng"};
 	for (int c = 0; c < 4; ++c) {
@@ -345,6 +469,14 @@ void PosUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Product>& produ
 		Rectangle dnBtn = {895, 167, 28, 17};
 		Anim::ArrowButton(upBtn, Anim::ArrowDir::Up, uiMouse, posScrollRowOffset > 0, darkGreen);
 		Anim::ArrowButton(dnBtn, Anim::ArrowDir::Down, uiMouse, posScrollRowOffset < maxPosRowScroll, darkGreen);
+	}
+
+	if (filteredProductIndices.empty()) {
+		Rectangle emptyRec = {245, 220, 660, 120};
+		DrawRectangleRounded(emptyRec, 0.08f, 4, Color{250, 252, 250, 255});
+		DrawRectangleRoundedLines(emptyRec, 0.08f, 4, Color{225, 233, 226, 255});
+		DrawUiTextCenterFitted("Không tìm thấy món ăn phù hợp với từ khoá tìm kiếm", 575, 258, 600, 14, muted);
+		DrawUiTextCenterFitted("Hãy thử gõ tên món (có dấu hoặc không dấu), mã món hoặc xoá bộ lọc", 575, 284, 600, 12, Color{145, 155, 148, 255});
 	}
 
 	for (int slot = 0; slot < 8; ++slot) {
@@ -391,7 +523,7 @@ void PosUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Product>& produ
 
 	DrawVerticalScrollbar({914, 200, 7, 412}, totalPosRows, 4, posScrollRowOffset);
 
-	Rectangle cartPanel = {935, 104, 320, 602};
+	Rectangle cartPanel = {935, 104, 320, 606};
 	DrawRectangleRounded(cartPanel, 0.04f, 4, RAYWHITE);
 	DrawRectangleRoundedLines(cartPanel, 0.04f, 4, Color{220, 228, 221, 255});
 
@@ -402,18 +534,18 @@ void PosUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Product>& produ
 		DrawUiTextInRect("Xoá giỏ", clrV, 11, Color{195, 65, 50, 255}, 0, 4.0f);
 	}
 
-	DrawLine(952, 150, 1238, 150, {220, 228, 221, 255});
+	DrawLine(952, 148, 1238, 148, {220, 228, 221, 255});
 
 	if (cart.empty()) {
-		DrawUiTextCenterFitted("Giỏ hàng đang trống", 1095, 245, 280, 14, {140, 150, 142, 255});
-		DrawUiTextCenterFitted("Nhấp chọn món bên trái để thêm", 1095, 270, 280, 12, {160, 170, 162, 255});
+		DrawUiTextCenterFitted("Giỏ hàng đang trống", 1095, 226, 280, 14, {140, 150, 142, 255});
+		DrawUiTextCenterFitted("Nhấp chọn món bên trái để thêm", 1095, 250, 280, 12, {160, 170, 162, 255});
 	} else {
-		const int visCartRows = 7;
+		const int visCartRows = 6;
 		for (int r = 0; r < visCartRows; ++r) {
 			int idx = cartScrollOffset + r;
 			if (idx >= cart.size()) break;
 			const CartItem& item = cart[idx];
-			float rowY = 162.0f + r * 34.0f;
+			float rowY = 158.0f + r * 33.0f;
 			const MenuItem* mItem = menuLookup.find(item.productCode);
 			const Product* p = findProduct(products, item.productCode);
 			String dishName = mItem ? mItem->name : (p ? p->name : item.productCode);
@@ -422,7 +554,7 @@ void PosUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Product>& produ
 
 			if (item.productCode == cartFlashCode && (GetTime() - cartFlashTime < 0.45)) {
 				float flashT = 1.0f - static_cast<float>((GetTime() - cartFlashTime) / 0.45);
-				DrawRectangleRounded({944, rowY - 2, 290, 28}, 0.15f, 4,
+				DrawRectangleRounded({944, rowY - 2, 290, 27}, 0.15f, 4,
 					Anim::WithAlpha(Color{225, 248, 232, 255}, flashT * 0.95f));
 			}
 
@@ -439,20 +571,34 @@ void PosUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Product>& produ
 			Rectangle pv = Anim::Button(plusBtn, Color{234, 244, 238, 255}, Color{215, 240, 224, 255}, uiMouse, true, 0.2f);
 			DrawUiTextInRect("+", pv, 13, green, 0, 2.0f);
 		}
-		DrawVerticalScrollbar({1240, 162, 6, 234}, cart.size(), visCartRows, cartScrollOffset);
+		DrawVerticalScrollbar({1240, 158, 6, 194}, cart.size(), visCartRows, cartScrollOffset);
+	}
+
+	// Khu vực nhập Số điện thoại khách hàng (Tuỳ chọn trước khi thanh toán)
+	DrawLine(952, 362, 1238, 362, {220, 228, 221, 255});
+	DrawUiText("SĐT khách hàng (tuỳ chọn):", 952, 369, 12, {80, 92, 84, 255});
+	Rectangle phoneBox = {952, 388, 286, 30};
+	DrawUiInputBox(phoneBox, customerPhoneInput, "Không bắt buộc (VD: 0905123456)", customerPhoneFocused, rawMouse);
+	if (!customerPhoneInput.empty()) {
+		Rectangle phoneClr = {phoneBox.x + phoneBox.width - 24.0f, phoneBox.y + 6.0f, 18.0f, 18.0f};
+		bool clrHov = CheckCollisionPointRec(rawMouse, phoneClr);
+		DrawCircleV({phoneClr.x + 9.0f, phoneClr.y + 9.0f}, 8.0f, clrHov ? Color{215, 85, 70, 230} : Color{218, 224, 218, 255});
+		Color xCol = clrHov ? RAYWHITE : Color{90, 100, 94, 255};
+		DrawLineEx({phoneClr.x + 6.0f, phoneClr.y + 6.0f}, {phoneClr.x + 12.0f, phoneClr.y + 12.0f}, 1.5f, xCol);
+		DrawLineEx({phoneClr.x + 12.0f, phoneClr.y + 6.0f}, {phoneClr.x + 6.0f, phoneClr.y + 12.0f}, 1.5f, xCol);
 	}
 
 	int subtotal = cartTotal(cart, products, menuLookup);
 	int discountAmount = computeDiscount(cart, products, menuLookup, discountPercent, comboPromotion);
 	int finalTotal = maxVal(0, subtotal - discountAmount);
 
-	DrawLine(952, 444, 1238, 444, {220, 228, 221, 255});
-	DrawUiText("Tạm tính:", 952, 452, 13, {80, 92, 84, 255});
-	DrawUiTextRight(DataManager::formatCurrency(subtotal).c_str(), 1238, 452, 13, {80, 92, 84, 255});
+	DrawLine(952, 426, 1238, 426, {220, 228, 221, 255});
+	DrawUiText("Tạm tính:", 952, 434, 13, {80, 92, 84, 255});
+	DrawUiTextRight(DataManager::formatCurrency(subtotal).c_str(), 1238, 434, 13, {80, 92, 84, 255});
 
 	const int presets[] = {0, 10, 20, 30, 50};
 	for (int p = 0; p < 5; ++p) {
-		Rectangle pBtn = {952.0f + p * 58.0f, 478.0f, 52.0f, 26.0f};
+		Rectangle pBtn = {952.0f + p * 58.0f, 458.0f, 52.0f, 25.0f};
 		bool active = discountPercent == presets[p];
 		Color base = active ? amber : Color{238, 242, 238, 255};
 		Color hover = active ? BrightenColor(amber, 18) : Color{225, 232, 225, 255};
@@ -461,37 +607,42 @@ void PosUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Product>& produ
 			active ? RAYWHITE : Color{45, 56, 50, 255}, 0, 2.0f);
 	}
 
-	DrawUiText("Giảm giá tuỳ chỉnh (%):", 952, 514, 12, {80, 92, 84, 255});
-	Rectangle discBox = {1158, 510, 80, 26};
+	DrawUiText("Giảm giá tuỳ chỉnh (%):", 952, 494, 12, {80, 92, 84, 255});
+	Rectangle discBox = {1158, 490, 80, 26};
 	DrawUiInputBox(discBox, discountInputText + " %", "0 %", discountInputFocused, rawMouse);
 
-	Rectangle comboBtn = {952, 544, 286, 28};
+	Rectangle comboBtn = {952, 522, 286, 28};
 	Color comboBase = comboPromotion ? amber : Color{245, 240, 230, 255};
 	Color comboHover = comboPromotion ? BrightenColor(amber, 18) : Color{238, 230, 215, 255};
 	Rectangle comboV = Anim::Button(comboBtn, comboBase, comboHover, uiMouse, true, 0.2f);
-	DrawUiTextInRect(comboPromotion ? "✓ Ưu đãi Combo (-15.000 đ)" : "Bật ưu đãi Combo (-15.000 đ)",
-		comboV, 12, comboPromotion ? RAYWHITE : Color{140, 95, 45, 255}, 0, 6.0f);
+	if (comboPromotion) {
+		Anim::DrawStatusIcon({comboV.x + 20.0f, comboV.y + comboV.height * 0.5f}, 6.0f, Anim::ToastType::Success, 1.0f);
+		DrawUiTextInRect("Đang bật Ưu đãi Combo (-15.000 đ)",
+			{comboV.x + 28.0f, comboV.y, comboV.width - 32.0f, comboV.height}, 12, RAYWHITE, 0, 4.0f);
+	} else {
+		DrawUiTextInRect("Bật ưu đãi Combo (-15.000 đ)", comboV, 12, Color{140, 95, 45, 255}, 0, 6.0f);
+	}
 
-	DrawUiText("Đã giảm:", 952, 580, 12, amber);
-	DrawUiTextRight((String("- ") + DataManager::formatCurrency(discountAmount)).c_str(), 1238, 580, 12, amber);
+	DrawUiText("Đã giảm:", 952, 558, 12, amber);
+	DrawUiTextRight((String("- ") + DataManager::formatCurrency(discountAmount)).c_str(), 1238, 558, 12, amber);
 
-	DrawUiText("Tổng thanh toán:", 952, 604, 14, darkGreen);
+	DrawUiText("Tổng thanh toán:", 952, 580, 14, darkGreen);
 	displayedTotal = Anim::Smooth(displayedTotal, static_cast<float>(finalTotal), 22.0f);
-	DrawUiTextRight(DataManager::formatCurrency(static_cast<int>(std::round(displayedTotal))).c_str(), 1238, 601, 17, green);
+	DrawUiTextRight(DataManager::formatCurrency(static_cast<int>(std::round(displayedTotal))).c_str(), 1238, 577, 17, green);
 
-	Rectangle payBtn = {952, 634, 286, 42};
+	Rectangle payBtn = {952, 608, 286, 42};
 	Rectangle payV = Anim::Button(payBtn, green, BrightenColor(green, 24), uiMouse, subtotal > 0, 0.2f);
 	DrawUiTextInRect("THANH TOÁN ĐƠN HÀNG", payV, 14, RAYWHITE, 0, 8.0f);
 	if (orderPlaced) {
 		float pop = Anim::EaseOutBack(clampVal(static_cast<float>((GetTime() - statusChangeTime) / 0.35), 0.0f, 1.0f));
 		rlPushMatrix();
 		float pcx = payBtn.x + payBtn.width * 0.5f;
-		float pcy = payBtn.y + 46.0f;
+		float pcy = payBtn.y + 49.0f;
 		rlTranslatef(pcx, pcy, 0.0f);
 		rlScalef(pop, pop, 1.0f);
 		rlTranslatef(-pcx, -pcy, 0.0f);
-		DrawUiTextCenterFitted("Đã tạo đơn hàng thành công!", pcx, pcy, 280, 12, green);
+		const char* doneMsg = lastPlacedSummary.empty() ? "Đã tạo đơn hàng thành công!" : lastPlacedSummary.c_str();
+		DrawUiTextCenterFitted(doneMsg, pcx, pcy, 280, 12, green);
 		rlPopMatrix();
 	}
 }
-

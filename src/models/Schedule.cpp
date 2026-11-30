@@ -17,11 +17,25 @@ const Vector<String>& Schedule::getEmployeeIds() const { return employeeIds; }
 int Schedule::getAssignedEmployeeCount() const { return employeeIds.size(); }
 bool Schedule::hasCoverage() const { return getAssignedEmployeeCount() >= requiredEmployees; }
 
+bool Schedule::hasEmployee(const String& employeeId) const {
+	return employeeIds.contains(employeeId);
+}
+
 bool Schedule::assignEmployee(const String& employeeId) {
 	if (employeeId.empty() || hasCoverage()) return false;
 	if (employeeIds.contains(employeeId)) return false;
 	employeeIds.push_back(employeeId);
 	return true;
+}
+
+bool Schedule::unassignEmployee(const String& employeeId) {
+	for (int i = 0; i < employeeIds.size(); ++i) {
+		if (employeeIds[i] == employeeId) {
+			employeeIds.eraseAt(i);
+			return true;
+		}
+	}
+	return false;
 }
 
 FullTimeSchedule::FullTimeSchedule(const String& scheduleId, const String& scheduleDate,

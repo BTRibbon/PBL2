@@ -23,8 +23,10 @@ public:
 
 	String getId() const;
 	String getName() const;
+	void setName(const String& newName);
 	float getX() const;
 	float getY() const;
+	void setPosition(float branchX, float branchY);
 
 	void addMenuItem(const MenuItem& item);
 	MenuItem* findMenuItem(const String& itemId);

@@ -31,5 +31,13 @@ var namespaces_dup =
       [ "SmoothScroll", "namespace_anim.html#aa6921212ff98abc5822e9e567ac59796", null ],
       [ "ToastColor", "namespace_anim.html#acb8a2c3c6680bd21152bf4faa4eacc8d", null ],
       [ "WithAlpha", "namespace_anim.html#a363e588aa4620b3a756ecf63bcf36a4c", null ]
+    ] ],
+    [ "SearchUtils", "namespace_search_utils.html", [
+      [ "decodeNextUtf8", "namespace_search_utils.html#aa1421e8ca5b23c326aaab9846d299483", null ],
+      [ "foldVietnameseCodepoint", "namespace_search_utils.html#a531c8f12dae178d4697f096f5d87bf32", null ],
+      [ "isValidOptionalPhone", "namespace_search_utils.html#aad840cbb10817111f0085f26294a7402", null ],
+      [ "matchesQuery", "namespace_search_utils.html#aead7d79d58a524248a9d0f67dfe8a37f", null ],
+      [ "normalizeText", "namespace_search_utils.html#acd6c28b8a8f0f2632e2915c40955a566", null ],
+      [ "trimWhitespace", "namespace_search_utils.html#a974d2a3fc933cf30e8028fc2137c9c24", null ]
     ] ]
 ];

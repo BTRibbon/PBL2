@@ -29,5 +29,8 @@ public:
 	void addRecord(const AttendanceRecord& record);
 	bool checkIn(const String& scheduleId, const String& timestamp);
 	bool checkOut(const String& scheduleId, const String& timestamp);
+	String getActiveShiftId() const;
+	bool hasRecordForShift(const String& scheduleId) const;
+	bool hasCompletedShiftOnDate(const String& scheduleId, const String& datePrefix) const;
 	const Vector<AttendanceRecord>& getRecords() const;
 };

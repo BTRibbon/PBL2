@@ -124,12 +124,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_schedule
 <div class="dynheader">
 Inheritance diagram for Schedule:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_schedule__inherit__graph.svg" width="344" height="720"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_schedule__inherit__graph.svg" width="344" height="692"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Collaboration diagram for Schedule:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_schedule__coll__graph.svg" width="275" height="1174"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_schedule__coll__graph.svg" width="275" height="1124"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -146,7 +146,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9dcda9de90523ee829b9e6dabb6d243b" id="r_a9dcda9de90523ee829b9e6dabb6d243b"><td class="memItemLeft">const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="class_string.html">String</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9dcda9de90523ee829b9e6dabb6d243b">getEmployeeIds</a> () const</td></tr>
 <tr class="memitem:ac031d04315069017d830f6ea58a773e0" id="r_ac031d04315069017d830f6ea58a773e0"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ac031d04315069017d830f6ea58a773e0">getAssignedEmployeeCount</a> () const</td></tr>
 <tr class="memitem:a15183728a091bc65f2014f6cae905d61" id="r_a15183728a091bc65f2014f6cae905d61"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a15183728a091bc65f2014f6cae905d61">hasCoverage</a> () const</td></tr>
+<tr class="memitem:a8ac0b8dcde62507caa7e1a87eff9cfcd" id="r_a8ac0b8dcde62507caa7e1a87eff9cfcd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8ac0b8dcde62507caa7e1a87eff9cfcd">hasEmployee</a> (const <a class="el" href="class_string.html">String</a> &amp;employeeId) const</td></tr>
 <tr class="memitem:aba58cdd8c5a7e40249b095b99440ab81" id="r_aba58cdd8c5a7e40249b095b99440ab81"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aba58cdd8c5a7e40249b095b99440ab81">assignEmployee</a> (const <a class="el" href="class_string.html">String</a> &amp;employeeId)</td></tr>
+<tr class="memitem:a50712acaad6793102a537daedb4e195f" id="r_a50712acaad6793102a537daedb4e195f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a50712acaad6793102a537daedb4e195f">unassignEmployee</a> (const <a class="el" href="class_string.html">String</a> &amp;employeeId)</td></tr>
 <tr class="memitem:a16d288c4768a14998356ef462cb66609" id="r_a16d288c4768a14998356ef462cb66609"><td class="memItemLeft">virtual bool&#160;</td><td class="memItemRight"><a class="el" href="#a16d288c4768a14998356ef462cb66609">isOpenShift</a> () const =0</td></tr>
 <tr class="memitem:afb5fb742349d4c27569df98f9506250c" id="r_afb5fb742349d4c27569df98f9506250c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afb5fb742349d4c27569df98f9506250c">operator==</a> (const <a class="el" href="class_schedule.html">Schedule</a> &amp;other) const</td></tr>
 <tr class="memitem:a61eb55a6d2534e3b68f12d511656a0f0" id="r_a61eb55a6d2534e3b68f12d511656a0f0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a61eb55a6d2534e3b68f12d511656a0f0">operator!=</a> (const <a class="el" href="class_schedule.html">Schedule</a> &amp;other) const</td></tr>
@@ -422,6 +424,23 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a8ac0b8dcde62507caa7e1a87eff9cfcd" name="a8ac0b8dcde62507caa7e1a87eff9cfcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ac0b8dcde62507caa7e1a87eff9cfcd">&#9670;&#160;</a></span>hasEmployee()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Schedule::hasEmployee </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>employeeId</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a16d288c4768a14998356ef462cb66609" name="a16d288c4768a14998356ef462cb66609"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a16d288c4768a14998356ef462cb66609">&#9670;&#160;</a></span>isOpenShift()</h2>
 
@@ -495,6 +514,23 @@ Protected Attributes</h2></td></tr>
 <span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a50712acaad6793102a537daedb4e195f" name="a50712acaad6793102a537daedb4e195f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50712acaad6793102a537daedb4e195f">&#9670;&#160;</a></span>unassignEmployee()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Schedule::unassignEmployee </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>employeeId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
 </div><div class="memdoc">
 
 </div>

@@ -15,11 +15,14 @@ var searchData=
   ['checkout_12',['checkOut',['../struct_attendance_record.html#a2b6b12f41bd7847cea4db54aab217168',1,'AttendanceRecord']]],
   ['cipher_5fkey_13',['CIPHER_KEY',['../class_data_manager.html#ae9b385df8d05a6effc21c5f759381c70',1,'DataManager::CIPHER_KEY'],['../inspector_8cpp.html#a3c4e2f02a90e03247c6d6c1e87070ff2',1,'CIPHER_KEY:&#160;inspector.cpp']]],
   ['closetime_14',['closeTime',['../class_opening_hours.html#af296be82b44635a61cb769483d6b40e7',1,'OpeningHours']]],
-  ['code_15',['code',['../struct_product.html#a7018a0db2cc716bb64fdc98d9042c51d',1,'Product::code'],['../struct_product_sale_count.html#a1ea428f105c087aad63bd81817073210',1,'ProductSaleCount::code']]],
-  ['color_16',['color',['../struct_product.html#a12eef43b4dc615d569d2b07760d10bc1',1,'Product::color'],['../struct_cart_flyer.html#a92352c91577948fd3b91e4fef7127e67',1,'CartFlyer::color']]],
-  ['cols_17',['COLS',['../class_dut_map.html#abf0c810290ea01af810263e098b12683',1,'DutMap']]],
-  ['combopromotion_18',['comboPromotion',['../class_pos_u_i.html#ac3df9f3968be04d3c3dd3f009e401ec9',1,'PosUI']]],
-  ['count_5f_19',['count_',['../class_branch_list.html#a9b525de29c1f68ffe0839b1edb63c893',1,'BranchList::count_'],['../class_menu_lookup.html#a2b861ac32184f9909feb1d35ace6954d',1,'MenuLookup::count_'],['../class_order_queue.html#a347b0d9667942b6cd952f5141836d683',1,'OrderQueue::count_']]],
-  ['currentroute_20',['currentRoute',['../class_dut_map_u_i.html#a6ca64669c27a716f56ab0dc197ceac2a',1,'DutMapUI']]],
-  ['customerid_21',['customerId',['../struct_order.html#a3f9ebaa2e1f1dabbf809657e4637cf8f',1,'Order']]]
+  ['closetimeinput_15',['closeTimeInput',['../class_management_u_i.html#a79dbc34dfd5453d460852889c52f3c76',1,'ManagementUI']]],
+  ['code_16',['code',['../struct_product.html#a7018a0db2cc716bb64fdc98d9042c51d',1,'Product::code'],['../struct_product_sale_count.html#a1ea428f105c087aad63bd81817073210',1,'ProductSaleCount::code']]],
+  ['color_17',['color',['../struct_product.html#a12eef43b4dc615d569d2b07760d10bc1',1,'Product::color'],['../struct_cart_flyer.html#a92352c91577948fd3b91e4fef7127e67',1,'CartFlyer::color']]],
+  ['cols_18',['COLS',['../class_dut_map.html#abf0c810290ea01af810263e098b12683',1,'DutMap']]],
+  ['combopromotion_19',['comboPromotion',['../class_pos_u_i.html#ac3df9f3968be04d3c3dd3f009e401ec9',1,'PosUI']]],
+  ['count_5f_20',['count_',['../class_branch_list.html#a9b525de29c1f68ffe0839b1edb63c893',1,'BranchList::count_'],['../class_menu_lookup.html#a2b861ac32184f9909feb1d35ace6954d',1,'MenuLookup::count_'],['../class_order_queue.html#a347b0d9667942b6cd952f5141836d683',1,'OrderQueue::count_']]],
+  ['currentroute_21',['currentRoute',['../class_dut_map_u_i.html#a6ca64669c27a716f56ab0dc197ceac2a',1,'DutMapUI']]],
+  ['customerid_22',['customerId',['../struct_order.html#a3f9ebaa2e1f1dabbf809657e4637cf8f',1,'Order']]],
+  ['customerphonefocused_23',['customerPhoneFocused',['../class_pos_u_i.html#a73e0cab583f14dddb4732a5697e4fda6',1,'PosUI']]],
+  ['customerphoneinput_24',['customerPhoneInput',['../class_pos_u_i.html#acc3f9280ff2997f657d74d242c179c93',1,'PosUI']]]
 ];

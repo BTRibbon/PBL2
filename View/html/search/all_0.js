@@ -19,6 +19,10 @@ var searchData=
   ['arrowbutton_16',['ArrowButton',['../namespace_anim.html#a46ed9f3ca43b603ca334e4acf092b8f8',1,'Anim']]],
   ['arrowdir_17',['ArrowDir',['../namespace_anim.html#a27c1ef76fd8df02dcf574b9d3eda078e',1,'Anim']]],
   ['assignemployee_18',['assignEmployee',['../class_schedule.html#aba58cdd8c5a7e40249b095b99440ab81',1,'Schedule']]],
-  ['attendancerecord_19',['AttendanceRecord',['../struct_attendance_record.html',1,'AttendanceRecord'],['../struct_attendance_record.html#ae664c3dd5fbf187e34fc9417a4e09c2a',1,'AttendanceRecord::AttendanceRecord()=default'],['../struct_attendance_record.html#ac6ba529a4d65c1b240ab7864985e9437',1,'AttendanceRecord::AttendanceRecord(const String &amp;schedId, const String &amp;empId, const String &amp;inTime, const String &amp;outTime, bool present)']]],
-  ['attendancescrolloffset_20',['attendanceScrollOffset',['../class_management_u_i.html#a37c746cee9a79c1159af9ef78f173ad8',1,'ManagementUI']]]
+  ['attendancebranchfilter_19',['attendanceBranchFilter',['../class_management_u_i.html#afc9b79ce223d5db67d4b3f7926861a57',1,'ManagementUI']]],
+  ['attendancebranchscroll_20',['attendanceBranchScroll',['../class_management_u_i.html#a8203a947540b559c9c7ecf242d21ed89',1,'ManagementUI']]],
+  ['attendancerecord_21',['AttendanceRecord',['../struct_attendance_record.html',1,'AttendanceRecord'],['../struct_attendance_record.html#ae664c3dd5fbf187e34fc9417a4e09c2a',1,'AttendanceRecord::AttendanceRecord()=default'],['../struct_attendance_record.html#ac6ba529a4d65c1b240ab7864985e9437',1,'AttendanceRecord::AttendanceRecord(const String &amp;schedId, const String &amp;empId, const String &amp;inTime, const String &amp;outTime, bool present)']]],
+  ['attendancescrolloffset_22',['attendanceScrollOffset',['../class_management_u_i.html#a37c746cee9a79c1159af9ef78f173ad8',1,'ManagementUI']]],
+  ['attendancesubtab_23',['attendanceSubTab',['../class_management_u_i.html#ac7a59f38486ba702454564c9465214b5',1,'ManagementUI']]],
+  ['authenticateaccount_24',['authenticateAccount',['../class_data_manager.html#a4c85afb4da637ba7f4bb6105a132db4e',1,'DataManager']]]
 ];

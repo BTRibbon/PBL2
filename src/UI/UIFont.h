@@ -27,4 +27,6 @@ void AppendUtf8Codepoint(String& text, int codepoint, std::size_t maxChars = 64)
 // Các thành phần giao diện dùng chung
 void DrawVerticalScrollbar(Rectangle trackBounds, int totalItems, int visibleItems, int scrollOffset);
 void DrawUiInputBox(Rectangle bounds, const String& value, const char* placeholder, bool isFocused, Vector2 mouse, bool isPassword = false);
+void DrawUiSearchBox(Rectangle bounds, const String& value, const char* placeholder, bool isFocused, Vector2 mouse);
+bool HandleSearchBoxClick(Rectangle bounds, String& value, bool& isFocused, Vector2 mouse);
 Color BrightenColor(Color c, int delta = 18);

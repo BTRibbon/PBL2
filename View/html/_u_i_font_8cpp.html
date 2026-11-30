@@ -152,6 +152,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a0c1abbae2b7a52c437090afb7f3bda82" id="r_a0c1abbae2b7a52c437090afb7f3bda82"><td class="memItemLeft">Color&#160;</td><td class="memItemRight"><a class="el" href="#a0c1abbae2b7a52c437090afb7f3bda82">BrightenColor</a> (Color c, int delta)</td></tr>
 <tr class="memitem:a1891b16d5c40447124f095bbdc565b57" id="r_a1891b16d5c40447124f095bbdc565b57"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1891b16d5c40447124f095bbdc565b57">DrawVerticalScrollbar</a> (Rectangle trackBounds, int totalItems, int visibleItems, int scrollOffset)</td></tr>
 <tr class="memitem:adf383b400fcf4e7c3731ec7e7fa47d3a" id="r_adf383b400fcf4e7c3731ec7e7fa47d3a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adf383b400fcf4e7c3731ec7e7fa47d3a">DrawUiInputBox</a> (Rectangle bounds, const <a class="el" href="class_string.html">String</a> &amp;value, const char *placeholder, bool isFocused, Vector2 mouse, bool isPassword)</td></tr>
+<tr class="memitem:ae3b5ebe318073a2128ac285ac7436238" id="r_ae3b5ebe318073a2128ac285ac7436238"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae3b5ebe318073a2128ac285ac7436238">DrawUiSearchBox</a> (Rectangle bounds, const <a class="el" href="class_string.html">String</a> &amp;value, const char *placeholder, bool isFocused, Vector2 mouse)</td></tr>
+<tr class="memitem:af85136a03163265caadb6480e0f83f5f" id="r_af85136a03163265caadb6480e0f83f5f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af85136a03163265caadb6480e0f83f5f">HandleSearchBoxClick</a> (Rectangle bounds, <a class="el" href="class_string.html">String</a> &amp;value, bool &amp;isFocused, Vector2 mouse)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -265,6 +267,42 @@ Variables</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>isPassword</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae3b5ebe318073a2128ac285ac7436238" name="ae3b5ebe318073a2128ac285ac7436238"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3b5ebe318073a2128ac285ac7436238">&#9670;&#160;</a></span>DrawUiSearchBox()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DrawUiSearchBox </td>
+          <td>(</td>
+          <td class="paramtype">Rectangle</td>          <td class="paramname"><span class="paramname"><em>bounds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>placeholder</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>isFocused</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>mouse</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -681,6 +719,37 @@ Variables</h2></td></tr>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af85136a03163265caadb6480e0f83f5f" name="af85136a03163265caadb6480e0f83f5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af85136a03163265caadb6480e0f83f5f">&#9670;&#160;</a></span>HandleSearchBoxClick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool HandleSearchBoxClick </td>
+          <td>(</td>
+          <td class="paramtype">Rectangle</td>          <td class="paramname"><span class="paramname"><em>bounds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool &amp;</td>          <td class="paramname"><span class="paramname"><em>isFocused</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>mouse</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

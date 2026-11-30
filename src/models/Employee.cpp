@@ -2,7 +2,7 @@
 #include "../services/ScheduleService.h"
 
 Employee::Employee(const String& empId, const String& empName, const String& branch)
-	: id(empId), name(empName), username(empName), branchId(branch), role(Role::Employee), minimumShifts(0) {}
+	: id(empId), name(empName), username(empName), branchId(branch), role(Role::Employee), minimumShifts(2) {}
 
 String Employee::getId() const { return id; }
 
@@ -44,6 +44,7 @@ bool Employee::canAccessTab(int tabId) const {
 Manager::Manager(const String& mgrId, const String& mgrName, const String& branch)
 	: Employee(mgrId, mgrName, branch) {
 	role = Role::Manager;
+	minimumShifts = 1;
 }
 
 Role Manager::getRole() const { return Role::Manager; }
@@ -62,6 +63,7 @@ bool Manager::canAccessTab(int tabId) const {
 ChainManager::ChainManager(const String& cmId, const String& cmName)
 	: Manager(cmId, cmName, "ALL") {
 	role = Role::ChainManager;
+	minimumShifts = 0;
 }
 
 Role ChainManager::getRole() const { return Role::ChainManager; }

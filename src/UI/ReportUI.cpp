@@ -64,6 +64,7 @@ ReportStats ReportUI::buildReportStats(const Vector<Order>& orders, const Employ
 
 void ReportUI::handleScroll(Vector2 mouse, float wheel, const Vector<Branch>& branches,
 	const Vector<Product>& products, const Employee& currentUser) {
+	if (!currentUser.canViewReports()) return;
 	if (std::fabs(wheel) <= 0.01f) return;
 	int step = (wheel > 0) ? -1 : 1;
 	const bool isChainManager = currentUser.canManageAllBranches();
@@ -84,6 +85,8 @@ void ReportUI::handleScroll(Vector2 mouse, float wheel, const Vector<Branch>& br
 void ReportUI::handleClick(Vector2 mouse, Vector<Order>& orders, OrderQueue& orderQueue,
 	const Vector<Branch>& branches, const Employee& currentUser,
 	String& statusMessage, int& statusVersion) {
+	if (!currentUser.canViewReports()) return;
+
 	// Nút xử lý đơn hàng chờ tiếp theo trong OrderQueue ngay trên thẻ Đơn Chờ Xử Lý
 	if (!orderQueue.empty() && CheckCollisionPointRec(mouse, {1007, 176, 238, 84})) {
 		Order nextOrd = orderQueue.popNext();
@@ -95,7 +98,9 @@ void ReportUI::handleClick(Vector2 mouse, Vector<Order>& orders, OrderQueue& ord
 		}
 		DataManager::saveOrders(orders);
 		statusVersion++;
-		statusMessage = String("Đã hoàn tất xử lý đơn chờ #") + nextOrd.orderId + " (" + nextOrd.branch + ")";
+		String custInfo = (nextOrd.customerId.empty() || nextOrd.customerId == "KIOSK")
+			? String("Khách lẻ") : nextOrd.customerId;
+		statusMessage = String("Đã hoàn tất xử lý đơn chờ #") + nextOrd.orderId + " (" + custInfo + " - " + nextOrd.branch + ")";
 		return;
 	}
 
@@ -127,6 +132,7 @@ void ReportUI::handleClick(Vector2 mouse, Vector<Order>& orders, OrderQueue& ord
 
 void ReportUI::draw(Vector2 uiMouse, const Vector<Order>& orders, const OrderQueue& orderQueue,
 	const Vector<Branch>& branches, const Vector<Product>& products, const Employee& currentUser) {
+	if (!currentUser.canViewReports()) return;
 	const Color green{35, 105, 78, 255};
 	const Color darkGreen{35, 55, 53, 255};
 	const Color amber{180, 110, 40, 255};

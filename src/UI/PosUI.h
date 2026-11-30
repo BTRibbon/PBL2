@@ -35,6 +35,10 @@ private:
 
 	int posScrollRowOffset = 0;
 	int cartScrollOffset = 0;
+	int selectedPosBranchIdx = 0;
+
+	String customerPhoneInput;
+	bool customerPhoneFocused = false;
 
 	int discountPercent = 0;
 	bool comboPromotion = false;
@@ -42,6 +46,7 @@ private:
 	bool discountInputFocused = false;
 
 	bool orderPlaced = false;
+	String lastPlacedSummary;
 	int nextOrderId = 1001;
 	float displayedTotal = 0.0f;
 	String cartFlashCode;
@@ -57,8 +62,9 @@ private:
 public:
 	PosUI() = default;
 
+	void resetState();
 	void syncNextOrderId(const Vector<Order>& orders);
-	bool isInputFocused() const { return searchFocused || discountInputFocused; }
+	bool isInputFocused() const { return searchFocused || discountInputFocused || customerPhoneFocused; }
 
 	void handleScroll(Vector2 mouse, float wheel, const Vector<Product>& products);
 	void handleInput(int keyPress, int charPressed);
@@ -67,6 +73,6 @@ public:
 		const Employee* currentUser, String& statusMessage, int& statusVersion);
 
 	void draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<Product>& products,
-		const MenuLookup& menuLookup, const OrderQueue& orderQueue, double statusChangeTime);
+		const MenuLookup& menuLookup, const Vector<Branch>& branches,
+		const OrderQueue& orderQueue, const Employee* currentUser, double statusChangeTime);
 };
-

@@ -25,11 +25,30 @@ private:
 	Vector<IngredientType>& ingredientTypes;
 
 	String message;
-	String dateInput = "2026-10-21";
+
+	// Tìm kiếm trong Thực đơn & Kho (Tab 3)
+	String menuSearch;
+	bool isMenuSearchFocused = false;
+	String ingredientSearch;
+	bool isIngSearchFocused = false;
+
+	// Cấu hình Lịch làm việc & Phân ca (Tab 4)
+	String dateInput;
 	String startInput = "08:00";
 	String endInput = "16:00";
+	int requiredStaffInput = 2;
 	int focusedField = -1;
 	int scheduleBranchIndex = 0;
+	int scheduleFilterBranch = -1; // -1 = Tất cả CN (chỉ ChainManager)
+	int scheduleFilterScroll = 0;
+
+	// Cấu hình Điểm danh & Chấm công (Tab 5)
+	int attendanceSubTab = 0; // 0: Cá nhân, 1: Bảng chấm công nhân viên (Manager / ChainManager)
+	int selectedCheckInShiftIdx = 0;
+	int myShiftPillScroll = 0;
+	int attendanceBranchFilter = -1; // -1 = Tất cả CN (chỉ ChainManager)
+	int attendanceBranchScroll = 0;
+	int staffAttendanceScroll = 0;
 
 	int managementSubTab = 0;
 	int selectedInventoryBranch = 0;
@@ -58,25 +77,45 @@ private:
 	String ingInitialStockInput = "50";
 	int ingDialogField = 0;
 
+	// Hộp thoại Chỉnh sửa Giờ mở cửa - đóng cửa (Manager sửa nhánh mình, ChainManager sửa mọi nhánh)
+	bool isHoursDialogOpen = false;
+	int hoursDialogBranchIdx = 0;
+	int hoursBranchScroll = 0;
+	String openTimeInput = "08:00";
+	String closeTimeInput = "22:00";
+	int hoursDialogField = 0;
+
 	double dialogOpenTime = 0.0;
 	bool wasDialogOpen = false;
 	double subTabChangeTime = -10.0;
 	int lastSubTab = 0;
+
+	Vector<int> buildFilteredMenuIndices() const;
+	Vector<int> buildFilteredIngredientIndices() const;
+	Vector<Schedule*> buildVisibleSchedules(const Employee& currentUser) const;
+	Vector<Schedule*> buildUserAssignedSchedules(const Employee& currentUser) const;
+	const Employee* findEmployeeById(const String& empId) const;
+	String formatAssignedStaffSummary(const Schedule& schedule) const;
 
 	void drawButton(Rectangle bounds, const char* label, Vector2 mouse, bool enabled = true, Color bgColor = {35, 105, 78, 255}) const;
 	void drawPill(Rectangle bounds, const char* label, Vector2 mouse, bool selected, float fontSize = 13.0f) const;
 	float beginDialogTransition(Rectangle dialog) const;
 	void endDialogTransition() const;
 	void drawManagementHeader(const char* title, const char* subtitle) const;
-	void drawInventoryTab(Vector2 mouse, Employee& currentUser);
-	void drawMenuTab(Vector2 mouse, Employee& currentUser);
+	void drawInventoryTab(Vector2 mouse, Vector2 rawMouse, Employee& currentUser);
+	void drawMenuTab(Vector2 mouse, Vector2 rawMouse, Employee& currentUser);
 	void drawMenuDialog(Vector2 mouse);
 	void drawIngredientDialog(Vector2 mouse);
+	void drawOpeningHoursDialog(Vector2 mouse, const Employee& currentUser);
 	void drawScheduleTab(Vector2 mouse, Employee& currentUser);
 	void drawAttendanceTab(Vector2 mouse, Employee& currentUser);
-	Timekeeping* getTimekeeping(Employee& currentUser) const;
-	bool submitMenuDialog();
-	bool submitIngredientDialog();
+
+	Timekeeping* getOrCreateTimekeeping(const String& empId);
+	const Timekeeping* findTimekeeping(const String& empId) const;
+
+	bool submitMenuDialog(const Employee& currentUser);
+	bool submitIngredientDialog(const Employee& currentUser);
+	bool submitOpeningHoursDialog(const Employee& currentUser);
 
 public:
 	ManagementUI(RestaurantChain& restaurantChain, Vector<Branch>& branchValues,
@@ -85,11 +124,18 @@ public:
 		Vector<Product>& productList, MenuLookup& lookup,
 		Vector<IngredientType>& ingredients);
 
-	bool updateInput(int key, int charPressed);
+	void resetState();
+	bool updateInput(int key, int charPressed, int activeTab, Employee& currentUser);
 	void updateScroll(Vector2 mouse, float wheelMove, int activeTab, Employee& currentUser);
 	bool handleClick(Vector2 mouse, int activeTab, Employee& currentUser);
-	void draw(Vector2 mouse, int activeTab, Employee& currentUser);
+	void draw(Vector2 uiMouse, Vector2 rawMouse, int activeTab, Employee& currentUser);
 	const String& getMessage() const;
 	void setMessage(const String& msg);
-	bool isDialogOpen() const { return isMenuDialogOpen || isIngredientDialogOpen; }
+	bool isDialogOpen() const { return isMenuDialogOpen || isIngredientDialogOpen || isHoursDialogOpen; }
+	bool isInputFocused(int activeTab) const {
+		if (isDialogOpen()) return true;
+		if (activeTab == 3) return isMenuSearchFocused || isIngSearchFocused;
+		if (activeTab == 4) return focusedField >= 0;
+		return false;
+	}
 };

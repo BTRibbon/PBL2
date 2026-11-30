@@ -2,56 +2,142 @@
 #include "UIFont.h"
 #include "UIAnim.h"
 #include "../services/DataManager.h"
+#include "../services/SearchUtils.h"
 
 #include <cctype>
 #include <cmath>
 #include <cstdio>
 
+namespace {
+static String generateUniqueAccountId(const Vector<AccountRecord>& accounts,
+	const String& role, const String& branchId) {
+	if (role == "Manager") {
+		int maxNum = 0;
+		for (int i = 0; i < accounts.size(); ++i) {
+			if (accounts[i].id.startsWith("MGR") && accounts[i].id.size() > 3) {
+				maxNum = maxVal(maxNum, accounts[i].id.substr(3).toInt(0));
+			}
+		}
+		char buf[16];
+		std::snprintf(buf, sizeof(buf), "MGR%03d", maxNum + 1);
+		return String(buf);
+	}
+
+	int brNum = 1;
+	if (branchId.size() >= 3) {
+		brNum = maxVal(1, branchId.substr(2).toInt(1));
+	}
+	char prefix[16];
+	std::snprintf(prefix, sizeof(prefix), "EMP%02d", brNum);
+	String pfx(prefix);
+
+	int maxSeq = 0;
+	for (int i = 0; i < accounts.size(); ++i) {
+		if (accounts[i].id.startsWith(pfx.c_str()) && accounts[i].id.size() > pfx.size()) {
+			maxSeq = maxVal(maxSeq, accounts[i].id.substr(pfx.size()).toInt(0));
+		}
+	}
+	char fullBuf[24];
+	std::snprintf(fullBuf, sizeof(fullBuf), "%s%02d", prefix, maxSeq + 1);
+	return String(fullBuf);
+}
+
+static bool isValidAccountToken(const String& s) {
+	if (s.empty()) return false;
+	for (std::size_t i = 0; i < s.size(); ++i) {
+		unsigned char c = static_cast<unsigned char>(s[i]);
+		if (c <= 32 || c > 126 || c == '|') return false;
+	}
+	return true;
+}
+} // namespace
+
 StaffManagementUI::StaffManagementUI() {}
+
+void StaffManagementUI::resetState() {
+	selectedBranchFilter = -1;
+	branchFilterScroll = 0;
+	tableScrollOffset = 0;
+	staffSearch.clear();
+	isSearchFocused = false;
+	isStaffModalOpen = false;
+	isChangePassModalOpen = false;
+	inputStaffPassword.clear();
+	inputOldPassword.clear();
+	inputNewPassword.clear();
+	inputConfirmPassword.clear();
+}
+
+Vector<int> StaffManagementUI::buildVisibleAccountIndices(const Vector<AccountRecord>& accounts,
+	const Vector<Branch>& branches, const Employee& currentUser) const {
+	Vector<int> visibleIdx;
+	if (!currentUser.canManageBranches()) return visibleIdx;
+
+	bool isChainMgr = currentUser.canManageAllBranches();
+	for (int i = 0; i < accounts.size(); ++i) {
+		const AccountRecord& a = accounts[i];
+		if (!isChainMgr) {
+			if (a.branchId != currentUser.getBranchId() || a.role != "Employee") continue;
+		} else {
+			if (selectedBranchFilter >= 0 && selectedBranchFilter < branches.size()) {
+				if (a.branchId != branches[selectedBranchFilter].getId()) continue;
+			}
+		}
+
+		const char* roleVi = (a.role == "ChainManager") ? "Giám đốc chuỗi"
+			: ((a.role == "Manager") ? "Quản lý chi nhánh" : "Nhân viên");
+		String searchable = a.id + " " + a.name + " " + a.username + " " + a.role + " " + roleVi + " " + a.branchId;
+		if (!SearchUtils::matchesQuery(searchable, staffSearch)) continue;
+
+		visibleIdx.push_back(i);
+	}
+	return visibleIdx;
+}
 
 void StaffManagementUI::openAddStaffModal(const Employee& currentUser,
 	const Vector<Branch>& branches, const Vector<AccountRecord>& accounts) {
+	if (!currentUser.canManageBranches()) return;
+
 	isStaffModalOpen = true;
 	staffModalMode = 0;
 	editingAccountIdx = -1;
+	modalBranchScroll = 0;
 
 	bool isChainMgr = currentUser.canManageAllBranches();
 	inputStaffRole = "Employee";
-	inputStaffBranchId = isChainMgr ? (branches.empty() ? String("BR001") : branches.front().getId()) : currentUser.getBranchId();
-
-	int brNum = 1;
-	String brDigits = "01";
-	if (inputStaffBranchId.size() >= 3) {
-		brNum = inputStaffBranchId.substr(2).toInt(1);
-		char buf[8];
-		std::snprintf(buf, sizeof(buf), "%02d", brNum);
-		brDigits = buf;
-	}
-
-	int empCount = 0;
-	for (int i = 0; i < accounts.size(); ++i) {
-		if (accounts[i].branchId == inputStaffBranchId && accounts[i].role == "Employee") {
-			empCount++;
+	if (isChainMgr) {
+		if (selectedBranchFilter >= 0 && selectedBranchFilter < branches.size()) {
+			inputStaffBranchId = branches[selectedBranchFilter].getId();
+		} else {
+			inputStaffBranchId = branches.empty() ? String("BR001") : branches.front().getId();
 		}
+	} else {
+		inputStaffBranchId = currentUser.getBranchId();
 	}
-	int nextEmpIdx = empCount + 1;
-	char empNumBuf[8];
-	std::snprintf(empNumBuf, sizeof(empNumBuf), "%02d", nextEmpIdx);
 
-	inputStaffUsername = String("employee") + brDigits + empNumBuf;
-	inputStaffPassword = String("emp") + brDigits + empNumBuf + "pass";
-	inputStaffId = String("EMP") + brDigits + empNumBuf;
-	inputStaffName = String("Nhân viên mới ") + empNumBuf;
+	inputStaffId = generateUniqueAccountId(accounts, inputStaffRole, inputStaffBranchId);
+	String suffix = inputStaffId.size() > 3 ? inputStaffId.substr(3) : String("0101");
+	inputStaffUsername = String("employee") + suffix;
+	inputStaffPassword = String("emp") + suffix + "pass";
+	inputStaffName = String("Nhân viên mới ") + suffix;
 	staffModalField = 0;
 }
 
-void StaffManagementUI::openEditStaffModal(int accountIdx, const Vector<AccountRecord>& accounts) {
+void StaffManagementUI::openEditStaffModal(int accountIdx, const Employee& currentUser,
+	const Vector<AccountRecord>& accounts) {
+	if (!currentUser.canManageBranches()) return;
 	if (accountIdx < 0 || accountIdx >= accounts.size()) return;
+
+	const AccountRecord& acc = accounts[accountIdx];
+	if (!currentUser.canManageAllBranches()) {
+		if (acc.branchId != currentUser.getBranchId() || acc.role != "Employee") return;
+	}
+
 	isStaffModalOpen = true;
 	staffModalMode = 1;
 	editingAccountIdx = accountIdx;
+	modalBranchScroll = 0;
 
-	const AccountRecord& acc = accounts[accountIdx];
 	inputStaffId = acc.id;
 	inputStaffName = acc.name;
 	inputStaffUsername = acc.username;
@@ -70,49 +156,94 @@ void StaffManagementUI::openChangePassModal() {
 }
 
 bool StaffManagementUI::submitStaffModal(Vector<AccountRecord>& accounts,
-	const Employee& /*currentUser*/, String& statusMessage, int& statusVersion) {
-	if (inputStaffName.empty() || inputStaffUsername.empty()) {
+	const Employee& currentUser, String& statusMessage, int& statusVersion) {
+	if (!currentUser.canManageBranches()) {
+		isStaffModalOpen = false;
+		statusVersion++;
+		statusMessage = "Bạn không có quyền quản lý tài khoản nhân sự!";
+		return false;
+	}
+
+	bool isChainMgr = currentUser.canManageAllBranches();
+	String trimmedName = SearchUtils::trimWhitespace(inputStaffName);
+	String trimmedUser = SearchUtils::trimWhitespace(inputStaffUsername);
+
+	if (trimmedName.empty() || trimmedUser.empty()) {
 		statusVersion++;
 		statusMessage = "Vui lòng nhập đầy đủ Họ tên và Tên tài khoản!";
+		return false;
+	}
+	if (!isValidAccountToken(trimmedUser)) {
+		statusVersion++;
+		statusMessage = "Tên tài khoản không được chứa dấu cách hoặc ký tự đặc biệt ngoài ASCII!";
 		return false;
 	}
 
 	for (int i = 0; i < accounts.size(); ++i) {
 		if (staffModalMode == 1 && i == editingAccountIdx) continue;
-		if (accounts[i].username == inputStaffUsername) {
+		if (accounts[i].username == trimmedUser) {
 			statusVersion++;
-			statusMessage = String("Tên tài khoản '") + inputStaffUsername + "' đã tồn tại! Vui lòng chọn tên khác.";
+			statusMessage = String("Tên tài khoản '") + trimmedUser + "' đã tồn tại! Vui lòng chọn tên khác.";
 			return false;
 		}
 	}
 
+	// Quản lý chi nhánh luôn bị khoá cứng ở vai trò Employee thuộc đúng chi nhánh của mình
+	if (!isChainMgr) {
+		inputStaffRole = "Employee";
+		inputStaffBranchId = currentUser.getBranchId();
+	}
+
 	if (staffModalMode == 0) {
-		if (inputStaffPassword.empty()) {
+		if (inputStaffPassword.size() < 4 || !isValidAccountToken(inputStaffPassword)) {
 			statusVersion++;
-			statusMessage = "Vui lòng nhập mật khẩu cho nhân viên!";
+			statusMessage = "Mật khẩu khởi tạo phải từ 4 ký tự trở lên và không chứa dấu cách!";
 			return false;
 		}
+		if (inputStaffRole != "Manager") {
+			inputStaffRole = "Employee";
+		}
 
-		AccountRecord acc(inputStaffId, inputStaffUsername, inputStaffName, inputStaffRole, inputStaffBranchId, inputStaffPassword, nullptr);
+		String newId = generateUniqueAccountId(accounts, inputStaffRole, inputStaffBranchId);
+		AccountRecord acc(newId, trimmedUser, trimmedName, inputStaffRole, inputStaffBranchId, inputStaffPassword, nullptr);
 		accounts.push_back(acc);
 
 		SaveAccountsToFile(accounts);
 		statusVersion++;
-		statusMessage = String("Đã thêm tài khoản ") + inputStaffUsername + " (" + inputStaffName + ") thành công!";
+		statusMessage = String("Đã thêm tài khoản ") + trimmedUser + " (" + trimmedName + ") thành công!";
 	} else if (staffModalMode == 1 && editingAccountIdx >= 0 && editingAccountIdx < accounts.size()) {
 		AccountRecord& acc = accounts[editingAccountIdx];
-		acc.name = inputStaffName;
-		acc.username = inputStaffUsername;
-		acc.branchId = inputStaffBranchId;
-		acc.role = inputStaffRole;
+
+		if (!isChainMgr && (acc.branchId != currentUser.getBranchId() || acc.role != "Employee")) {
+			isStaffModalOpen = false;
+			statusVersion++;
+			statusMessage = "Không đủ quyền chỉnh sửa tài khoản này!";
+			return false;
+		}
 
 		if (!inputStaffPassword.empty()) {
+			if (inputStaffPassword.size() < 4 || !isValidAccountToken(inputStaffPassword)) {
+				statusVersion++;
+				statusMessage = "Mật khẩu mới phải từ 4 ký tự trở lên và không chứa dấu cách!";
+				return false;
+			}
 			acc.password = inputStaffPassword;
+		}
+
+		acc.name = trimmedName;
+		acc.username = trimmedUser;
+
+		// Bảo vệ tài khoản Giám đốc chuỗi không bị hạ quyền hoặc đổi chi nhánh khỏi ALL
+		if (acc.role == "ChainManager") {
+			acc.branchId = "ALL";
+		} else if (isChainMgr) {
+			acc.role = (inputStaffRole == "Manager") ? "Manager" : "Employee";
+			acc.branchId = inputStaffBranchId;
 		}
 
 		SaveAccountsToFile(accounts);
 		statusVersion++;
-		statusMessage = String("Đã cập nhật tài khoản: ") + inputStaffUsername + " (" + inputStaffName + ")!";
+		statusMessage = String("Đã cập nhật tài khoản: ") + trimmedUser + " (" + trimmedName + ")!";
 	}
 
 	isStaffModalOpen = false;
@@ -147,9 +278,9 @@ bool StaffManagementUI::submitChangePassModal(Vector<AccountRecord>& accounts,
 		return false;
 	}
 
-	if (inputNewPassword.size() < 4) {
+	if (inputNewPassword.size() < 4 || !isValidAccountToken(inputNewPassword)) {
 		statusVersion++;
-		statusMessage = "Mật khẩu mới phải có ít nhất 4 ký tự!";
+		statusMessage = "Mật khẩu mới phải từ 4 ký tự trở lên và không chứa khoảng trắng!";
 		return false;
 	}
 
@@ -170,16 +301,29 @@ bool StaffManagementUI::submitChangePassModal(Vector<AccountRecord>& accounts,
 
 void StaffManagementUI::deleteStaff(int accountIdx, Vector<AccountRecord>& accounts,
 	const Employee& currentUser, String& statusMessage, int& statusVersion) {
+	if (!currentUser.canManageBranches()) return;
 	if (accountIdx < 0 || accountIdx >= accounts.size()) return;
 
-	if (accounts[accountIdx].username == currentUser.getUsername()) {
+	const AccountRecord& target = accounts[accountIdx];
+	if (target.username == currentUser.getUsername()) {
 		statusVersion++;
 		statusMessage = "Bạn không thể tự xoá tài khoản đang đăng nhập!";
 		return;
 	}
+	if (target.role == "ChainManager") {
+		statusVersion++;
+		statusMessage = "Không thể xoá tài khoản Giám đốc chuỗi của hệ thống!";
+		return;
+	}
+	if (!currentUser.canManageAllBranches() &&
+		(target.branchId != currentUser.getBranchId() || target.role != "Employee")) {
+		statusVersion++;
+		statusMessage = "Không đủ quyền: Quản lý chi nhánh chỉ được xoá nhân viên thuộc chi nhánh mình!";
+		return;
+	}
 
-	String deletedUser = accounts[accountIdx].username;
-	String deletedName = accounts[accountIdx].name;
+	String deletedUser = target.username;
+	String deletedName = target.name;
 	accounts.eraseAt(accountIdx);
 	SaveAccountsToFile(accounts);
 
@@ -196,27 +340,31 @@ void StaffManagementUI::handleScroll(Vector2 /*mouse*/, float wheelMove) {
 bool StaffManagementUI::handleInput(int key, int charPressed, Vector<AccountRecord>& accounts,
 	Employee& currentUser, String& statusMessage, int& statusVersion) {
 	if (isChangePassModalOpen) {
-		if (key == KEY_ESCAPE) { isChangePassModalOpen = false; return true; }
+		if (key == KEY_ESCAPE) { isChangePassModalOpen = false; return false; }
 		if (key == KEY_ENTER) return submitChangePassModal(accounts, currentUser, statusMessage, statusVersion);
-		if (key == KEY_TAB) { changePassField = (changePassField + 1) % 3; return true; }
+		if (key == KEY_TAB) { changePassField = (changePassField + 1) % 3; return false; }
 
 		String* target = (changePassField == 0) ? &inputOldPassword
 			: ((changePassField == 1) ? &inputNewPassword : &inputConfirmPassword);
 		if (key == KEY_BACKSPACE && !target->empty()) {
 			target->pop_back();
-			return true;
+			return false;
 		}
-		if (charPressed >= 32 && charPressed <= 126 && target->size() < 24) {
+		if (charPressed > 32 && charPressed <= 126 && charPressed != '|' && target->size() < 24) {
 			target->push_back(static_cast<char>(charPressed));
-			return true;
+			return false;
 		}
 		return false;
 	}
 
 	if (isStaffModalOpen) {
-		if (key == KEY_ESCAPE) { isStaffModalOpen = false; return true; }
+		if (!currentUser.canManageBranches()) {
+			isStaffModalOpen = false;
+			return false;
+		}
+		if (key == KEY_ESCAPE) { isStaffModalOpen = false; return false; }
 		if (key == KEY_ENTER) return submitStaffModal(accounts, currentUser, statusMessage, statusVersion);
-		if (key == KEY_TAB) { staffModalField = (staffModalField + 1) % 4; return true; }
+		if (key == KEY_TAB) { staffModalField = (staffModalField + 1) % 3; return false; }
 
 		String* target = nullptr;
 		if (staffModalField == 0) target = &inputStaffName;
@@ -226,20 +374,36 @@ bool StaffManagementUI::handleInput(int key, int charPressed, Vector<AccountReco
 		if (target) {
 			if (key == KEY_BACKSPACE && !target->empty()) {
 				PopUtf8Char(*target);
-				return true;
+				return false;
 			}
-			if (charPressed >= 32) {
+			if (charPressed >= 32 && charPressed != '|') {
 				if (staffModalField == 1 || staffModalField == 2) {
-					if (charPressed <= 126 && target->size() < 24) {
+					if (charPressed > 32 && charPressed <= 126 && target->size() < 24) {
 						target->push_back(static_cast<char>(charPressed));
 					}
 				} else {
 					AppendUtf8Codepoint(*target, charPressed, 36);
 				}
-				return true;
+				return false;
 			}
 		}
 		return false;
+	}
+
+	if (isSearchFocused && currentUser.canManageBranches()) {
+		if (key == KEY_ESCAPE) {
+			if (!staffSearch.empty()) { staffSearch.clear(); tableScrollOffset = 0; }
+			else isSearchFocused = false;
+			return false;
+		}
+		if (key == KEY_BACKSPACE && !staffSearch.empty()) {
+			PopUtf8Char(staffSearch);
+			tableScrollOffset = 0;
+		}
+		if (charPressed >= 32) {
+			AppendUtf8Codepoint(staffSearch, charPressed, 36);
+			tableScrollOffset = 0;
+		}
 	}
 	return false;
 }
@@ -247,27 +411,28 @@ bool StaffManagementUI::handleInput(int key, int charPressed, Vector<AccountReco
 bool StaffManagementUI::handleClick(Vector2 mouse, Vector<AccountRecord>& accounts,
 	const Vector<Branch>& branches, Employee& currentUser,
 	String& statusMessage, int& statusVersion) {
-	bool isChainMgr = currentUser.canManageAllBranches();
-
 	if (isChangePassModalOpen) {
-		Rectangle modal = {400, 180, 480, 360};
+		Rectangle modal = {400, 180, 480, 370};
 		if (!CheckCollisionPointRec(mouse, modal)) {
 			isChangePassModalOpen = false;
 			return false;
 		}
-		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 85, 420, 36})) changePassField = 0;
-		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 155, 420, 36})) changePassField = 1;
-		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 225, 420, 36})) changePassField = 2;
+		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 94, 420, 36})) changePassField = 0;
+		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 162, 420, 36})) changePassField = 1;
+		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 230, 420, 36})) changePassField = 2;
 
-		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 290, 200, 40})) {
+		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 295, 200, 42})) {
 			return submitChangePassModal(accounts, currentUser, statusMessage, statusVersion);
 		}
-		if (CheckCollisionPointRec(mouse, {modal.x + 250, modal.y + 290, 200, 40})) {
+		if (CheckCollisionPointRec(mouse, {modal.x + 250, modal.y + 295, 200, 42})) {
 			isChangePassModalOpen = false;
 			return false;
 		}
 		return false;
 	}
+
+	if (!currentUser.canManageBranches()) return false;
+	bool isChainMgr = currentUser.canManageAllBranches();
 
 	if (isStaffModalOpen) {
 		Rectangle modal = {380, 130, 520, 480};
@@ -275,19 +440,41 @@ bool StaffManagementUI::handleClick(Vector2 mouse, Vector<AccountRecord>& accoun
 			isStaffModalOpen = false;
 			return false;
 		}
-		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 80, 460, 36})) staffModalField = 0;
-		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 148, 460, 36})) staffModalField = 1;
-		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 216, 460, 36})) staffModalField = 2;
+		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 88, 460, 36})) staffModalField = 0;
+		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 154, 460, 36})) staffModalField = 1;
+		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 220, 460, 36})) staffModalField = 2;
 
-		if (isChainMgr) {
-			if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 284, 130, 32})) inputStaffRole = "Employee";
-			if (CheckCollisionPointRec(mouse, {modal.x + 170, modal.y + 284, 130, 32})) inputStaffRole = "Manager";
+		bool editingChainMgr = (staffModalMode == 1 && editingAccountIdx >= 0 &&
+			editingAccountIdx < accounts.size() && accounts[editingAccountIdx].role == "ChainManager");
 
-			for (int b = 0; b < branches.size() && b < 4; ++b) {
-				Rectangle bp = {modal.x + 30 + b * 110.0f, modal.y + 352, 100, 30};
-				if (CheckCollisionPointRec(mouse, bp)) {
-					inputStaffBranchId = branches[b].getId();
+		if (isChainMgr && !editingChainMgr) {
+			if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 286, 150, 32})) inputStaffRole = "Employee";
+			if (CheckCollisionPointRec(mouse, {modal.x + 190, modal.y + 286, 150, 32})) inputStaffRole = "Manager";
+
+			const int maxVisBr = 4;
+			int maxScroll = maxVal(0, branches.size() - maxVisBr);
+			modalBranchScroll = clampVal(modalBranchScroll, 0, maxScroll);
+			float bx = modal.x + 30.0f;
+			if (branches.size() > maxVisBr) {
+				if (CheckCollisionPointRec(mouse, {bx, modal.y + 348, 26, 30})) {
+					modalBranchScroll = maxVal(0, modalBranchScroll - 1);
+					return false;
 				}
+				bx += 32.0f;
+			}
+			int shown = minVal(branches.size() - modalBranchScroll, maxVisBr);
+			float pillW = branches.size() > maxVisBr ? 92.0f : 108.0f;
+			for (int b = 0; b < shown; ++b) {
+				int bIdx = modalBranchScroll + b;
+				Rectangle bp = {bx + b * (pillW + 8.0f), modal.y + 348, pillW, 30};
+				if (CheckCollisionPointRec(mouse, bp)) {
+					inputStaffBranchId = branches[bIdx].getId();
+				}
+			}
+			if (branches.size() > maxVisBr &&
+				CheckCollisionPointRec(mouse, {bx + shown * (pillW + 8.0f), modal.y + 348, 26, 30})) {
+				modalBranchScroll = minVal(maxScroll, modalBranchScroll + 1);
+				return false;
 			}
 		}
 
@@ -301,6 +488,12 @@ bool StaffManagementUI::handleClick(Vector2 mouse, Vector<AccountRecord>& accoun
 		return false;
 	}
 
+	Rectangle searchBox = isChainMgr ? Rectangle{720, 154, 310, 34} : Rectangle{245, 154, 420, 34};
+	if (HandleSearchBoxClick(searchBox, staffSearch, isSearchFocused, mouse)) {
+		tableScrollOffset = 0;
+		return false;
+	}
+
 	Rectangle addStaffBtn = {1040, 154, 205, 34};
 	if (CheckCollisionPointRec(mouse, addStaffBtn)) {
 		openAddStaffModal(currentUser, branches, accounts);
@@ -308,28 +501,41 @@ bool StaffManagementUI::handleClick(Vector2 mouse, Vector<AccountRecord>& accoun
 	}
 
 	if (isChainMgr) {
-		if (CheckCollisionPointRec(mouse, {245, 154, 100, 32})) selectedBranchFilter = -1;
-		for (int b = 0; b < branches.size() && b < 5; ++b) {
-			Rectangle bp = {355.0f + b * 95.0f, 154.0f, 88.0f, 32.0f};
+		if (CheckCollisionPointRec(mouse, {245, 154, 92, 34})) {
+			selectedBranchFilter = -1;
+			tableScrollOffset = 0;
+			return false;
+		}
+		const int maxVisBr = 4;
+		int maxScroll = maxVal(0, branches.size() - maxVisBr);
+		branchFilterScroll = clampVal(branchFilterScroll, 0, maxScroll);
+		float startX = 345.0f;
+		if (branches.size() > maxVisBr) {
+			if (CheckCollisionPointRec(mouse, {345, 154, 24, 34})) {
+				branchFilterScroll = maxVal(0, branchFilterScroll - 1);
+				return false;
+			}
+			startX = 374.0f;
+		}
+		int shown = minVal(branches.size() - branchFilterScroll, maxVisBr);
+		float pillW = branches.size() > maxVisBr ? 72.0f : 86.0f;
+		for (int b = 0; b < shown; ++b) {
+			int bIdx = branchFilterScroll + b;
+			Rectangle bp = {startX + b * (pillW + 6.0f), 154.0f, pillW, 34.0f};
 			if (CheckCollisionPointRec(mouse, bp)) {
-				selectedBranchFilter = b;
+				selectedBranchFilter = bIdx;
+				tableScrollOffset = 0;
+				return false;
 			}
+		}
+		if (branches.size() > maxVisBr &&
+			CheckCollisionPointRec(mouse, {startX + shown * (pillW + 6.0f), 154, 24, 34})) {
+			branchFilterScroll = minVal(maxScroll, branchFilterScroll + 1);
+			return false;
 		}
 	}
 
-	Vector<int> visibleIdx;
-	for (int i = 0; i < accounts.size(); ++i) {
-		const AccountRecord& a = accounts[i];
-		if (!isChainMgr) {
-			if (a.branchId != currentUser.getBranchId() || a.role != "Employee") continue;
-		} else {
-			if (selectedBranchFilter >= 0 && selectedBranchFilter < branches.size()) {
-				if (a.branchId != branches[selectedBranchFilter].getId()) continue;
-			}
-		}
-		visibleIdx.push_back(i);
-	}
-
+	Vector<int> visibleIdx = buildVisibleAccountIndices(accounts, branches, currentUser);
 	const int visRows = 8;
 	int maxScroll = maxVal(0, visibleIdx.size() - visRows);
 	tableScrollOffset = clampVal(tableScrollOffset, 0, maxScroll);
@@ -344,10 +550,12 @@ bool StaffManagementUI::handleClick(Vector2 mouse, Vector<AccountRecord>& accoun
 		Rectangle delBtn = {1144, static_cast<float>(rowY + 6), 84, 28};
 
 		if (CheckCollisionPointRec(mouse, editBtn)) {
-			openEditStaffModal(accIdx, accounts);
+			openEditStaffModal(accIdx, currentUser, accounts);
 			return false;
 		}
-		if (CheckCollisionPointRec(mouse, delBtn)) {
+		bool canDelete = (accounts[accIdx].username != currentUser.getUsername() &&
+			accounts[accIdx].role != "ChainManager");
+		if (canDelete && CheckCollisionPointRec(mouse, delBtn)) {
 			deleteStaff(accIdx, accounts, currentUser, statusMessage, statusVersion);
 			return true;
 		}
@@ -357,45 +565,52 @@ bool StaffManagementUI::handleClick(Vector2 mouse, Vector<AccountRecord>& accoun
 	return false;
 }
 
-void StaffManagementUI::draw(Vector2 mouse, const Vector<AccountRecord>& accounts,
+void StaffManagementUI::draw(Vector2 uiMouse, Vector2 rawMouse, const Vector<AccountRecord>& accounts,
 	const Vector<Branch>& branches, Employee& currentUser) {
+	if (!currentUser.canManageBranches()) return;
 	bool isChainMgr = currentUser.canManageAllBranches();
 
 	DrawUiText("Quản lý Nhân Sự & Tài Khoản", 245, 104, 24, Color{35, 55, 53, 255});
 	String subTitle = isChainMgr
 		? String("Quản lý tài khoản, phân quyền và mật khẩu cho toàn bộ Quản lý & Nhân viên hệ thống")
-		: (String("Quản lý danh sách và tài khoản nhân viên thuộc ") + currentUser.getBranchId());
+		: (String("Quản lý danh sách và tài khoản nhân viên thuộc chi nhánh ") + currentUser.getBranchId());
 	DrawUiTextFitted(subTitle.c_str(), 245, 134, 1000, 13, Color{104, 115, 108, 255});
 
+	Rectangle searchBox = isChainMgr ? Rectangle{720, 154, 310, 34} : Rectangle{245, 154, 420, 34};
+	DrawUiSearchBox(searchBox, staffSearch, "Tìm tên, mã NV, tài khoản...", !isModalOpen() && isSearchFocused, isModalOpen() ? uiMouse : rawMouse);
+
 	Rectangle addStaffBtn = {1040, 154, 205, 34};
-	Anim::Button(addStaffBtn, Color{35, 105, 78, 255}, mouse, true, 0.25f);
+	Anim::Button(addStaffBtn, Color{35, 105, 78, 255}, uiMouse, true, 0.25f);
 	DrawUiTextInRect(isChainMgr ? "+ THÊM NHÂN SỰ MỚI" : "+ THÊM NHÂN VIÊN", addStaffBtn, 12, RAYWHITE, 0, 6.0f);
 
 	if (isChainMgr) {
-		Rectangle allPill = {245, 154, 100, 32};
-		Anim::Button(allPill, selectedBranchFilter == -1 ? Color{35, 105, 78, 255} : Color{232, 238, 233, 255}, mouse, true, 0.25f);
-		DrawUiTextInRect("Tất cả CN", allPill, 12, selectedBranchFilter == -1 ? RAYWHITE : Color{35, 55, 53, 255}, 0, 4.0f);
+		Rectangle allPill = {245, 154, 92, 34};
+		Anim::Button(allPill, selectedBranchFilter == -1 ? Color{35, 105, 78, 255} : Color{232, 238, 233, 255}, uiMouse, true, 0.25f);
+		DrawUiTextInRect("Tất cả CN", allPill, 11.5f, selectedBranchFilter == -1 ? RAYWHITE : Color{35, 55, 53, 255}, 0, 4.0f);
 
-		for (int b = 0; b < branches.size() && b < 5; ++b) {
-			Rectangle bp = {355.0f + b * 95.0f, 154.0f, 88.0f, 32.0f};
-			bool active = (selectedBranchFilter == b);
-			Anim::Button(bp, active ? Color{35, 105, 78, 255} : Color{232, 238, 233, 255}, mouse, true, 0.25f);
-			DrawUiTextInRect(branches[b].getId().c_str(), bp, 12, active ? RAYWHITE : Color{35, 55, 53, 255}, 0, 4.0f);
+		const int maxVisBr = 4;
+		int maxScroll = maxVal(0, branches.size() - maxVisBr);
+		int scroll = clampVal(branchFilterScroll, 0, maxScroll);
+		float startX = 345.0f;
+		if (branches.size() > maxVisBr) {
+			Anim::ArrowButton({345, 154, 24, 34}, Anim::ArrowDir::Left, uiMouse, scroll > 0, Color{35, 55, 53, 255});
+			startX = 374.0f;
+		}
+		int shown = minVal(branches.size() - scroll, maxVisBr);
+		float pillW = branches.size() > maxVisBr ? 72.0f : 86.0f;
+		for (int b = 0; b < shown; ++b) {
+			int bIdx = scroll + b;
+			Rectangle bp = {startX + b * (pillW + 6.0f), 154.0f, pillW, 34.0f};
+			bool active = (selectedBranchFilter == bIdx);
+			Anim::Button(bp, active ? Color{35, 105, 78, 255} : Color{232, 238, 233, 255}, uiMouse, true, 0.25f);
+			DrawUiTextInRect(branches[bIdx].getId().c_str(), bp, 11.5f, active ? RAYWHITE : Color{35, 55, 53, 255}, 0, 4.0f);
+		}
+		if (branches.size() > maxVisBr) {
+			Anim::ArrowButton({startX + shown * (pillW + 6.0f), 154, 24, 34}, Anim::ArrowDir::Right, uiMouse, scroll < maxScroll, Color{35, 55, 53, 255});
 		}
 	}
 
-	Vector<int> visibleIdx;
-	for (int i = 0; i < accounts.size(); ++i) {
-		const AccountRecord& a = accounts[i];
-		if (!isChainMgr) {
-			if (a.branchId != currentUser.getBranchId() || a.role != "Employee") continue;
-		} else {
-			if (selectedBranchFilter >= 0 && selectedBranchFilter < branches.size()) {
-				if (a.branchId != branches[selectedBranchFilter].getId()) continue;
-			}
-		}
-		visibleIdx.push_back(i);
-	}
+	Vector<int> visibleIdx = buildVisibleAccountIndices(accounts, branches, currentUser);
 
 	int tableY = 198;
 	DrawRectangle(245, tableY, 985, 34, Color{232, 238, 233, 255});
@@ -410,6 +625,12 @@ void StaffManagementUI::draw(Vector2 mouse, const Vector<AccountRecord>& account
 	int total = visibleIdx.size();
 	int maxScroll = maxVal(0, total - visRows);
 	tableScrollOffset = clampVal(tableScrollOffset, 0, maxScroll);
+
+	if (visibleIdx.empty()) {
+		DrawRectangle(245, tableY + 38, 985, 76, RAYWHITE);
+		DrawRectangleLines(245, tableY + 38, 985, 76, Color{230, 235, 230, 255});
+		DrawUiTextCenterFitted("Không tìm thấy nhân sự phù hợp với bộ lọc / từ khoá tìm kiếm.", 737, tableY + 68, 900, 13, Color{104, 115, 108, 255});
+	}
 
 	int rowY = tableY + 38;
 	for (int r = 0; r < visRows; ++r) {
@@ -438,11 +659,11 @@ void StaffManagementUI::draw(Vector2 mouse, const Vector<AccountRecord>& account
 
 		Rectangle editBtn = {1050, static_cast<float>(rowY + 6), 84, 28};
 		Rectangle delBtn = {1144, static_cast<float>(rowY + 6), 84, 28};
-		Anim::Button(editBtn, Color{180, 110, 40, 255}, mouse, true, 0.2f);
+		Anim::Button(editBtn, Color{180, 110, 40, 255}, uiMouse, true, 0.2f);
 		DrawUiTextInRect("Sửa", editBtn, 12, RAYWHITE, 0, 4.0f);
 
-		bool canDelete = (acc.username != currentUser.getUsername());
-		Anim::Button(delBtn, Color{195, 65, 50, 255}, mouse, canDelete, 0.2f);
+		bool canDelete = (acc.username != currentUser.getUsername() && acc.role != "ChainManager");
+		Anim::Button(delBtn, Color{195, 65, 50, 255}, uiMouse, canDelete, 0.2f);
 		DrawUiTextInRect("Xoá", delBtn, 12, RAYWHITE, 0, 4.0f);
 
 		rowY += 46;
@@ -463,40 +684,64 @@ void StaffManagementUI::draw(Vector2 mouse, const Vector<AccountRecord>& account
 
 		DrawUiText("Họ và tên nhân viên:", modal.x + 30, modal.y + 68, 12, Color{35, 55, 53, 255});
 		Rectangle nameBox = {modal.x + 30, modal.y + 88, 460, 36};
-		DrawUiInputBox(nameBox, inputStaffName, "Nhập họ và tên...", staffModalField == 0, mouse);
+		DrawUiInputBox(nameBox, inputStaffName, "Nhập họ và tên...", staffModalField == 0, rawMouse);
 
 		DrawUiText("Tên tài khoản (Username):", modal.x + 30, modal.y + 134, 12, Color{35, 55, 53, 255});
 		Rectangle userBox = {modal.x + 30, modal.y + 154, 460, 36};
-		DrawUiInputBox(userBox, inputStaffUsername, "employee0101...", staffModalField == 1, mouse);
+		DrawUiInputBox(userBox, inputStaffUsername, "employee0101...", staffModalField == 1, rawMouse);
 
-		DrawUiText(staffModalMode == 0 ? "Mật khẩu khởi tạo:" : "Mật khẩu mới (để trống nếu không đổi):",
+		DrawUiText(staffModalMode == 0 ? "Mật khẩu khởi tạo (>= 4 ký tự):" : "Mật khẩu mới (để trống nếu không đổi):",
 			modal.x + 30, modal.y + 200, 12, Color{35, 55, 53, 255});
 		Rectangle passBox = {modal.x + 30, modal.y + 220, 460, 36};
-		DrawUiInputBox(passBox, inputStaffPassword, "Nhập mật khẩu...", staffModalField == 2, mouse);
+		DrawUiInputBox(passBox, inputStaffPassword, "Nhập mật khẩu...", staffModalField == 2, rawMouse);
 
-		if (isChainMgr) {
+		bool editingChainMgr = (staffModalMode == 1 && editingAccountIdx >= 0 &&
+			editingAccountIdx < accounts.size() && accounts[editingAccountIdx].role == "ChainManager");
+
+		if (isChainMgr && !editingChainMgr) {
 			DrawUiText("Vai trò nhân sự:", modal.x + 30, modal.y + 266, 12, Color{35, 55, 53, 255});
-			Rectangle empPill = {modal.x + 30, modal.y + 286, 130, 32};
-			Rectangle mgrPill = {modal.x + 170, modal.y + 286, 130, 32};
-			Anim::Button(empPill, inputStaffRole == "Employee" ? Color{35, 105, 78, 255} : Color{232, 238, 233, 255}, mouse, true, 0.25f);
+			Rectangle empPill = {modal.x + 30, modal.y + 286, 150, 32};
+			Rectangle mgrPill = {modal.x + 190, modal.y + 286, 150, 32};
+			Anim::Button(empPill, inputStaffRole == "Employee" ? Color{35, 105, 78, 255} : Color{232, 238, 233, 255}, rawMouse, true, 0.25f);
 			DrawUiTextInRect("Nhân viên (Employee)", empPill, 11, inputStaffRole == "Employee" ? RAYWHITE : Color{35, 55, 53, 255}, 0, 4.0f);
-			Anim::Button(mgrPill, inputStaffRole == "Manager" ? Color{180, 110, 40, 255} : Color{232, 238, 233, 255}, mouse, true, 0.25f);
+			Anim::Button(mgrPill, inputStaffRole == "Manager" ? Color{180, 110, 40, 255} : Color{232, 238, 233, 255}, rawMouse, true, 0.25f);
 			DrawUiTextInRect("Quản lý (Manager)", mgrPill, 11, inputStaffRole == "Manager" ? RAYWHITE : Color{35, 55, 53, 255}, 0, 4.0f);
 
 			DrawUiText("Chi nhánh trực thuộc:", modal.x + 30, modal.y + 328, 12, Color{35, 55, 53, 255});
-			for (int b = 0; b < branches.size() && b < 4; ++b) {
-				Rectangle bp = {modal.x + 30 + b * 110.0f, modal.y + 348, 100, 30};
-				bool active = (inputStaffBranchId == branches[b].getId());
-				Anim::Button(bp, active ? Color{35, 105, 78, 255} : Color{232, 238, 233, 255}, mouse, true, 0.25f);
-				DrawUiTextInRect(branches[b].getId().c_str(), bp, 12, active ? RAYWHITE : Color{35, 55, 53, 255}, 0, 4.0f);
+			const int maxVisBr = 4;
+			int maxScroll = maxVal(0, branches.size() - maxVisBr);
+			int scroll = clampVal(modalBranchScroll, 0, maxScroll);
+			float bx = modal.x + 30.0f;
+			if (branches.size() > maxVisBr) {
+				Anim::ArrowButton({bx, modal.y + 348, 26, 30}, Anim::ArrowDir::Left, rawMouse, scroll > 0, Color{35, 55, 53, 255});
+				bx += 32.0f;
 			}
+			int shown = minVal(branches.size() - scroll, maxVisBr);
+			float pillW = branches.size() > maxVisBr ? 92.0f : 108.0f;
+			for (int b = 0; b < shown; ++b) {
+				int bIdx = scroll + b;
+				Rectangle bp = {bx + b * (pillW + 8.0f), modal.y + 348, pillW, 30};
+				bool active = (inputStaffBranchId == branches[bIdx].getId());
+				Anim::Button(bp, active ? Color{35, 105, 78, 255} : Color{232, 238, 233, 255}, rawMouse, true, 0.25f);
+				DrawUiTextInRect(branches[bIdx].getId().c_str(), bp, 12, active ? RAYWHITE : Color{35, 55, 53, 255}, 0, 4.0f);
+			}
+			if (branches.size() > maxVisBr) {
+				Anim::ArrowButton({bx + shown * (pillW + 8.0f), modal.y + 348, 26, 30}, Anim::ArrowDir::Right, rawMouse, scroll < maxScroll, Color{35, 55, 53, 255});
+			}
+		} else {
+			Rectangle scopeBadge = {modal.x + 30, modal.y + 286, 460, 42};
+			DrawRectangleRounded(scopeBadge, 0.2f, 4, Color{238, 243, 240, 255});
+			String scopeNote = editingChainMgr
+				? String("Vai trò cố định: ChainManager (Giám đốc toàn chuỗi - ALL)")
+				: (String("Phạm vi tạo/sửa cố định: Nhân viên thuộc chi nhánh ") + currentUser.getBranchId());
+			DrawUiTextInRect(scopeNote.c_str(), scopeBadge, 12, Color{35, 105, 78, 255}, -1, 12.0f);
 		}
 
 		Rectangle saveBtn = {modal.x + 30, modal.y + 415, 220, 42};
 		Rectangle cancelBtn = {modal.x + 270, modal.y + 415, 220, 42};
-		Anim::Button(saveBtn, Color{35, 105, 78, 255}, mouse, true, 0.2f);
+		Anim::Button(saveBtn, Color{35, 105, 78, 255}, rawMouse, true, 0.2f);
 		DrawUiTextInRect("LƯU TÀI KHOẢN", saveBtn, 13, RAYWHITE, 0, 8.0f);
-		Anim::Button(cancelBtn, Color{150, 160, 152, 255}, mouse, true, 0.2f);
+		Anim::Button(cancelBtn, Color{150, 160, 152, 255}, rawMouse, true, 0.2f);
 		DrawUiTextInRect("HUỶ BỎ", cancelBtn, 13, RAYWHITE, 0, 8.0f);
 	}
 }

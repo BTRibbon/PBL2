@@ -25,5 +25,6 @@ var searchData=
   ['trên_20macos_22',['Trên macOS',['../index.html#autotoc_md5',1,'']]],
   ['trên_20windows_20powershell_20mingw_20w64_23',['Trên Windows (PowerShell + MinGW-w64)',['../index.html#autotoc_md4',1,'']]],
   ['trúc_20điểm_20nổi_20bật_24',['Kiến trúc &amp;amp; Điểm nổi bật',['../index.html#autotoc_md1',1,'']]],
-  ['tryparseint_25',['tryParseInt',['../class_string.html#a61732cadbc975d1da7fb6e74d84b2945',1,'String']]]
+  ['trimwhitespace_25',['trimWhitespace',['../namespace_search_utils.html#a974d2a3fc933cf30e8028fc2137c9c24',1,'SearchUtils']]],
+  ['tryparseint_26',['tryParseInt',['../class_string.html#a61732cadbc975d1da7fb6e74d84b2945',1,'String']]]
 ];

@@ -124,14 +124,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_staff_ma
 <div class="dynheader">
 Collaboration diagram for StaffManagementUI:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_staff_management_u_i__coll__graph.svg" width="250" height="1160"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_staff_management_u_i__coll__graph.svg" width="254" height="1150"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a643ae300b7b873bc0ed3d8d974c4e9bc" id="r_a643ae300b7b873bc0ed3d8d974c4e9bc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a643ae300b7b873bc0ed3d8d974c4e9bc">StaffManagementUI</a> ()</td></tr>
+<tr class="memitem:a17e0d49b50ab236e338e3df7a2b69756" id="r_a17e0d49b50ab236e338e3df7a2b69756"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a17e0d49b50ab236e338e3df7a2b69756">resetState</a> ()</td></tr>
+<tr class="memitem:a9fe45c0b153aea026cf74db4306ea9e6" id="r_a9fe45c0b153aea026cf74db4306ea9e6"><td class="memItemLeft"><a class="el" href="class_vector.html">Vector</a>&lt; int &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9fe45c0b153aea026cf74db4306ea9e6">buildVisibleAccountIndices</a> (const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts, const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="class_branch.html">Branch</a> &gt; &amp;branches, const <a class="el" href="class_employee.html">Employee</a> &amp;currentUser) const</td></tr>
 <tr class="memitem:a9164dfdf4a5fcece3358d6cd98eb7567" id="r_a9164dfdf4a5fcece3358d6cd98eb7567"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9164dfdf4a5fcece3358d6cd98eb7567">openAddStaffModal</a> (const <a class="el" href="class_employee.html">Employee</a> &amp;currentUser, const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="class_branch.html">Branch</a> &gt; &amp;branches, const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts)</td></tr>
-<tr class="memitem:a08c36691a873fe70d68ee7234f638a86" id="r_a08c36691a873fe70d68ee7234f638a86"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a08c36691a873fe70d68ee7234f638a86">openEditStaffModal</a> (int accountIdx, const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts)</td></tr>
+<tr class="memitem:a69ef834bc2844e8d230c1563c06d42fc" id="r_a69ef834bc2844e8d230c1563c06d42fc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a69ef834bc2844e8d230c1563c06d42fc">openEditStaffModal</a> (int accountIdx, const <a class="el" href="class_employee.html">Employee</a> &amp;currentUser, const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts)</td></tr>
 <tr class="memitem:ad8a0d1ac5cf77ee40e648ce33556506a" id="r_ad8a0d1ac5cf77ee40e648ce33556506a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad8a0d1ac5cf77ee40e648ce33556506a">openChangePassModal</a> ()</td></tr>
 <tr class="memitem:abdc02b98306755fb57b03ad927f12680" id="r_abdc02b98306755fb57b03ad927f12680"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#abdc02b98306755fb57b03ad927f12680">submitStaffModal</a> (<a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts, const <a class="el" href="class_employee.html">Employee</a> &amp;currentUser, <a class="el" href="class_string.html">String</a> &amp;statusMessage, int &amp;statusVersion)</td></tr>
 <tr class="memitem:aca6b481bf236915d6e8b7180f299c215" id="r_aca6b481bf236915d6e8b7180f299c215"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aca6b481bf236915d6e8b7180f299c215">submitChangePassModal</a> (<a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts, <a class="el" href="class_employee.html">Employee</a> &amp;currentUser, <a class="el" href="class_string.html">String</a> &amp;statusMessage, int &amp;statusVersion)</td></tr>
@@ -139,18 +141,22 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:adeff790dc9659295b19736abb554bbda" id="r_adeff790dc9659295b19736abb554bbda"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adeff790dc9659295b19736abb554bbda">handleClick</a> (Vector2 mouse, <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts, const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="class_branch.html">Branch</a> &gt; &amp;branches, <a class="el" href="class_employee.html">Employee</a> &amp;currentUser, <a class="el" href="class_string.html">String</a> &amp;statusMessage, int &amp;statusVersion)</td></tr>
 <tr class="memitem:acfd5420f374ea18b99c710558b421fbb" id="r_acfd5420f374ea18b99c710558b421fbb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acfd5420f374ea18b99c710558b421fbb">handleScroll</a> (Vector2 mouse, float wheelMove)</td></tr>
 <tr class="memitem:ada47a0fd4af1eb2b031faf07641819f5" id="r_ada47a0fd4af1eb2b031faf07641819f5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ada47a0fd4af1eb2b031faf07641819f5">handleInput</a> (int key, int charPressed, <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts, <a class="el" href="class_employee.html">Employee</a> &amp;currentUser, <a class="el" href="class_string.html">String</a> &amp;statusMessage, int &amp;statusVersion)</td></tr>
-<tr class="memitem:a18643d2b30802717362a3f24f800bc36" id="r_a18643d2b30802717362a3f24f800bc36"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a18643d2b30802717362a3f24f800bc36">draw</a> (Vector2 mouse, const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts, const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="class_branch.html">Branch</a> &gt; &amp;branches, <a class="el" href="class_employee.html">Employee</a> &amp;currentUser)</td></tr>
+<tr class="memitem:ae7b4ddc6d2cd31c226d552820977d39b" id="r_ae7b4ddc6d2cd31c226d552820977d39b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae7b4ddc6d2cd31c226d552820977d39b">draw</a> (Vector2 uiMouse, Vector2 rawMouse, const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts, const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="class_branch.html">Branch</a> &gt; &amp;branches, <a class="el" href="class_employee.html">Employee</a> &amp;currentUser)</td></tr>
 <tr class="memitem:a8397a00f8099c15019e0f50128d32d65" id="r_a8397a00f8099c15019e0f50128d32d65"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8397a00f8099c15019e0f50128d32d65">drawChangePassModal</a> (Vector2 mouse, const <a class="el" href="class_employee.html">Employee</a> &amp;currentUser)</td></tr>
 <tr class="memitem:aec8cec24674ebdd08317cf40afcdd0dd" id="r_aec8cec24674ebdd08317cf40afcdd0dd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aec8cec24674ebdd08317cf40afcdd0dd">isModalOpen</a> () const</td></tr>
+<tr class="memitem:a4518cdce96ae3681979df32416c4cd73" id="r_a4518cdce96ae3681979df32416c4cd73"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4518cdce96ae3681979df32416c4cd73">isInputFocused</a> () const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a4b33b7653cef8f4301dcf68a63696977" id="r_a4b33b7653cef8f4301dcf68a63696977"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a4b33b7653cef8f4301dcf68a63696977">selectedBranchFilter</a> = -1</td></tr>
-<tr class="memitem:ad7d2196e6bc140144666cab33c41a2c3" id="r_ad7d2196e6bc140144666cab33c41a2c3"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad7d2196e6bc140144666cab33c41a2c3">selectedRoleFilter</a> = -1</td></tr>
+<tr class="memitem:a2e2a816a53b2f1bdef98188cd6eefff9" id="r_a2e2a816a53b2f1bdef98188cd6eefff9"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a2e2a816a53b2f1bdef98188cd6eefff9">branchFilterScroll</a> = 0</td></tr>
 <tr class="memitem:a7c321669a20f22dcedb74575b625ed4b" id="r_a7c321669a20f22dcedb74575b625ed4b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a7c321669a20f22dcedb74575b625ed4b">tableScrollOffset</a> = 0</td></tr>
+<tr class="memitem:a3047c61a010438cd65a3579f8e96681a" id="r_a3047c61a010438cd65a3579f8e96681a"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3047c61a010438cd65a3579f8e96681a">staffSearch</a></td></tr>
+<tr class="memitem:a4ccfc9b50c33c1961018589c46504686" id="r_a4ccfc9b50c33c1961018589c46504686"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4ccfc9b50c33c1961018589c46504686">isSearchFocused</a> = false</td></tr>
 <tr class="memitem:ae2f6739ea522979fe055ba5319d056ff" id="r_ae2f6739ea522979fe055ba5319d056ff"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae2f6739ea522979fe055ba5319d056ff">isStaffModalOpen</a> = false</td></tr>
 <tr class="memitem:a4420f40e6c7b38725fb6adf38644d3c0" id="r_a4420f40e6c7b38725fb6adf38644d3c0"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a4420f40e6c7b38725fb6adf38644d3c0">staffModalMode</a> = 0</td></tr>
 <tr class="memitem:a57acb37558bccef973416ff73605d79a" id="r_a57acb37558bccef973416ff73605d79a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a57acb37558bccef973416ff73605d79a">editingAccountIdx</a> = -1</td></tr>
+<tr class="memitem:aa8b2a4d422568d2f0d292e0c6ee50d4b" id="r_aa8b2a4d422568d2f0d292e0c6ee50d4b"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aa8b2a4d422568d2f0d292e0c6ee50d4b">modalBranchScroll</a> = 0</td></tr>
 <tr class="memitem:a49ff0128e076a98c988cd253cd3f80e6" id="r_a49ff0128e076a98c988cd253cd3f80e6"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#a49ff0128e076a98c988cd253cd3f80e6">inputStaffId</a></td></tr>
 <tr class="memitem:ab6f6f58d3d9fa270f78ced47c386d5cc" id="r_ab6f6f58d3d9fa270f78ced47c386d5cc"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab6f6f58d3d9fa270f78ced47c386d5cc">inputStaffName</a></td></tr>
 <tr class="memitem:aaf83448f7f0f145142eb654caac99578" id="r_aaf83448f7f0f145142eb654caac99578"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaf83448f7f0f145142eb654caac99578">inputStaffUsername</a></td></tr>
@@ -183,6 +189,32 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a9fe45c0b153aea026cf74db4306ea9e6" name="a9fe45c0b153aea026cf74db4306ea9e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fe45c0b153aea026cf74db4306ea9e6">&#9670;&#160;</a></span>buildVisibleAccountIndices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_vector.html">Vector</a>&lt; int &gt; StaffManagementUI::buildVisibleAccountIndices </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>accounts</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="class_branch.html">Branch</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>branches</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_employee.html">Employee</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>currentUser</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a53f9b1834eb17583ad2148893ff2ad54" name="a53f9b1834eb17583ad2148893ff2ad54"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a53f9b1834eb17583ad2148893ff2ad54">&#9670;&#160;</a></span>deleteStaff()</h2>
 
@@ -219,8 +251,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a18643d2b30802717362a3f24f800bc36" name="a18643d2b30802717362a3f24f800bc36"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a18643d2b30802717362a3f24f800bc36">&#9670;&#160;</a></span>draw()</h2>
+<a id="ae7b4ddc6d2cd31c226d552820977d39b" name="ae7b4ddc6d2cd31c226d552820977d39b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7b4ddc6d2cd31c226d552820977d39b">&#9670;&#160;</a></span>draw()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -228,7 +260,12 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">void StaffManagementUI::draw </td>
           <td>(</td>
-          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>mouse</em></span>, </td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>uiMouse</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>rawMouse</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -374,6 +411,31 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a4518cdce96ae3681979df32416c4cd73" name="a4518cdce96ae3681979df32416c4cd73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4518cdce96ae3681979df32416c4cd73">&#9670;&#160;</a></span>isInputFocused()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool StaffManagementUI::isInputFocused </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aec8cec24674ebdd08317cf40afcdd0dd" name="aec8cec24674ebdd08317cf40afcdd0dd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aec8cec24674ebdd08317cf40afcdd0dd">&#9670;&#160;</a></span>isModalOpen()</h2>
 
@@ -442,8 +504,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a08c36691a873fe70d68ee7234f638a86" name="a08c36691a873fe70d68ee7234f638a86"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a08c36691a873fe70d68ee7234f638a86">&#9670;&#160;</a></span>openEditStaffModal()</h2>
+<a id="a69ef834bc2844e8d230c1563c06d42fc" name="a69ef834bc2844e8d230c1563c06d42fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69ef834bc2844e8d230c1563c06d42fc">&#9670;&#160;</a></span>openEditStaffModal()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -456,7 +518,29 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">const <a class="el" href="class_employee.html">Employee</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>currentUser</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>accounts</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a17e0d49b50ab236e338e3df7a2b69756" name="a17e0d49b50ab236e338e3df7a2b69756"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17e0d49b50ab236e338e3df7a2b69756">&#9670;&#160;</a></span>resetState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StaffManagementUI::resetState </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -526,6 +610,20 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a2e2a816a53b2f1bdef98188cd6eefff9" name="a2e2a816a53b2f1bdef98188cd6eefff9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e2a816a53b2f1bdef98188cd6eefff9">&#9670;&#160;</a></span>branchFilterScroll</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int StaffManagementUI::branchFilterScroll = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a07a69447cefd87a1d3ea6cb5b48fce5e" name="a07a69447cefd87a1d3ea6cb5b48fce5e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a07a69447cefd87a1d3ea6cb5b48fce5e">&#9670;&#160;</a></span>changePassField</h2>
 
@@ -694,6 +792,20 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a4ccfc9b50c33c1961018589c46504686" name="a4ccfc9b50c33c1961018589c46504686"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ccfc9b50c33c1961018589c46504686">&#9670;&#160;</a></span>isSearchFocused</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool StaffManagementUI::isSearchFocused = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ae2f6739ea522979fe055ba5319d056ff" name="ae2f6739ea522979fe055ba5319d056ff"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae2f6739ea522979fe055ba5319d056ff">&#9670;&#160;</a></span>isStaffModalOpen</h2>
 
@@ -708,6 +820,20 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="aa8b2a4d422568d2f0d292e0c6ee50d4b" name="aa8b2a4d422568d2f0d292e0c6ee50d4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8b2a4d422568d2f0d292e0c6ee50d4b">&#9670;&#160;</a></span>modalBranchScroll</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int StaffManagementUI::modalBranchScroll = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a4b33b7653cef8f4301dcf68a63696977" name="a4b33b7653cef8f4301dcf68a63696977"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4b33b7653cef8f4301dcf68a63696977">&#9670;&#160;</a></span>selectedBranchFilter</h2>
 
@@ -716,20 +842,6 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">int StaffManagementUI::selectedBranchFilter = -1</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ad7d2196e6bc140144666cab33c41a2c3" name="ad7d2196e6bc140144666cab33c41a2c3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad7d2196e6bc140144666cab33c41a2c3">&#9670;&#160;</a></span>selectedRoleFilter</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int StaffManagementUI::selectedRoleFilter = -1</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -758,6 +870,20 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">int StaffManagementUI::staffModalMode = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3047c61a010438cd65a3579f8e96681a" name="a3047c61a010438cd65a3579f8e96681a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3047c61a010438cd65a3579f8e96681a">&#9670;&#160;</a></span>staffSearch</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_string.html">String</a> StaffManagementUI::staffSearch</td>
         </tr>
       </table>
 </div><div class="memdoc">

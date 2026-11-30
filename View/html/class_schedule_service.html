@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_schedule
 <div class="dynheader">
 Collaboration diagram for ScheduleService:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_schedule_service__coll__graph.svg" width="314" height="2056"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_schedule_service__coll__graph.svg" width="315" height="1931"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -137,7 +137,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af0359b1a1fdb194b975f619f79f62b2f" id="r_af0359b1a1fdb194b975f619f79f62b2f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af0359b1a1fdb194b975f619f79f62b2f">addSchedule</a> (<a class="el" href="class_schedule.html">Schedule</a> *schedule)</td></tr>
 <tr class="memitem:a5afa5a18bf56b3c5993a72eb20daa16d" id="r_a5afa5a18bf56b3c5993a72eb20daa16d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5afa5a18bf56b3c5993a72eb20daa16d">deleteSchedule</a> (const <a class="el" href="class_string.html">String</a> &amp;scheduleId)</td></tr>
 <tr class="memitem:a39e50c8ba95212880d2bfebf4c86f4cb" id="r_a39e50c8ba95212880d2bfebf4c86f4cb"><td class="memItemLeft"><a class="el" href="class_self_registered_schedule.html">SelfRegisteredSchedule</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a39e50c8ba95212880d2bfebf4c86f4cb">openOpenShift</a> (const <a class="el" href="class_string.html">String</a> &amp;scheduleId, const <a class="el" href="class_string.html">String</a> &amp;date, const <a class="el" href="class_string.html">String</a> &amp;start, const <a class="el" href="class_string.html">String</a> &amp;end, int breakTime, const <a class="el" href="class_string.html">String</a> &amp;branch, int required=1)</td></tr>
+<tr class="memitem:a815e18e1a2d0e55aef997501ead41cd4" id="r_a815e18e1a2d0e55aef997501ead41cd4"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#a815e18e1a2d0e55aef997501ead41cd4">generateNextShiftId</a> () const</td></tr>
+<tr class="memitem:a51eafe56c9c0a24986f636456b265d26" id="r_a51eafe56c9c0a24986f636456b265d26"><td class="memItemLeft"><a class="el" href="class_schedule.html">Schedule</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a51eafe56c9c0a24986f636456b265d26">getScheduleById</a> (const <a class="el" href="class_string.html">String</a> &amp;scheduleId) const</td></tr>
 <tr class="memitem:ac9922fe612da74bb86fa270951eec930" id="r_ac9922fe612da74bb86fa270951eec930"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac9922fe612da74bb86fa270951eec930">registerForEmptyShift</a> (<a class="el" href="class_employee.html">Employee</a> &amp;employee, const <a class="el" href="class_string.html">String</a> &amp;scheduleId)</td></tr>
+<tr class="memitem:a5d3240f427f279cd4cc3e5115995139a" id="r_a5d3240f427f279cd4cc3e5115995139a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5d3240f427f279cd4cc3e5115995139a">unregisterFromShift</a> (<a class="el" href="class_employee.html">Employee</a> &amp;employee, const <a class="el" href="class_string.html">String</a> &amp;scheduleId)</td></tr>
+<tr class="memitem:a41d39cd7d7f447eeafadfd21fdad512a" id="r_a41d39cd7d7f447eeafadfd21fdad512a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a41d39cd7d7f447eeafadfd21fdad512a">countAssignedShifts</a> (const <a class="el" href="class_employee.html">Employee</a> &amp;employee, const <a class="el" href="class_string.html">String</a> &amp;fromDate, const <a class="el" href="class_string.html">String</a> &amp;toDate) const</td></tr>
 <tr class="memitem:ae2719e69e1fbeee2aae5d2cf3abc8ba5" id="r_ae2719e69e1fbeee2aae5d2cf3abc8ba5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae2719e69e1fbeee2aae5d2cf3abc8ba5">validateMinimumShifts</a> (const <a class="el" href="class_employee.html">Employee</a> &amp;employee, const <a class="el" href="class_string.html">String</a> &amp;fromDate, const <a class="el" href="class_string.html">String</a> &amp;toDate) const</td></tr>
 <tr class="memitem:aa609f8c31787c379d19769f182b1932d" id="r_aa609f8c31787c379d19769f182b1932d"><td class="memItemLeft"><a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="class_schedule.html">Schedule</a> * &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa609f8c31787c379d19769f182b1932d">checkShiftCoverage</a> (const <a class="el" href="class_string.html">String</a> &amp;branchId=&quot;&quot;) const</td></tr>
 <tr class="memitem:a7d536f0d65ad9be88201ba32b51db4e3" id="r_a7d536f0d65ad9be88201ba32b51db4e3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7d536f0d65ad9be88201ba32b51db4e3">notifyShiftManager</a> (const <a class="el" href="class_string.html">String</a> &amp;branchId=&quot;&quot;)</td></tr>
@@ -272,6 +276,32 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a41d39cd7d7f447eeafadfd21fdad512a" name="a41d39cd7d7f447eeafadfd21fdad512a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41d39cd7d7f447eeafadfd21fdad512a">&#9670;&#160;</a></span>countAssignedShifts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ScheduleService::countAssignedShifts </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_employee.html">Employee</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>employee</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>fromDate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>toDate</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a5afa5a18bf56b3c5993a72eb20daa16d" name="a5afa5a18bf56b3c5993a72eb20daa16d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5afa5a18bf56b3c5993a72eb20daa16d">&#9670;&#160;</a></span>deleteSchedule()</h2>
 
@@ -310,6 +340,40 @@ Private Attributes</h2></td></tr>
 <span class="mlabels"><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a815e18e1a2d0e55aef997501ead41cd4" name="a815e18e1a2d0e55aef997501ead41cd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a815e18e1a2d0e55aef997501ead41cd4">&#9670;&#160;</a></span>generateNextShiftId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_string.html">String</a> ScheduleService::generateNextShiftId </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a51eafe56c9c0a24986f636456b265d26" name="a51eafe56c9c0a24986f636456b265d26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51eafe56c9c0a24986f636456b265d26">&#9670;&#160;</a></span>getScheduleById()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_schedule.html">Schedule</a> * ScheduleService::getScheduleById </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>scheduleId</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
 </div><div class="memdoc">
 
 </div>
@@ -427,6 +491,27 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">bool ScheduleService::registerForEmptyShift </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_employee.html">Employee</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>employee</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>scheduleId</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5d3240f427f279cd4cc3e5115995139a" name="a5d3240f427f279cd4cc3e5115995139a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d3240f427f279cd4cc3e5115995139a">&#9670;&#160;</a></span>unregisterFromShift()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ScheduleService::unregisterFromShift </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="class_employee.html">Employee</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>employee</em></span>, </td>
         </tr>

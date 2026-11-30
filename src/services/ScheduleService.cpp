@@ -45,6 +45,22 @@ Schedule* ScheduleService::findSchedule(const String& scheduleId) const {
 	return nullptr;
 }
 
+Schedule* ScheduleService::getScheduleById(const String& scheduleId) const {
+	return findSchedule(scheduleId);
+}
+
+String ScheduleService::generateNextShiftId() const {
+	int maxId = 0;
+	for (int i = 0; i < schedules.size(); ++i) {
+		const String& sid = schedules[i]->getId();
+		if (sid.startsWith("OPEN") && sid.size() > 4) {
+			int num = sid.substr(4).toInt(0);
+			if (num > maxId) maxId = num;
+		}
+	}
+	return String("OPEN") + toString(maxId + 1);
+}
+
 bool ScheduleService::registerForEmptyShift(Employee& employee, const String& scheduleId) {
 	Schedule* schedule = findSchedule(scheduleId);
 	if (!schedule || !schedule->isOpenShift()) return false;
@@ -54,18 +70,32 @@ bool ScheduleService::registerForEmptyShift(Employee& employee, const String& sc
 	return branchMatches && schedule->assignEmployee(employee.getId());
 }
 
-bool ScheduleService::validateMinimumShifts(const Employee& employee, const String& fromDate,
+bool ScheduleService::unregisterFromShift(Employee& employee, const String& scheduleId) {
+	Schedule* schedule = findSchedule(scheduleId);
+	if (!schedule) return false;
+	bool branchMatches = (employee.getBranchId() == "ALL") ||
+		(schedule->getBranchId() == "ALL") ||
+		(schedule->getBranchId() == employee.getBranchId());
+	return branchMatches && schedule->unassignEmployee(employee.getId());
+}
+
+int ScheduleService::countAssignedShifts(const Employee& employee, const String& fromDate,
 	const String& toDate) const {
 	int registered = 0;
 	for (int i = 0; i < schedules.size(); ++i) {
 		const Schedule* schedule = schedules[i];
-		if (schedule->getDate() < fromDate || schedule->getDate() > toDate) continue;
-		const Vector<String>& empIds = schedule->getEmployeeIds();
-		for (int j = 0; j < empIds.size(); ++j) {
-			if (empIds[j] == employee.getId()) ++registered;
+		if (!fromDate.empty() && schedule->getDate() < fromDate) continue;
+		if (!toDate.empty() && schedule->getDate() > toDate) continue;
+		if (schedule->hasEmployee(employee.getId())) {
+			++registered;
 		}
 	}
-	return registered >= employee.getMinimumShifts();
+	return registered;
+}
+
+bool ScheduleService::validateMinimumShifts(const Employee& employee, const String& fromDate,
+	const String& toDate) const {
+	return countAssignedShifts(employee, fromDate, toDate) >= employee.getMinimumShifts();
 }
 
 Vector<Schedule*> ScheduleService::checkShiftCoverage(const String& branchId) const {

@@ -21,7 +21,8 @@ var searchData=
   ['computediscount_18',['computeDiscount',['../class_pos_u_i.html#a1fe137c643b95ca3ad2d307de75836b8',1,'PosUI']]],
   ['contains_19',['contains',['../class_vector.html#a71d404d6d4b2337aab028e9f065bb5a6',1,'Vector']]],
   ['copyfrom_20',['copyFrom',['../class_branch_list.html#a21cebc2c0d08322c0f1edf1f7ca6afb8',1,'BranchList::copyFrom()'],['../class_menu_lookup.html#a6bab419261c8d1f77c9f9b9775e9b989',1,'MenuLookup::copyFrom()'],['../class_order_queue.html#a92c229b0b6a1c24b314b502bb1e8e317',1,'OrderQueue::copyFrom()']]],
-  ['countutf8codepoints_21',['countUtf8Codepoints',['../_u_i_font_8cpp.html#af4552d6d74fff7addb4fad563aeb8055',1,'UIFont.cpp']]],
-  ['currentdatelabel_22',['currentDateLabel',['../class_data_manager.html#a41fec91c164a3affbad09320ca96d24b',1,'DataManager']]],
-  ['currenttimestamp_23',['currentTimestamp',['../class_data_manager.html#aaf64c40cf84cc60189c6c11fa1810f84',1,'DataManager']]]
+  ['countassignedshifts_21',['countAssignedShifts',['../class_schedule_service.html#a41d39cd7d7f447eeafadfd21fdad512a',1,'ScheduleService']]],
+  ['countutf8codepoints_22',['countUtf8Codepoints',['../_u_i_font_8cpp.html#af4552d6d74fff7addb4fad563aeb8055',1,'UIFont.cpp']]],
+  ['currentdatelabel_23',['currentDateLabel',['../class_data_manager.html#a41fec91c164a3affbad09320ca96d24b',1,'DataManager']]],
+  ['currenttimestamp_24',['currentTimestamp',['../class_data_manager.html#aaf64c40cf84cc60189c6c11fa1810f84',1,'DataManager']]]
 ];

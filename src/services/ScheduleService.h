@@ -27,7 +27,11 @@ public:
 	SelfRegisteredSchedule* openOpenShift(
 		const String& scheduleId, const String& date, const String& start, const String& end,
 		int breakTime, const String& branch, int required = 1);
+	String generateNextShiftId() const;
+	Schedule* getScheduleById(const String& scheduleId) const;
 	bool registerForEmptyShift(Employee& employee, const String& scheduleId);
+	bool unregisterFromShift(Employee& employee, const String& scheduleId);
+	int countAssignedShifts(const Employee& employee, const String& fromDate, const String& toDate) const;
 	bool validateMinimumShifts(const Employee& employee, const String& fromDate,
 		const String& toDate) const;
 	Vector<Schedule*> checkShiftCoverage(const String& branchId = "") const;

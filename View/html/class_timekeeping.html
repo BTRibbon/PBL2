@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_timekeep
 <div class="dynheader">
 Collaboration diagram for Timekeeping:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_timekeeping__coll__graph.svg" width="271" height="1294"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_timekeeping__coll__graph.svg" width="300" height="1303"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -135,6 +135,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a66a938d069b84ab772cb552c26d305b3" id="r_a66a938d069b84ab772cb552c26d305b3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a66a938d069b84ab772cb552c26d305b3">addRecord</a> (const <a class="el" href="struct_attendance_record.html">AttendanceRecord</a> &amp;record)</td></tr>
 <tr class="memitem:ada7be3ac7683b4c2a52556cfe053033b" id="r_ada7be3ac7683b4c2a52556cfe053033b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ada7be3ac7683b4c2a52556cfe053033b">checkIn</a> (const <a class="el" href="class_string.html">String</a> &amp;scheduleId, const <a class="el" href="class_string.html">String</a> &amp;timestamp)</td></tr>
 <tr class="memitem:a5f240571e1bbb1ee3b59077fc6d2fa85" id="r_a5f240571e1bbb1ee3b59077fc6d2fa85"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5f240571e1bbb1ee3b59077fc6d2fa85">checkOut</a> (const <a class="el" href="class_string.html">String</a> &amp;scheduleId, const <a class="el" href="class_string.html">String</a> &amp;timestamp)</td></tr>
+<tr class="memitem:a0915977f949a2ac23f5dd679b6b3483f" id="r_a0915977f949a2ac23f5dd679b6b3483f"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0915977f949a2ac23f5dd679b6b3483f">getActiveShiftId</a> () const</td></tr>
+<tr class="memitem:a5580021d79518eea5283a662b92a7312" id="r_a5580021d79518eea5283a662b92a7312"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a5580021d79518eea5283a662b92a7312">hasRecordForShift</a> (const <a class="el" href="class_string.html">String</a> &amp;scheduleId) const</td></tr>
+<tr class="memitem:a207c22c0a42c707ec93efaffad95c6fc" id="r_a207c22c0a42c707ec93efaffad95c6fc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a207c22c0a42c707ec93efaffad95c6fc">hasCompletedShiftOnDate</a> (const <a class="el" href="class_string.html">String</a> &amp;scheduleId, const <a class="el" href="class_string.html">String</a> &amp;datePrefix) const</td></tr>
 <tr class="memitem:a7bb0c167a4b3a1e51564aa52a8bcca17" id="r_a7bb0c167a4b3a1e51564aa52a8bcca17"><td class="memItemLeft">const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_attendance_record.html">AttendanceRecord</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7bb0c167a4b3a1e51564aa52a8bcca17">getRecords</a> () const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
@@ -253,6 +256,23 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a0915977f949a2ac23f5dd679b6b3483f" name="a0915977f949a2ac23f5dd679b6b3483f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0915977f949a2ac23f5dd679b6b3483f">&#9670;&#160;</a></span>getActiveShiftId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_string.html">String</a> Timekeeping::getActiveShiftId </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a28ef5392cd04f77e0f0982d8a041472b" name="a28ef5392cd04f77e0f0982d8a041472b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a28ef5392cd04f77e0f0982d8a041472b">&#9670;&#160;</a></span>getEmployeeId()</h2>
 
@@ -280,6 +300,44 @@ Private Attributes</h2></td></tr>
           <td class="memname">const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_attendance_record.html">AttendanceRecord</a> &gt; &amp; Timekeeping::getRecords </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a207c22c0a42c707ec93efaffad95c6fc" name="a207c22c0a42c707ec93efaffad95c6fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a207c22c0a42c707ec93efaffad95c6fc">&#9670;&#160;</a></span>hasCompletedShiftOnDate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Timekeeping::hasCompletedShiftOnDate </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>scheduleId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>datePrefix</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5580021d79518eea5283a662b92a7312" name="a5580021d79518eea5283a662b92a7312"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5580021d79518eea5283a662b92a7312">&#9670;&#160;</a></span>hasRecordForShift()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Timekeeping::hasRecordForShift </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>scheduleId</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>

@@ -9,5 +9,6 @@ var searchData=
   ['top_6',['top',['../class_min_heap.html#aa462206b8e5ce61653fc3a17de448e02',1,'MinHeap']]],
   ['tostring_7',['toString',['../_string_8h.html#a6b39621e7d47bdf1715a3c3248620fff',1,'String.h']]],
   ['toupper_8',['toUpper',['../class_string.html#ad72c7328e23bb1f5384295e7af3a40d1',1,'String']]],
-  ['tryparseint_9',['tryParseInt',['../class_string.html#a61732cadbc975d1da7fb6e74d84b2945',1,'String']]]
+  ['trimwhitespace_9',['trimWhitespace',['../namespace_search_utils.html#a974d2a3fc933cf30e8028fc2137c9c24',1,'SearchUtils']]],
+  ['tryparseint_10',['tryParseInt',['../class_string.html#a61732cadbc975d1da7fb6e74d84b2945',1,'String']]]
 ];

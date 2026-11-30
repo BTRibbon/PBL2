@@ -306,9 +306,9 @@ bool DutMapUI::submitBranchModal(Vector<Branch>& branches, RestaurantChain& chai
 		statusVersion++;
 		statusMessage = String("Đã thêm ") + inputBranchName + " (" + inputBranchId + ")! Tự động tạo 1 Quản lý (" + mgrUser + ") & 3 Nhân viên.";
 	} else if (branchModalMode == 1 && editingBranchIdx >= 0 && editingBranchIdx < branches.size()) {
-		branches[editingBranchIdx] = Branch(inputBranchId, inputBranchName,
-			static_cast<float>(inputBranchGridX), static_cast<float>(inputBranchGridY));
-		branches[editingBranchIdx].setOpeningHours("08:00", "22:30");
+		// Cập nhật tại chỗ để bảo toàn Tồn kho (Warehouse) và Giờ mở cửa (OpeningHours) của chi nhánh
+		branches[editingBranchIdx].setName(inputBranchName);
+		branches[editingBranchIdx].setPosition(static_cast<float>(inputBranchGridX), static_cast<float>(inputBranchGridY));
 
 		chain.clear();
 		for (int i = 0; i < branches.size(); ++i) {
@@ -377,8 +377,12 @@ void DutMapUI::handleScroll(Vector2 mouse, float wheelMove) {
 }
 
 bool DutMapUI::handleInput(int key, int charPressed, Vector<Branch>& branches, RestaurantChain& chain,
-	Vector<AccountRecord>& accounts, Employee* /*currentUser*/, String& statusMessage, int& statusVersion) {
+	Vector<AccountRecord>& accounts, Employee* currentUser, String& statusMessage, int& statusVersion) {
 	if (!isBranchModalOpen) return false;
+	if (!currentUser || !currentUser->canManageAllBranches()) {
+		isBranchModalOpen = false;
+		return false;
+	}
 
 	if (key == KEY_ESCAPE) {
 		isBranchModalOpen = false;
@@ -443,17 +447,21 @@ bool DutMapUI::handleClick(Vector2 mouse, Vector<Branch>& branches, RestaurantCh
 	bool isChainMgr = currentUser && currentUser->canManageAllBranches();
 
 	if (isBranchModalOpen) {
+		if (!isChainMgr) {
+			isBranchModalOpen = false;
+			return false;
+		}
 		Rectangle modal = {400, 150, 480, 420};
 		if (!CheckCollisionPointRec(mouse, modal)) {
 			isBranchModalOpen = false;
 			return false;
 		}
 		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 90, 420, 36}) && branchModalMode == 0) branchModalField = 0;
-		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 160, 420, 36})) branchModalField = 1;
-		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 230, 200, 36})) branchModalField = 2;
-		if (CheckCollisionPointRec(mouse, {modal.x + 250, modal.y + 230, 200, 36})) branchModalField = 3;
+		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 158, 420, 36})) branchModalField = 1;
+		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 228, 200, 36})) branchModalField = 2;
+		if (CheckCollisionPointRec(mouse, {modal.x + 250, modal.y + 228, 200, 36})) branchModalField = 3;
 
-		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 350, 200, 40})) {
+		if (CheckCollisionPointRec(mouse, {modal.x + 30, modal.y + 340, 200, 42})) {
 			bool ok = submitBranchModal(branches, chain, accounts, statusMessage, statusVersion);
 			if (ok && !branches.empty()) {
 				startBranchIdx = clampVal(startBranchIdx, 0, branches.size() - 1);
@@ -467,7 +475,7 @@ bool DutMapUI::handleClick(Vector2 mouse, Vector<Branch>& branches, RestaurantCh
 			}
 			return ok;
 		}
-		if (CheckCollisionPointRec(mouse, {modal.x + 250, modal.y + 350, 200, 40})) {
+		if (CheckCollisionPointRec(mouse, {modal.x + 250, modal.y + 340, 200, 42})) {
 			isBranchModalOpen = false;
 			return false;
 		}
@@ -796,17 +804,20 @@ void DutMapUI::draw(Vector2 mouse, const Vector<Branch>& branches, Employee* cur
 	Rectangle badgeRec = {rpx, 280, rpw, 22};
 	if (!searchFinished) {
 		DrawRectangleRounded(badgeRec, 0.3f, 4, Color{255, 243, 220, 255});
+		Anim::DrawStatusIcon({badgeRec.x + 13.0f, badgeRec.y + 11.0f}, 6.0f, Anim::ToastType::Info, 1.0f);
 		char sBuf[64];
-		std::snprintf(sBuf, sizeof(sBuf), "⚡ Đang duyệt tìm đường... (%d/%d ô)", expCount, totalExplored);
-		DrawUiTextInRect(sBuf, badgeRec, 11, Color{190, 110, 30, 255}, 0, 4.0f);
+		std::snprintf(sBuf, sizeof(sBuf), "Đang duyệt tìm đường... (%d/%d ô)", expCount, totalExplored);
+		DrawUiTextInRect(sBuf, {badgeRec.x + 21.0f, badgeRec.y, badgeRec.width - 23.0f, badgeRec.height}, 11, Color{190, 110, 30, 255}, 0, 2.0f);
 	} else if (currentRoute.nodes.size() <= 1) {
 		DrawRectangleRounded(badgeRec, 0.3f, 4, Color{255, 230, 230, 255});
-		DrawUiTextInRect("✗ Không tìm thấy đường đi tới vị trí này", badgeRec, 11, Color{200, 50, 40, 255}, 0, 4.0f);
+		Anim::DrawStatusIcon({badgeRec.x + 13.0f, badgeRec.y + 11.0f}, 6.0f, Anim::ToastType::Error, 1.0f);
+		DrawUiTextInRect("Không tìm thấy đường đi tới vị trí này", {badgeRec.x + 21.0f, badgeRec.y, badgeRec.width - 23.0f, badgeRec.height}, 11, Color{200, 50, 40, 255}, 0, 2.0f);
 	} else {
 		DrawRectangleRounded(badgeRec, 0.3f, 4, Color{232, 246, 236, 255});
+		Anim::DrawStatusIcon({badgeRec.x + 13.0f, badgeRec.y + 11.0f}, 6.0f, Anim::ToastType::Success, 1.0f);
 		char sBuf[64];
-		std::snprintf(sBuf, sizeof(sBuf), "✓ Đã tìm lộ trình tối ưu (Duyệt %d ô)", totalExplored);
-		DrawUiTextInRect(sBuf, badgeRec, 11, Color{35, 135, 85, 255}, 0, 4.0f);
+		std::snprintf(sBuf, sizeof(sBuf), "Đã tìm lộ trình tối ưu (Duyệt %d ô)", totalExplored);
+		DrawUiTextInRect(sBuf, {badgeRec.x + 21.0f, badgeRec.y, badgeRec.width - 23.0f, badgeRec.height}, 11, Color{35, 135, 85, 255}, 0, 2.0f);
 	}
 
 	Rectangle resetStartBtn = {rpx, 312, rpw, 32};

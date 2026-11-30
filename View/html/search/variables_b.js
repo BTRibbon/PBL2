@@ -14,6 +14,9 @@ var searchData=
   ['menunameinput_11',['menuNameInput',['../class_management_u_i.html#a2d44019336e3ace1cb74f918c3a7395c',1,'ManagementUI']]],
   ['menupriceinput_12',['menuPriceInput',['../class_management_u_i.html#a337c6909f1cd77a269972dbfe7974d04',1,'ManagementUI']]],
   ['menuscrolloffset_13',['menuScrollOffset',['../class_management_u_i.html#ae6707b521ee5022ca9df097066570043',1,'ManagementUI']]],
-  ['message_14',['message',['../class_management_u_i.html#a51a35bf2983966e00a3f88354fe89246',1,'ManagementUI']]],
-  ['minimumshifts_15',['minimumShifts',['../class_employee.html#ad3e8660ff2d7e92ad240f1785398c91d',1,'Employee']]]
+  ['menusearch_14',['menuSearch',['../class_management_u_i.html#a98b96618eb03bf2ab8353fcd0d3ba107',1,'ManagementUI']]],
+  ['message_15',['message',['../class_management_u_i.html#a51a35bf2983966e00a3f88354fe89246',1,'ManagementUI']]],
+  ['minimumshifts_16',['minimumShifts',['../class_employee.html#ad3e8660ff2d7e92ad240f1785398c91d',1,'Employee']]],
+  ['modalbranchscroll_17',['modalBranchScroll',['../class_staff_management_u_i.html#aa8b2a4d422568d2f0d292e0c6ee50d4b',1,'StaffManagementUI']]],
+  ['myshiftpillscroll_18',['myShiftPillScroll',['../class_management_u_i.html#a8412f81f6fc2039c44857a7952b7f9dd',1,'ManagementUI']]]
 ];

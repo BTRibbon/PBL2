@@ -56,6 +56,9 @@ public:
 		Vector<Employee*>& employees, Employee*& currentUser);
 	static void clearEmployeePool(Vector<Employee*>& employees);
 
+	// Xác thực đăng nhập an toàn (không nạp sẵn dữ liệu nghiệp vụ trước khi đăng nhập)
+	static bool authenticateAccount(const String& username, const String& password, AccountRecord& outAccount);
+
 	// Nạp & Lưu các bảng dữ liệu (.dat)
 	static bool loadAccounts(Vector<AccountRecord>& accounts);
 	static bool saveAccounts(const Vector<AccountRecord>& accounts);

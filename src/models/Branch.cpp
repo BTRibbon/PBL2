@@ -7,9 +7,16 @@ String Branch::getId() const { return branchId; }
 
 String Branch::getName() const { return name; }
 
+void Branch::setName(const String& newName) { name = newName; }
+
 float Branch::getX() const { return x; }
 
 float Branch::getY() const { return y; }
+
+void Branch::setPosition(float branchX, float branchY) {
+	x = branchX;
+	y = branchY;
+}
 
 void Branch::addMenuItem(const MenuItem& item) { menu.addItem(item); }
 

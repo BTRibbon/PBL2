@@ -60,6 +60,13 @@ private:
 public:
 	ReportUI() = default;
 
+	void resetState() {
+		selectedReportBranch_ = -1;
+		reportBranchFilterScroll_ = 0;
+		reportBranchTableScroll_ = 0;
+		reportProductScroll_ = 0;
+	}
+
 	void handleScroll(Vector2 mouse, float wheel, const Vector<Branch>& branches,
 		const Vector<Product>& products, const Employee& currentUser);
 

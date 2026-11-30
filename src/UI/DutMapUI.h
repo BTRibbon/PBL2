@@ -119,6 +119,7 @@ public:
 	void draw(Vector2 mouse, const Vector<Branch>& branches, Employee* currentUser);
 
 	bool isModalOpen() const { return isBranchModalOpen; }
+	void resetState() { isBranchModalOpen = false; selectionStep = 1; }
 	void openAddBranchModal(const Vector<Branch>& branches);
 	void openEditBranchModal(int branchIdx, const Vector<Branch>& branches);
 	bool submitBranchModal(Vector<Branch>& branches, RestaurantChain& chain,

@@ -180,6 +180,21 @@ void DataManager::rebuildEmployeePool(Vector<AccountRecord>& accounts,
 	}
 }
 
+bool DataManager::authenticateAccount(const String& username, const String& password, AccountRecord& outAccount) {
+	if (username.empty() || password.empty()) return false;
+
+	Vector<AccountRecord> tempAccounts;
+	if (!loadAccounts(tempAccounts)) return false;
+
+	for (int i = 0; i < tempAccounts.size(); ++i) {
+		if (tempAccounts[i].username == username && tempAccounts[i].password == password) {
+			outAccount = tempAccounts[i];
+			return true;
+		}
+	}
+	return false;
+}
+
 bool DataManager::loadAccounts(Vector<AccountRecord>& accounts) {
 	accounts.clear();
 	String plain;

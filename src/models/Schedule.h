@@ -30,7 +30,9 @@ public:
 	const Vector<String>& getEmployeeIds() const;
 	int getAssignedEmployeeCount() const;
 	bool hasCoverage() const;
+	bool hasEmployee(const String& employeeId) const;
 	bool assignEmployee(const String& employeeId);
+	bool unassignEmployee(const String& employeeId);
 
 	// Phương thức thuần ảo (Pure Virtual)
 	virtual bool isOpenShift() const = 0;

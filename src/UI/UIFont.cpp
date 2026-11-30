@@ -18,8 +18,6 @@ static Vector<int> generateVietnameseCodepoints() {
 	for (int cp = 8592; cp <= 8703; ++cp) codepoints.push_back(cp);
 	for (int cp = 8352; cp <= 8399; ++cp) codepoints.push_back(cp);
 	for (int cp = 7840; cp <= 7935; ++cp) codepoints.push_back(cp);
-	codepoints.push_back(10003); // ✓
-	codepoints.push_back(10004); // ✔
 	return codepoints;
 }
 
@@ -120,7 +118,8 @@ static std::size_t countUtf8Codepoints(const String& text) {
 }
 
 void AppendUtf8Codepoint(String& text, int codepoint, std::size_t maxChars) {
-	if (codepoint < 32) return;
+	// Chặn ký tự điều khiển và ký tự phân cách '|' để chống lỗi hỏng định dạng file .dat (Delimiter Injection)
+	if (codepoint < 32 || codepoint == '|') return;
 	if (countUtf8Codepoints(text) >= maxChars) return;
 	int byteSize = 0;
 	const char* utf8 = CodepointToUTF8(codepoint, &byteSize);
@@ -286,4 +285,54 @@ void DrawUiInputBox(Rectangle bounds, const String& value, const char* placehold
 	} else {
 		DrawUiTextInRect(displayStr.c_str(), bounds, 13, Color{38, 52, 45, 255}, -1, 12.0f);
 	}
+}
+
+void DrawUiSearchBox(Rectangle bounds, const String& value, const char* placeholder, bool isFocused, Vector2 mouse) {
+	bool hovered = CheckCollisionPointRec(mouse, bounds);
+	Anim::InputFocusGlow(bounds, isFocused);
+	DrawRectangleRounded(bounds, 0.18f, 4, isFocused ? RAYWHITE : (hovered ? Color{252, 254, 252, 255} : Color{248, 250, 248, 255}));
+	Color borderCol = isFocused ? Color{35, 105, 78, 255} : (hovered ? Color{140, 165, 150, 255} : Color{205, 214, 206, 255});
+	DrawRectangleRoundedLines(bounds, 0.18f, 4, borderCol);
+
+	// Biểu tượng kính lúp vẽ bằng hình học vector (không bao giờ lỗi font '?')
+	float iconCx = bounds.x + 16.0f;
+	float iconCy = bounds.y + bounds.height * 0.5f - 1.0f;
+	Color iconCol = isFocused ? Color{35, 105, 78, 255} : Color{135, 148, 140, 255};
+	DrawRing({iconCx, iconCy}, 4.2f, 5.8f, 0.0f, 360.0f, 16, iconCol);
+	DrawLineEx({iconCx + 3.8f, iconCy + 3.8f}, {iconCx + 7.5f, iconCy + 7.5f}, 1.8f, iconCol);
+
+	float rightReserved = value.empty() ? 8.0f : 28.0f;
+	Rectangle textArea = {bounds.x + 28.0f, bounds.y, bounds.width - 28.0f - rightReserved, bounds.height};
+
+	String displayStr = value;
+	if (isFocused && std::fmod(GetTime(), 1.0) < 0.55) {
+		displayStr += "|";
+	}
+	if (value.empty() && !isFocused) {
+		DrawUiTextInRect(placeholder, textArea, 12.5f, Color{150, 158, 151, 255}, -1, 4.0f);
+	} else {
+		DrawUiTextInRect(displayStr.c_str(), textArea, 12.5f, Color{38, 52, 45, 255}, -1, 4.0f);
+	}
+
+	if (!value.empty()) {
+		Rectangle clearBtn = {bounds.x + bounds.width - 24.0f, bounds.y + (bounds.height - 18.0f) * 0.5f, 18.0f, 18.0f};
+		bool clrHover = CheckCollisionPointRec(mouse, clearBtn);
+		DrawCircleV({clearBtn.x + 9.0f, clearBtn.y + 9.0f}, 8.5f, clrHover ? Color{215, 85, 70, 230} : Color{218, 224, 218, 255});
+		Color xCol = clrHover ? RAYWHITE : Color{90, 100, 94, 255};
+		DrawLineEx({clearBtn.x + 5.8f, clearBtn.y + 5.8f}, {clearBtn.x + 12.2f, clearBtn.y + 12.2f}, 1.6f, xCol);
+		DrawLineEx({clearBtn.x + 12.2f, clearBtn.y + 5.8f}, {clearBtn.x + 5.8f, clearBtn.y + 12.2f}, 1.6f, xCol);
+	}
+}
+
+bool HandleSearchBoxClick(Rectangle bounds, String& value, bool& isFocused, Vector2 mouse) {
+	if (!value.empty()) {
+		Rectangle clearBtn = {bounds.x + bounds.width - 24.0f, bounds.y + (bounds.height - 18.0f) * 0.5f, 18.0f, 18.0f};
+		if (CheckCollisionPointRec(mouse, clearBtn)) {
+			value.clear();
+			isFocused = true;
+			return true;
+		}
+	}
+	isFocused = CheckCollisionPointRec(mouse, bounds);
+	return false;
 }

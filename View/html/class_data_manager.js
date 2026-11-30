@@ -1,5 +1,6 @@
 var class_data_manager =
 [
+    [ "authenticateAccount", "class_data_manager.html#a4c85afb4da637ba7f4bb6105a132db4e", null ],
     [ "clearEmployeePool", "class_data_manager.html#a2fa191f8fa51ac0cd5c11c12fd6fb22d", null ],
     [ "currentDateLabel", "class_data_manager.html#a41fec91c164a3affbad09320ca96d24b", null ],
     [ "currentTimestamp", "class_data_manager.html#aaf64c40cf84cc60189c6c11fa1810f84", null ],

@@ -15,5 +15,6 @@ var searchData=
   ['appendutf8codepoint_12',['AppendUtf8Codepoint',['../_u_i_font_8cpp.html#a1747e78e1e9bb291cbb49a28165f30ba',1,'AppendUtf8Codepoint(String &amp;text, int codepoint, std::size_t maxChars):&#160;UIFont.cpp'],['../_u_i_font_8h.html#aee27da418004fa0e54d9b3d7b6ed8a42',1,'AppendUtf8Codepoint(String &amp;text, int codepoint, std::size_t maxChars=64):&#160;UIFont.cpp']]],
   ['arrowbutton_13',['ArrowButton',['../namespace_anim.html#a46ed9f3ca43b603ca334e4acf092b8f8',1,'Anim']]],
   ['assignemployee_14',['assignEmployee',['../class_schedule.html#aba58cdd8c5a7e40249b095b99440ab81',1,'Schedule']]],
-  ['attendancerecord_15',['AttendanceRecord',['../struct_attendance_record.html#ae664c3dd5fbf187e34fc9417a4e09c2a',1,'AttendanceRecord::AttendanceRecord()=default'],['../struct_attendance_record.html#ac6ba529a4d65c1b240ab7864985e9437',1,'AttendanceRecord::AttendanceRecord(const String &amp;schedId, const String &amp;empId, const String &amp;inTime, const String &amp;outTime, bool present)']]]
+  ['attendancerecord_15',['AttendanceRecord',['../struct_attendance_record.html#ae664c3dd5fbf187e34fc9417a4e09c2a',1,'AttendanceRecord::AttendanceRecord()=default'],['../struct_attendance_record.html#ac6ba529a4d65c1b240ab7864985e9437',1,'AttendanceRecord::AttendanceRecord(const String &amp;schedId, const String &amp;empId, const String &amp;inTime, const String &amp;outTime, bool present)']]],
+  ['authenticateaccount_16',['authenticateAccount',['../class_data_manager.html#a4c85afb4da637ba7f4bb6105a132db4e',1,'DataManager']]]
 ];

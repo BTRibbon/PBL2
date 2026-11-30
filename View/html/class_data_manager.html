@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_data_man
 <div class="dynheader">
 Collaboration diagram for DataManager:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_data_manager__coll__graph.svg" width="166" height="294"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_data_manager__coll__graph.svg" width="166" height="280"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
@@ -139,6 +139,7 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a12b124e93129bf1bffb0e4d43bdcc26b" id="r_a12b124e93129bf1bffb0e4d43bdcc26b"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a12b124e93129bf1bffb0e4d43bdcc26b">matchBranch</a> (const <a class="el" href="class_string.html">String</a> &amp;orderBranch, const <a class="el" href="class_branch.html">Branch</a> &amp;branch)</td></tr>
 <tr class="memitem:aa2a733681dd65f8089c1e18aa6cdb0d3" id="r_aa2a733681dd65f8089c1e18aa6cdb0d3"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aa2a733681dd65f8089c1e18aa6cdb0d3">rebuildEmployeePool</a> (<a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts, <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="class_employee.html">Employee</a> * &gt; &amp;employees, <a class="el" href="class_employee.html">Employee</a> *&amp;currentUser)</td></tr>
 <tr class="memitem:a2fa191f8fa51ac0cd5c11c12fd6fb22d" id="r_a2fa191f8fa51ac0cd5c11c12fd6fb22d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a2fa191f8fa51ac0cd5c11c12fd6fb22d">clearEmployeePool</a> (<a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="class_employee.html">Employee</a> * &gt; &amp;employees)</td></tr>
+<tr class="memitem:a4c85afb4da637ba7f4bb6105a132db4e" id="r_a4c85afb4da637ba7f4bb6105a132db4e"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a4c85afb4da637ba7f4bb6105a132db4e">authenticateAccount</a> (const <a class="el" href="class_string.html">String</a> &amp;username, const <a class="el" href="class_string.html">String</a> &amp;password, <a class="el" href="struct_account_record.html">AccountRecord</a> &amp;outAccount)</td></tr>
 <tr class="memitem:ab41a74d9a0d436b369ad58248123e9fa" id="r_ab41a74d9a0d436b369ad58248123e9fa"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ab41a74d9a0d436b369ad58248123e9fa">loadAccounts</a> (<a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts)</td></tr>
 <tr class="memitem:a7c12b69340ed0de98ccbd5651d9f3f83" id="r_a7c12b69340ed0de98ccbd5651d9f3f83"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a7c12b69340ed0de98ccbd5651d9f3f83">saveAccounts</a> (const <a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="struct_account_record.html">AccountRecord</a> &gt; &amp;accounts)</td></tr>
 <tr class="memitem:a7acfc5bd202188603b0544f92b20d597" id="r_a7acfc5bd202188603b0544f92b20d597"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a7acfc5bd202188603b0544f92b20d597">loadBranches</a> (<a class="el" href="class_vector.html">Vector</a>&lt; <a class="el" href="class_branch.html">Branch</a> &gt; &amp;branches, <a class="el" href="class_restaurant_chain.html">RestaurantChain</a> &amp;chain)</td></tr>
@@ -161,6 +162,40 @@ Static Public Attributes</h2></td></tr>
 <tr class="memitem:ae9b385df8d05a6effc21c5f759381c70" id="r_ae9b385df8d05a6effc21c5f759381c70"><td class="memItemLeft">static constexpr unsigned char&#160;</td><td class="memItemRight"><a class="el" href="#ae9b385df8d05a6effc21c5f759381c70">CIPHER_KEY</a> = 0x5A</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a4c85afb4da637ba7f4bb6105a132db4e" name="a4c85afb4da637ba7f4bb6105a132db4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c85afb4da637ba7f4bb6105a132db4e">&#9670;&#160;</a></span>authenticateAccount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool DataManager::authenticateAccount </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>username</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>password</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="struct_account_record.html">AccountRecord</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>outAccount</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a2fa191f8fa51ac0cd5c11c12fd6fb22d" name="a2fa191f8fa51ac0cd5c11c12fd6fb22d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2fa191f8fa51ac0cd5c11c12fd6fb22d">&#9670;&#160;</a></span>clearEmployeePool()</h2>
 

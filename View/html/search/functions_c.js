@@ -4,7 +4,7 @@ var searchData=
   ['openaddstaffmodal_1',['openAddStaffModal',['../class_staff_management_u_i.html#a9164dfdf4a5fcece3358d6cd98eb7567',1,'StaffManagementUI']]],
   ['openchangepassmodal_2',['openChangePassModal',['../class_staff_management_u_i.html#ad8a0d1ac5cf77ee40e648ce33556506a',1,'StaffManagementUI']]],
   ['openeditbranchmodal_3',['openEditBranchModal',['../class_dut_map_u_i.html#a7ea1e79b5cdbe2f45affe5aef6fa6f73',1,'DutMapUI']]],
-  ['openeditstaffmodal_4',['openEditStaffModal',['../class_staff_management_u_i.html#a08c36691a873fe70d68ee7234f638a86',1,'StaffManagementUI']]],
+  ['openeditstaffmodal_4',['openEditStaffModal',['../class_staff_management_u_i.html#a69ef834bc2844e8d230c1563c06d42fc',1,'StaffManagementUI']]],
   ['openinghours_5',['OpeningHours',['../class_opening_hours.html#ae8ce5bc9e561c9d42aba043f6818f166',1,'OpeningHours']]],
   ['openopenshift_6',['openOpenShift',['../class_schedule_service.html#a39e50c8ba95212880d2bfebf4c86f4cb',1,'ScheduleService']]],
   ['operatingschedule_7',['OperatingSchedule',['../class_operating_schedule.html#a5534f6293e0b552286c1d17a1814ff67',1,'OperatingSchedule']]],

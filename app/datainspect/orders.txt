@@ -13,5 +13,3 @@
 1013|35000|Chi nhánh Trung Tâm|ORD1013|KIOSK|completed|M101:1
 1014|35000|Chi nhánh Bách Khoa|ORD1014|KIOSK|completed|M101:1
 1015|35000|Chi nhánh Bách Khoa|ORD1015|KIOSK|completed|M101:1
-1016|35000|Chi nhánh Bách Khoa|ORD1016|KIOSK|completed|M101:1
-1017|48000|Chi nhánh Bách Khoa|ORD1017|KIOSK|completed|M103:1
