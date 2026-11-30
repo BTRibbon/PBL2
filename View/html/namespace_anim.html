@@ -141,8 +141,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a506e1650a0f06831f4f3e5a8656b235e" id="r_a506e1650a0f06831f4f3e5a8656b235e"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a506e1650a0f06831f4f3e5a8656b235e">Smooth</a> (float current, float target, float speed)</td></tr>
 <tr class="memitem:a3af7c0617e4fea3519d9b81b7934c768" id="r_a3af7c0617e4fea3519d9b81b7934c768"><td class="memItemLeft">Color&#160;</td><td class="memItemRight"><a class="el" href="#a3af7c0617e4fea3519d9b81b7934c768">LerpColor</a> (Color a, Color b, float t)</td></tr>
 <tr class="memitem:a363e588aa4620b3a756ecf63bcf36a4c" id="r_a363e588aa4620b3a756ecf63bcf36a4c"><td class="memItemLeft">Color&#160;</td><td class="memItemRight"><a class="el" href="#a363e588aa4620b3a756ecf63bcf36a4c">WithAlpha</a> (Color c, float alpha01)</td></tr>
-<tr class="memitem:abeec30e4bead74ad0caf357b01b077ba" id="r_abeec30e4bead74ad0caf357b01b077ba"><td class="memItemLeft">Rectangle&#160;</td><td class="memItemRight"><a class="el" href="#abeec30e4bead74ad0caf357b01b077ba">Button</a> (Rectangle bounds, Color base, Color hover, Vector2 mouse, bool enabled, float roundness, bool drawShadow)</td></tr>
-<tr class="memitem:a9375380cf0a9a30da943705f8214ed11" id="r_a9375380cf0a9a30da943705f8214ed11"><td class="memItemLeft">Rectangle&#160;</td><td class="memItemRight"><a class="el" href="#a9375380cf0a9a30da943705f8214ed11">Button</a> (Rectangle bounds, Color base, Vector2 mouse, bool enabled, float roundness)</td></tr>
+<tr class="memitem:a4d6f110db7d16c539061567f914a9ff2" id="r_a4d6f110db7d16c539061567f914a9ff2"><td class="memItemLeft">Rectangle&#160;</td><td class="memItemRight"><a class="el" href="#a4d6f110db7d16c539061567f914a9ff2">Button</a> (Rectangle bounds, Color base, Color hover, Vector2 mouse, bool enabled, float roundness, bool drawShadow, bool denyOnDisabled)</td></tr>
+<tr class="memitem:a9a921bb26cbab485e9b70566e3309ba1" id="r_a9a921bb26cbab485e9b70566e3309ba1"><td class="memItemLeft">Rectangle&#160;</td><td class="memItemRight"><a class="el" href="#a9a921bb26cbab485e9b70566e3309ba1">Button</a> (Rectangle bounds, Color base, Vector2 mouse, bool enabled, float roundness, bool denyOnDisabled)</td></tr>
+<tr class="memitem:ac75a0e0d7df2701a0e86054401601ad6" id="r_ac75a0e0d7df2701a0e86054401601ad6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac75a0e0d7df2701a0e86054401601ad6">Deny</a> (Rectangle bounds)</td></tr>
 <tr class="memitem:a72d12128eed88169e2ea8b0d5600b9b2" id="r_a72d12128eed88169e2ea8b0d5600b9b2"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a72d12128eed88169e2ea8b0d5600b9b2">HoverAmount</a> (Rectangle bounds)</td></tr>
 <tr class="memitem:a78d739e5abf569200ace39caf32f9bd7" id="r_a78d739e5abf569200ace39caf32f9bd7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a78d739e5abf569200ace39caf32f9bd7">DrawArrow</a> (Rectangle b, <a class="el" href="#a27c1ef76fd8df02dcf574b9d3eda078e">ArrowDir</a> dir, Color color, float size)</td></tr>
 <tr class="memitem:a46ed9f3ca43b603ca334e4acf092b8f8" id="r_a46ed9f3ca43b603ca334e4acf092b8f8"><td class="memItemLeft">Rectangle&#160;</td><td class="memItemRight"><a class="el" href="#a46ed9f3ca43b603ca334e4acf092b8f8">ArrowButton</a> (Rectangle bounds, <a class="el" href="#a27c1ef76fd8df02dcf574b9d3eda078e">ArrowDir</a> dir, Vector2 mouse, bool enabled, Color base)</td></tr>
@@ -264,8 +265,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="abeec30e4bead74ad0caf357b01b077ba" name="abeec30e4bead74ad0caf357b01b077ba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abeec30e4bead74ad0caf357b01b077ba">&#9670;&#160;</a></span>Button() <span class="overload">[1/2]</span></h2>
+<a id="a4d6f110db7d16c539061567f914a9ff2" name="a4d6f110db7d16c539061567f914a9ff2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d6f110db7d16c539061567f914a9ff2">&#9670;&#160;</a></span>Button() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -303,15 +304,20 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>drawShadow</em></span>&#160;)</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>drawShadow</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>denyOnDisabled</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a9375380cf0a9a30da943705f8214ed11" name="a9375380cf0a9a30da943705f8214ed11"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9375380cf0a9a30da943705f8214ed11">&#9670;&#160;</a></span>Button() <span class="overload">[2/2]</span></h2>
+<a id="a9a921bb26cbab485e9b70566e3309ba1" name="a9a921bb26cbab485e9b70566e3309ba1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a921bb26cbab485e9b70566e3309ba1">&#9670;&#160;</a></span>Button() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -339,7 +345,12 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>roundness</em></span>&#160;)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>roundness</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>denyOnDisabled</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -356,6 +367,23 @@ Functions</h2></td></tr>
           <td class="memname"><a class="el" href="#a9045ffde3455f575422b5e37404c0320">ToastType</a> Anim::Classify </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac75a0e0d7df2701a0e86054401601ad6" name="ac75a0e0d7df2701a0e86054401601ad6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac75a0e0d7df2701a0e86054401601ad6">&#9670;&#160;</a></span>Deny()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Anim::Deny </td>
+          <td>(</td>
+          <td class="paramtype">Rectangle</td>          <td class="paramname"><span class="paramname"><em>bounds</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>

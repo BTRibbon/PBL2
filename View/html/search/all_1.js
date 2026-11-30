@@ -39,5 +39,5 @@ var searchData=
   ['builduserassignedschedules_36',['buildUserAssignedSchedules',['../class_management_u_i.html#a4f508aa9e85cf13551800aec98900622',1,'ManagementUI']]],
   ['buildvisibleaccountindices_37',['buildVisibleAccountIndices',['../class_staff_management_u_i.html#a9fe45c0b153aea026cf74db4306ea9e6',1,'StaffManagementUI']]],
   ['buildvisibleschedules_38',['buildVisibleSchedules',['../class_management_u_i.html#a644addaa9db3a41e72425d2588b9565a',1,'ManagementUI']]],
-  ['button_39',['Button',['../namespace_anim.html#abeec30e4bead74ad0caf357b01b077ba',1,'Anim::Button(Rectangle bounds, Color base, Color hover, Vector2 mouse, bool enabled, float roundness, bool drawShadow)'],['../namespace_anim.html#a9375380cf0a9a30da943705f8214ed11',1,'Anim::Button(Rectangle bounds, Color base, Vector2 mouse, bool enabled, float roundness)']]]
+  ['button_39',['Button',['../namespace_anim.html#a4d6f110db7d16c539061567f914a9ff2',1,'Anim::Button(Rectangle bounds, Color base, Color hover, Vector2 mouse, bool enabled, float roundness, bool drawShadow, bool denyOnDisabled)'],['../namespace_anim.html#a9a921bb26cbab485e9b70566e3309ba1',1,'Anim::Button(Rectangle bounds, Color base, Vector2 mouse, bool enabled, float roundness, bool denyOnDisabled)']]]
 ];

@@ -2,9 +2,10 @@ var _u_i_anim_8cpp =
 [
     [ "Anim::ArrowButton", "namespace_anim.html#a46ed9f3ca43b603ca334e4acf092b8f8", null ],
     [ "Anim::BeginFrame", "namespace_anim.html#a7ed6ab0b7a185169b05178dc228d2d01", null ],
-    [ "Anim::Button", "namespace_anim.html#abeec30e4bead74ad0caf357b01b077ba", null ],
-    [ "Anim::Button", "namespace_anim.html#a9375380cf0a9a30da943705f8214ed11", null ],
+    [ "Anim::Button", "namespace_anim.html#a4d6f110db7d16c539061567f914a9ff2", null ],
+    [ "Anim::Button", "namespace_anim.html#a9a921bb26cbab485e9b70566e3309ba1", null ],
     [ "Anim::Classify", "namespace_anim.html#a548ec909011014bc3825f3381e342b98", null ],
+    [ "Anim::Deny", "namespace_anim.html#ac75a0e0d7df2701a0e86054401601ad6", null ],
     [ "Anim::DrawArrow", "namespace_anim.html#a78d739e5abf569200ace39caf32f9bd7", null ],
     [ "Anim::DrawStatusIcon", "namespace_anim.html#abc1454640fb5fb07dbe4641370a29748", null ],
     [ "Anim::DrawToasts", "namespace_anim.html#a3504dd672b22852f56c4d43fc4ac0aef", null ],

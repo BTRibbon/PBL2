@@ -371,6 +371,7 @@ bool PosUI::handleClick(Vector2 mouse, const Vector<Product>& products, const Me
 		String trimmedPhone = SearchUtils::trimWhitespace(customerPhoneInput);
 		if (!SearchUtils::isValidOptionalPhone(trimmedPhone)) {
 			customerPhoneFocused = true;
+			Anim::Deny(payBtn);
 			statusVersion++;
 			statusMessage = "SĐT khách hàng không hợp lệ! Nhập 9-11 chữ số bắt đầu bằng 0, hoặc để trống.";
 			return false;

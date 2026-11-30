@@ -18,8 +18,10 @@ Color LerpColor(Color a, Color b, float t);
 Color WithAlpha(Color c, float alpha01);
 
 Rectangle Button(Rectangle bounds, Color base, Color hover, Vector2 mouse, bool enabled = true,
-	float roundness = 0.25f, bool drawShadow = true);
-Rectangle Button(Rectangle bounds, Color base, Vector2 mouse, bool enabled = true, float roundness = 0.25f);
+	float roundness = 0.25f, bool drawShadow = true, bool denyOnDisabled = true);
+Rectangle Button(Rectangle bounds, Color base, Vector2 mouse, bool enabled = true,
+	float roundness = 0.25f, bool denyOnDisabled = true);
+void Deny(Rectangle bounds);
 
 float HoverAmount(Rectangle bounds);
 

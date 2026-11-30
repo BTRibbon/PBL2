@@ -169,11 +169,13 @@ bool StaffManagementUI::submitStaffModal(Vector<AccountRecord>& accounts,
 	String trimmedUser = SearchUtils::trimWhitespace(inputStaffUsername);
 
 	if (trimmedName.empty() || trimmedUser.empty()) {
+		Anim::Deny({410, 545, 220, 42});
 		statusVersion++;
 		statusMessage = "Vui lòng nhập đầy đủ Họ tên và Tên tài khoản!";
 		return false;
 	}
 	if (!isValidAccountToken(trimmedUser)) {
+		Anim::Deny({410, 545, 220, 42});
 		statusVersion++;
 		statusMessage = "Tên tài khoản không được chứa khoảng trắng hoặc ký tự có dấu!";
 		return false;
@@ -182,6 +184,7 @@ bool StaffManagementUI::submitStaffModal(Vector<AccountRecord>& accounts,
 	for (int i = 0; i < accounts.size(); ++i) {
 		if (staffModalMode == 1 && i == editingAccountIdx) continue;
 		if (accounts[i].username == trimmedUser) {
+			Anim::Deny({410, 545, 220, 42});
 			statusVersion++;
 			statusMessage = String("Tên tài khoản '") + trimmedUser + "' đã tồn tại! Vui lòng chọn tên khác.";
 			return false;
@@ -196,6 +199,7 @@ bool StaffManagementUI::submitStaffModal(Vector<AccountRecord>& accounts,
 
 	if (staffModalMode == 0) {
 		if (inputStaffPassword.size() < 4 || !isValidAccountToken(inputStaffPassword)) {
+			Anim::Deny({410, 545, 220, 42});
 			statusVersion++;
 			statusMessage = "Mật khẩu khởi tạo phải từ 4 ký tự trở lên và không chứa dấu cách!";
 			return false;
@@ -223,6 +227,7 @@ bool StaffManagementUI::submitStaffModal(Vector<AccountRecord>& accounts,
 
 		if (!inputStaffPassword.empty()) {
 			if (inputStaffPassword.size() < 4 || !isValidAccountToken(inputStaffPassword)) {
+				Anim::Deny({410, 545, 220, 42});
 				statusVersion++;
 				statusMessage = "Mật khẩu mới phải từ 4 ký tự trở lên và không chứa dấu cách!";
 				return false;
@@ -253,6 +258,7 @@ bool StaffManagementUI::submitStaffModal(Vector<AccountRecord>& accounts,
 bool StaffManagementUI::submitChangePassModal(Vector<AccountRecord>& accounts,
 	Employee& currentUser, String& statusMessage, int& statusVersion) {
 	if (inputOldPassword.empty() || inputNewPassword.empty()) {
+		Anim::Deny({430, 475, 200, 42});
 		statusVersion++;
 		statusMessage = "Vui lòng nhập đầy đủ mật khẩu hiện tại và mật khẩu mới!";
 		return false;
@@ -267,24 +273,28 @@ bool StaffManagementUI::submitChangePassModal(Vector<AccountRecord>& accounts,
 	}
 
 	if (!targetAcc) {
+		Anim::Deny({430, 475, 200, 42});
 		statusVersion++;
 		statusMessage = "Không tìm thấy thông tin tài khoản hiện tại!";
 		return false;
 	}
 
 	if (inputOldPassword != targetAcc->password) {
+		Anim::Deny({430, 475, 200, 42});
 		statusVersion++;
 		statusMessage = "Mật khẩu hiện tại không chính xác!";
 		return false;
 	}
 
 	if (inputNewPassword.size() < 4 || !isValidAccountToken(inputNewPassword)) {
+		Anim::Deny({430, 475, 200, 42});
 		statusVersion++;
 		statusMessage = "Mật khẩu mới phải từ 4 ký tự trở lên và không chứa khoảng trắng!";
 		return false;
 	}
 
 	if (inputNewPassword != inputConfirmPassword) {
+		Anim::Deny({430, 475, 200, 42});
 		statusVersion++;
 		statusMessage = "Xác nhận mật khẩu mới không khớp!";
 		return false;

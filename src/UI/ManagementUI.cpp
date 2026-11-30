@@ -986,11 +986,13 @@ bool ManagementUI::submitMenuDialog(const Employee& currentUser) {
 	String trimmedCode = SearchUtils::trimWhitespace(menuCodeInput);
 	String trimmedName = SearchUtils::trimWhitespace(menuNameInput);
 	if (trimmedCode.empty() || trimmedName.empty() || menuPriceInput.empty()) {
+		Anim::Deny({410, 525, 220, 40});
 		message = "Vui lòng nhập đầy đủ Mã món, Tên món và Đơn giá!";
 		return true;
 	}
 	int price = 0;
 	if (!menuPriceInput.tryParseInt(price) || price <= 0) {
+		Anim::Deny({410, 525, 220, 40});
 		message = "Đơn giá không hợp lệ! Vui lòng nhập số nguyên lớn hơn 0.";
 		return true;
 	}
@@ -1003,6 +1005,7 @@ bool ManagementUI::submitMenuDialog(const Employee& currentUser) {
 	if (menuDialogMode == 0) {
 		for (int i = 0; i < products.size(); ++i) {
 			if (products[i].code == trimmedCode) {
+				Anim::Deny({410, 525, 220, 40});
 				message = String("Mã món ") + trimmedCode + " đã tồn tại! Vui lòng chọn mã khác.";
 				return true;
 			}
@@ -1015,6 +1018,7 @@ bool ManagementUI::submitMenuDialog(const Employee& currentUser) {
 	} else if (menuDialogMode == 1 && editingProductIndex >= 0 && editingProductIndex < products.size()) {
 		for (int i = 0; i < products.size(); ++i) {
 			if (i != editingProductIndex && products[i].code == trimmedCode) {
+				Anim::Deny({410, 525, 220, 40});
 				message = String("Mã món ") + trimmedCode + " đã trùng với món khác!";
 				return true;
 			}
@@ -1044,11 +1048,13 @@ bool ManagementUI::submitIngredientDialog(const Employee& currentUser) {
 	String trimmedId = SearchUtils::trimWhitespace(ingIdInput).toUpper();
 	String trimmedName = SearchUtils::trimWhitespace(ingNameInput);
 	if (trimmedId.empty() || trimmedName.empty() || ingUnitInput.empty()) {
+		Anim::Deny({410, 525, 220, 40});
 		message = "Vui lòng nhập đầy đủ Mã và Tên nguyên liệu!";
 		return true;
 	}
 	for (int i = 0; i < ingredientTypes.size(); ++i) {
 		if (ingredientTypes[i].id == trimmedId) {
+			Anim::Deny({410, 525, 220, 40});
 			message = String("Mã nguyên liệu ") + trimmedId + " đã tồn tại!";
 			return true;
 		}
@@ -1084,10 +1090,12 @@ bool ManagementUI::submitOpeningHoursDialog(const Employee& currentUser) {
 	String openStr = SearchUtils::trimWhitespace(openTimeInput);
 	String closeStr = SearchUtils::trimWhitespace(closeTimeInput);
 	if (!validTime(openStr) || !validTime(closeStr)) {
+		Anim::Deny({410, 480, 220, 42});
 		message = "Định dạng giờ không hợp lệ! Vui lòng nhập theo dạng HH:MM (VD: 08:00 - 22:30).";
 		return true;
 	}
 	if (openStr >= closeStr) {
+		Anim::Deny({410, 480, 220, 42});
 		message = "Giờ mở cửa phải sớm hơn giờ đóng cửa!";
 		return true;
 	}
@@ -1628,6 +1636,7 @@ bool ManagementUI::handleClick(Vector2 mouse, int activeTab, Employee& currentUs
 
 			if (CheckCollisionPointRec(mouse, {245, 160, 116, 36})) {
 				if (!validDate(dateInput) || !validTime(startInput) || !validTime(endInput) || startInput >= endInput) {
+					Anim::Deny({245, 160, 116, 36});
 					message = "Ngày hoặc giờ không hợp lệ! Định dạng chuẩn: YYYY-MM-DD và HH:MM (giờ vào < giờ ra).";
 					return true;
 				}

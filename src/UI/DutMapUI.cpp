@@ -253,6 +253,7 @@ void DutMapUI::openEditBranchModal(int branchIdx, const Vector<Branch>& branches
 bool DutMapUI::submitBranchModal(Vector<Branch>& branches, RestaurantChain& chain,
 	Vector<AccountRecord>& accounts, String& statusMessage, int& statusVersion) {
 	if (inputBranchId.empty() || inputBranchName.empty()) {
+		Anim::Deny({430, 490, 200, 42});
 		statusVersion++;
 		statusMessage = "Vui lòng nhập đầy đủ Mã và Tên chi nhánh!";
 		return false;
@@ -264,6 +265,7 @@ bool DutMapUI::submitBranchModal(Vector<Branch>& branches, RestaurantChain& chai
 	if (branchModalMode == 0) {
 		for (int i = 0; i < branches.size(); ++i) {
 			if (branches[i].getId() == inputBranchId) {
+				Anim::Deny({430, 490, 200, 42});
 				statusVersion++;
 				statusMessage = String("Mã chi nhánh ") + inputBranchId + " đã tồn tại!";
 				return false;

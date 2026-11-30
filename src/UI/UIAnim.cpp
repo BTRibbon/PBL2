@@ -16,6 +16,8 @@ struct ButtonState {
 	double denyTime = -10.0;
 	Color color{};
 	bool hasColor = false;
+	bool wasEnabled = true;
+	unsigned prevFrame = 0;
 	unsigned lastFrame = 0;
 };
 
@@ -53,12 +55,14 @@ ButtonState& buttonState(Rectangle r) {
 	std::uint64_t k = keyOf(r);
 	for (int i = 0; i < g_buttons.size(); ++i) {
 		if (g_buttons[i].key == k) {
+			g_buttons[i].prevFrame = g_buttons[i].lastFrame;
 			g_buttons[i].lastFrame = g_frame;
 			return g_buttons[i];
 		}
 	}
 	ButtonState fresh{};
 	fresh.key = k;
+	fresh.prevFrame = 0;
 	fresh.lastFrame = g_frame;
 	g_buttons.push_back(fresh);
 	return g_buttons.back();
@@ -142,17 +146,23 @@ Color WithAlpha(Color c, float alpha01) {
 }
 
 Rectangle Button(Rectangle bounds, Color base, Color hover, Vector2 mouse, bool enabled,
-	float roundness, bool drawShadow) {
+	float roundness, bool drawShadow, bool denyOnDisabled) {
 	ButtonState& s = buttonState(bounds);
 	bool over = CheckCollisionPointRec(mouse, bounds);
 	bool hovered = enabled && over;
 
+	bool enabledWhenClicked = enabled || (s.prevFrame == g_frame - 1 && s.wasEnabled);
+
 	s.hover = Smooth(s.hover, hovered ? 1.0f : 0.0f, 14.0f);
 	s.press = Smooth(s.press, (hovered && IsMouseButtonDown(MOUSE_BUTTON_LEFT)) ? 1.0f : 0.0f, 32.0f);
 	if (over && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-		if (enabled) s.clickTime = g_now;
-		else s.denyTime = g_now;
+		if (enabledWhenClicked) {
+			s.clickTime = g_now;
+		} else if (denyOnDisabled) {
+			s.denyTime = g_now;
+		}
 	}
+	s.wasEnabled = enabled;
 
 	Color target = enabled ? LerpColor(base, hover, s.hover) : Color{190, 199, 191, 255};
 	if (!s.hasColor) {
@@ -197,8 +207,14 @@ Rectangle Button(Rectangle bounds, Color base, Color hover, Vector2 mouse, bool 
 	return v;
 }
 
-Rectangle Button(Rectangle bounds, Color base, Vector2 mouse, bool enabled, float roundness) {
-	return Button(bounds, base, BrightenColor(base, 22), mouse, enabled, roundness, true);
+Rectangle Button(Rectangle bounds, Color base, Vector2 mouse, bool enabled, float roundness, bool denyOnDisabled) {
+	return Button(bounds, base, BrightenColor(base, 22), mouse, enabled, roundness, true, denyOnDisabled);
+}
+
+void Deny(Rectangle bounds) {
+	ButtonState& s = buttonState(bounds);
+	s.clickTime = -10.0;
+	s.denyTime = g_now;
 }
 
 float HoverAmount(Rectangle bounds) {
@@ -231,7 +247,7 @@ void DrawArrow(Rectangle b, ArrowDir dir, Color color, float size) {
 }
 
 Rectangle ArrowButton(Rectangle bounds, ArrowDir dir, Vector2 mouse, bool enabled, Color base) {
-	Rectangle v = Button(bounds, base, mouse, enabled, 0.3f);
+	Rectangle v = Button(bounds, base, mouse, enabled, 0.3f, false);
 	float size = clampVal(minVal(v.width, v.height) * 0.22f, 3.5f, 6.5f);
 	DrawArrow(v, dir, enabled ? RAYWHITE : Color{240, 243, 240, 255}, size);
 	return v;
@@ -257,14 +273,16 @@ float SmoothScroll(Rectangle track, float target) {
 }
 
 ToastType Classify(const String& m) {
+	if (m.startsWith("Đã ") || m.find("thành công") != String::npos) return ToastType::Success;
 	static const char* errorWords[] = {
-		"Sai ", "Không", "không thể", "không hợp lệ", "Vui lòng", "đã tồn tại", "rỗng", "trống!",
-		"phải lớn", "Lỗi", "không tìm thấy", "trước đó", "Chưa"
+		"Sai ", "Không thể", "Không đủ", "Không tìm thấy", "Không có", "không thể",
+		"không hợp lệ", "Vui lòng", "đã tồn tại", "đã trùng", "rỗng", "trống!",
+		"phải lớn", "phải từ", "không khớp", "không chính xác", "Lỗi",
+		"Tạm khoá", "Nhập sai", "Bạn chưa", "Bạn đang"
 	};
 	for (const char* w : errorWords) {
 		if (m.find(w) != String::npos) return ToastType::Error;
 	}
-	if (m.startsWith("Đã") || m.find("thành công") != String::npos) return ToastType::Success;
 	return ToastType::Info;
 }
 

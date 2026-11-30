@@ -1,5 +1,6 @@
 var NAVTREEINDEX4 =
 {
+"struct_product_sale_count.html":[2,0,29],
 "struct_product_sale_count.html#a109e8fc418525009e73b0dae2817f96b":[2,0,29,1],
 "struct_product_sale_count.html#a1ea428f105c087aad63bd81817073210":[2,0,29,0],
 "struct_report_stats.html":[2,0,30],
