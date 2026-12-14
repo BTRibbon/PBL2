@@ -114,6 +114,7 @@ int main() {
 	SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_WINDOW_RESIZABLE);
 	InitWindow(1280, 760, "Bếp Nhỏ - Hệ Thống Quản Lý Bán Hàng & Chuỗi Nhà Hàng");
 	SetWindowMinSize(960, 620);
+	SetExitKey(KEY_NULL);
 
 	if (!ensureApplicationWorkingDirectory()) {
 		std::fprintf(stderr, "Không tìm thấy thư mục dữ liệu ứng dụng.\n");

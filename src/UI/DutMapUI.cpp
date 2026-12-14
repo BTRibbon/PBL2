@@ -158,8 +158,9 @@ DutRoute DutMap::findRoute(int start, int target, bool aStar) const {
 	Vector<bool> visited(nodeCount, false);
 	MinHeap<RouteQueueEntry> pq;
 
+	constexpr float kMinStepCost = 0.8f;
 	gCost[start] = 0.0f;
-	float initialH = aStar ? static_cast<float>(std::abs(startX - targetX) + std::abs(startY - targetY)) : 0.0f;
+	float initialH = aStar ? kMinStepCost * static_cast<float>(std::abs(startX - targetX) + std::abs(startY - targetY)) : 0.0f;
 	pq.push(RouteQueueEntry{initialH, start});
 
 	while (!pq.empty()) {
@@ -183,7 +184,7 @@ DutRoute DutMap::findRoute(int start, int target, bool aStar) const {
 			if (newG < gCost[v]) {
 				gCost[v] = newG;
 				parent[v] = u;
-				float h = aStar ? static_cast<float>(std::abs(vx - targetX) + std::abs(vy - targetY)) : 0.0f;
+				float h = aStar ? kMinStepCost * static_cast<float>(std::abs(vx - targetX) + std::abs(vy - targetY)) : 0.0f;
 				pq.push(RouteQueueEntry{newG + h, v});
 			}
 		}
@@ -388,7 +389,7 @@ bool DutMapUI::handleInput(int key, int charPressed, Vector<Branch>& branches, R
 
 	if (key == KEY_ESCAPE) {
 		isBranchModalOpen = false;
-		return true;
+		return false;
 	}
 	if (key == KEY_ENTER) {
 		bool ok = submitBranchModal(branches, chain, accounts, statusMessage, statusVersion);
@@ -406,7 +407,7 @@ bool DutMapUI::handleInput(int key, int charPressed, Vector<Branch>& branches, R
 	}
 	if (key == KEY_TAB) {
 		branchModalField = (branchModalField + 1) % 4;
-		return true;
+		return false;
 	}
 
 	String* targetStr = nullptr;
@@ -416,7 +417,7 @@ bool DutMapUI::handleInput(int key, int charPressed, Vector<Branch>& branches, R
 	if (targetStr) {
 		if (key == KEY_BACKSPACE && !targetStr->empty()) {
 			PopUtf8Char(*targetStr);
-			return true;
+			return false;
 		}
 		if (charPressed >= 32) {
 			if (branchModalField == 0) {
@@ -426,18 +427,18 @@ bool DutMapUI::handleInput(int key, int charPressed, Vector<Branch>& branches, R
 			} else {
 				AppendUtf8Codepoint(*targetStr, charPressed, 40);
 			}
-			return true;
+			return false;
 		}
 	} else if (branchModalField == 2 || branchModalField == 3) {
 		int& coord = (branchModalField == 2) ? inputBranchGridX : inputBranchGridY;
 		if (key == KEY_BACKSPACE) {
 			coord /= 10;
-			return true;
+			return false;
 		}
 		if (std::isdigit(charPressed)) {
 			coord = coord * 10 + (charPressed - '0');
 			coord = clampVal(coord, 0, (branchModalField == 2) ? (DutMap::COLS - 1) : (DutMap::ROWS - 1));
-			return true;
+			return false;
 		}
 	}
 	return false;
